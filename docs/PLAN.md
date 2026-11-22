@@ -31,7 +31,7 @@ Source: Zenodo record 13350497 (scPerturb v1.4, RNA and protein .h5ad files) and
 
 | Dataset | Role | Data source for dev | Default objective (user-editable) |
 |---|---|---|---|
-| `rocov2` | generated_report_1 | APFS clone (`cp -c`) of `../representational-learning-agent/data/rocov2` plus its `DATA_DESCRIPTION.md` | "Find what structure separates the radiology images and captions, check whether image and caption representations agree, and say which labels each modality can predict." |
+| `rocov2` | generated_report_1 | APFS clone (`cp -c`) of `../representational-learning-agent/data/rocov2` plus its `DATA_DESCRIPTION.md` | "Before we train a classifier on this radiology image–caption collection, audit it: what are the main sources of variation, which labels are reliable and learnable from the images, and where would a naive model be misled?" (user, Nov 22) |
 | `papalexi_eccite` | generated_report_2 | Zenodo download via `fetch_data.py` | "Find which CRISPR perturbations change the transcriptome and surface proteins relative to non-targeting controls, separating perturbation effects from replicate and cell-cycle variation." |
 | `pbmc_multiome` | third test and fallback, not submitted | `cp -c` from P3 `data/pbmc_multiome` | "Identify cell populations and check whether RNA and ATAC agree on them." |
 
@@ -111,8 +111,9 @@ Only tools that address a challenge the profiler can detect in at least one of t
 | UMAP (visualization only) | P1 | show structure; visual check of batch and condition | n samples > ~500; any batch/label/condition to color by | all |
 | Batch diagnostic (variance explained by batch, kNN mixing, confounding) | new | `batch_effect`, `batch_condition_confounding`, `train_test_shift` | declared or detected batch/split columns | papalexi (replicate), rocov2 (train/test split) |
 | Batch-aware centering (per-batch mean centering in PC space) | new | `batch_effect` when not confounded | diagnostic shows batch R² above threshold and Cramér's V low | papalexi (if triggered) |
-| Contrastive PCA (foreground vs background, α sweep) | new (L20; Abid et al. 2018) | `weak_condition_signal`: condition effect hidden by variation shared with controls | design has controls; perturbation silhouette on PCA low; top PCs explain similar variance in controls and perturbed | papalexi |
-| Differential expression / abundance (Welch t and Wilcoxon, BH FDR) per condition vs control, or cluster vs rest | new (scipy) | `weak_condition_signal`, design questions; second modality (protein) | design.condition with control, or clusters; one call per modality | papalexi (RNA + protein), pbmc (markers) |
+| Contrastive PCA (foreground vs background, α sweep; background = controls, optionally with cycle-score directions added) | new (course L20 when it is in resources/; Abid et al. 2018) | `weak_condition_signal`: condition effect hidden by variation shared with controls | design has controls; perturbation silhouette on PCA low; top PCs explain similar variance in controls and perturbed | papalexi |
+| Differential expression / abundance per condition vs control, or cluster vs rest. **Pseudobulk when the profile shows replicates**: sum counts per condition × replicate, test across replicates (negative-binomial-free: log-CPM paired/Welch t across replicate pseudobulks, BH FDR). Per-cell Wilcoxon only when there are no replicates, labelled exploratory | new (scipy) | `weak_condition_signal`, design questions; second modality (protein) | design.condition with control, or clusters; batch/replicate grouping decides pseudobulk vs per-cell (validator enforces) | papalexi (RNA + protein, pseudobulk over 3 replicates), pbmc (markers, exploratory) |
+| Cell-cycle scoring (Tirosh S/G2M lists as used by scanpy; gene names live only in the tool) | new | `cell_cycle_variation` (cycle-score R² on top PCs) | `modalities.<m>.cell_cycle.variance_explained_by_scores`; scores then usable as a covariate (regress out before PCA/DE) or as part of the CPCA background | papalexi (R² 0.06, PC1 R² 0.17), pbmc (0.047, likely cell-type driven) |
 | Perturbation effect sizes (E-distance to controls with permutation test; n DE genes; protein shift) | new | ranking perturbations; `small_groups` (permutation p-values, min group size) | design.condition with control; cells per group | papalexi |
 | Clustering (k-means, silhouette scan, density cross-check) + ARI vs labels | P1 | unlabeled structure; checks whether labels match data structure | no labels, or labels to compare against | pbmc, rocov2 |
 | Embedding probe (kNN / logistic with stratified split, macro-F1 vs majority baseline) | new (small) | `class_imbalance`, `unstructured_modality`, `label_input_leakage` (image-only vs text-only probe) | declared labels; imbalance ratio sets macro-F1 | rocov2, pbmc |
@@ -141,20 +142,21 @@ New scripts: `challenge_rules.py`, `validate_challenges.py`, `tool_menu.py`, `to
 
 ## 7. Milestones (an order, not gates; commit at each, user pushes)
 
+Updated Nov 22 after user feedback: the user is away Wed–Sat (maybe short evening sessions), so M3–M6 will likely land Sun 29–Mon 30. Build order after M2: papalexi end to end, then report and slides material, then extras. Cut-list items 1–3 are assumed cut unless ahead of schedule by Tue night.
+
 | # | When (approx.) | Contents |
 |---|---|---|
-| M0 | Sun Nov 22 | **scPerturb `DATA_DESCRIPTION.md` + `fetch_data.py` first** (md5s from the Zenodo API); start the 148 MB download; scaffold; CLAUDE.md with working rules; copy P2 harness; clone rocov2/pbmc data and the rocov2 embedding cache |
-| M1 | Mon Nov 23 | loaders (parquet), extended profiler on all 3 datasets, challenge rules + validator, unit tests |
-| M2 | Mon–Tue | tool menu core (preprocess, PCA, UMAP, batch diagnostic, clustering, probe, frozen-cache alignment), plan schema + validator, run_plan, minimal report.py, AGENT.md + skills → **Tue night: rough ROCOv2 report from run.sh** (user runs it in their Tue session) |
-| M3 | Wed Nov 25 | CPCA, DE, effect sizes, protein modality; papalexi end to end |
-| M4 | Thu Nov 26 | bio-critic + one revision; figure and report quality pass (read rendered pages); pbmc robustness run; VAE outlier if time |
-| M5 | Fri Nov 27 | `sync_p3.sh` at pinned P3 commit; P3 adapter live; re-run all three; package generated_report_1/2 |
-| M6 | Sat Nov 28 | 4-page report.pdf (LaTeX, agent design focus); 8-minute slides; fresh-clone check |
-| — | Sun Nov 29 | user review; final runs |
+| M0 | Sun Nov 22 (done) | scaffold, scPerturb fetch + description, P2 harness, CLAUDE.md |
+| M1 | Sun Nov 22 (done) | loader, extended profiler, challenge rules + validator, tests; cell-cycle rule |
+| M2 | Sun–Tue | tool framework + ROCOv2 tools (encode via P3 adapter fallback, PCA, UMAP, batch/split diagnostic, clustering, probe, cross-modal agreement), objective + plan validators, run_plan, report.py (page cap), AGENT.md + skills + critic → **Tue night: rough ROCOv2 report from run.sh** |
+| M3 | next | papalexi end to end: cell cycle, pseudobulk DE (RNA + protein), effect sizes, CPCA |
+| M4 | next | report.pdf and slides material (architecture figure, challenge→tool table, both datasets' results) |
+| M5 | Sun 29–Mon 30 | sync_p3.sh at pinned P3 commit; P3 adapter live; re-run both reports; fresh-clone check |
+| M6 | if time | extras: pbmc full run, critic revision loop, batch centering |
 
 Working rules for CLAUDE.md: dates are an ordering, not gates; keep going between milestones; stop only when a decision changes objectives or scope, something cannot be undone, the user is needed (Longleaf, credentials), or tests still fail after one bounded fix; commit at milestones, never push; never edit or run anything inside P1/P2/P3/reference_repos; all Python through `venv/bin/python`; laptop on AC power with the lid open during long runs.
 
-## 8. Cut list (cut from the top)
+## 8. Cut list (cut from the top; 1–3 assumed cut unless ahead by Tue night)
 
 1. Batch-aware centering (report the diagnostic only)
 2. Critic-driven plan revision (keep the critique, drop the second pass)
@@ -162,7 +164,7 @@ Working rules for CLAUDE.md: dates are an ordering, not gates; keep going betwee
 4. Full pbmc run (keep profile + challenges as a robustness check)
 5. Slide polish (plain 8-slide deck)
 
-Never cut: profiler challenge detection, challenges.json + validator, plan validator linking challenges to tools, a baseline for every metric, both generated reports, report.pdf, slides, the docs/ read deny.
+Never cut: pseudobulk DE when replicates exist, profiler challenge detection, challenges.json + validator, plan validator linking challenges to tools, a baseline for every metric, both generated reports, report.pdf, slides, the docs/ read deny.
 
 ## 9. Verification
 
@@ -174,3 +176,12 @@ Never cut: profiler challenge detection, challenges.json + validator, plan valid
 ## 10. Open items (not blocking)
 - L20 slides are not in `BIOS774/lectures/`. CPCA will follow Abid et al. 2018 unless the slides are added to `resources/`.
 - P3 needs to produce `summary.json` (planned in P3) for the adapter's live path; until then the adapter uses the frozen cache.
+
+## 11. Generated report format (user, Nov 22)
+
+- Hard cap 15 pages, target 10–12; enforced in report.py with a test.
+- Structure follows P3's reporting skill (copied from P3 commit 362ed67), adapted: summary → challenges found (table: challenge | evidence | severity | how it was handled) → analysis plan and decisions → results (at most 4 figures, one-sentence takeaway each) → critic → limitations → recommendations. Full results stay in output files referenced by path.
+- Critic checks include pseudoreplication (per-cell tests or p-values when replicates exist).
+
+## 12. Status of course L20
+- User reported adding the lecture notes to resources/ on Nov 22, but no resources/ folder or L20 file exists in the repo or under BIOS774/ as of that evening. CPCA follows Abid et al. 2018 until L20 is present; then align α selection and centering with L20 and cite it.

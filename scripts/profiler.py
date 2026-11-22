@@ -34,6 +34,7 @@ import pandas as pd
 import scipy.sparse as sp
 
 import loaders
+from tools import cell_cycle
 
 SEED = 0
 MAX_DIAG_SAMPLES = 6000        # subsample for PCA / kNN / silhouette diagnostics
@@ -232,11 +233,7 @@ def cramers_v(a, b):
 def diag_space_counts(X, rows, rng):
     """log-normalized counts, top-variance features, PCA on a row subsample."""
     from sklearn.decomposition import PCA
-    Xs = _to_csr(X)[rows].astype(np.float64)
-    lib = np.asarray(Xs.sum(axis=1)).ravel()
-    lib[lib == 0] = 1
-    Xn = sp.diags(1e4 / lib) @ Xs
-    Xn.data = np.log1p(Xn.data)
+    Xn = cell_cycle.lognorm(_to_csr(X)[rows])
     mean = np.asarray(Xn.mean(axis=0)).ravel()
     var = np.asarray(Xn.multiply(Xn).mean(axis=0)).ravel() - mean ** 2
     top = np.argsort(-var)[: min(N_TOP_FEATURES, Xn.shape[1])]
@@ -244,9 +241,23 @@ def diag_space_counts(X, rows, rng):
     D = (D - D.mean(0)) / np.maximum(D.std(0), 1e-8)
     k = min(N_PCS, D.shape[1] - 1, D.shape[0] - 1)
     if k < 1:
-        return D, None
+        return D, None, Xn
     pca = PCA(n_components=k, random_state=SEED).fit(D)
-    return pca.transform(D), pca.explained_variance_ratio_
+    return pca.transform(D), pca.explained_variance_ratio_, Xn
+
+
+def cell_cycle_block(Xn, gene_names, Z, evr, seed):
+    """Cell-cycle scores (human S/G2M gene lists, in tools/cell_cycle.py) and
+    how much of the top-PC variance they explain."""
+    sc, cover = cell_cycle.score(Xn, gene_names, seed)
+    out = {"genes": cover, "scored": sc is not None}
+    if sc is None:
+        return out
+    w, pc1, mx = cell_cycle.r2_on_pcs(Z, evr, np.column_stack([sc["s_score"], sc["g2m_score"]]))
+    ph, n = np.unique(sc["phase"], return_counts=True)
+    out.update({"variance_explained_by_scores": rnd(w), "pc1_r2": rnd(pc1), "max_pc_r2": rnd(mx),
+                "phase_fractions": {k: rnd(v / n.sum(), 3) for k, v in zip(ph, n)}})
+    return out
 
 
 def diag_space_embedding(E):
@@ -419,9 +430,11 @@ def profile(name, seed=SEED):
     for mname, mod in ds.modalities.items():
         if mod.kind in ("counts", "continuous"):
             s = summarize_matrix(mod, rng)
-            Z, evr = diag_space_counts(mod.X, rows, rng)
+            Z, evr, Xn = diag_space_counts(mod.X, rows, rng)
             s["diagnostic_space"] = {"source": "log-normalized top-variance features, standardized, PCA",
                                      "n_features_used": int(min(N_TOP_FEATURES, mod.X.shape[1]))}
+            if mod.kind == "counts" and evr is not None:
+                s["cell_cycle"] = cell_cycle_block(Xn, mod.feature_names, Z, evr, seed)
         elif mod.kind == "text":
             s = summarize_text(mod, obs, ds.label_columns)
             Z = evr = None

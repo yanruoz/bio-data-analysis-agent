@@ -35,6 +35,8 @@ T = {
     "qc_tail": 0.01,
     "targeted_panel_features": 50,
     "low_agreement_ratio": 20,      # kNN overlap below this many times chance
+    "cell_cycle_r2": 0.02,
+    "cell_cycle_r2_high": 0.05,
 }
 
 TAXONOMY = {
@@ -54,6 +56,7 @@ TAXONOMY = {
     "train_test_shift": "The official split differs systematically between train and test.",
     "qc_outliers": "Some samples are extreme in total counts or detected features (possible low-quality samples or multiplets).",
     "targeted_panel": "A modality measures only a few features: per-feature tests fit it better than dimension reduction or learned integration.",
+    "cell_cycle_variation": "Cell-cycle phase explains part of the expression variation; it can hide or mimic condition effects.",
     "low_modality_agreement": "Neighborhoods in one modality barely match those in another; integration may add noise or reveal complementary signal.",
 }
 
@@ -107,6 +110,13 @@ def evaluate(p):
                 if r["fraction_text_contains_own_label"] >= T["text_label_mention"]:
                     fire("label_input_leakage", "high", [_ev(p, ["modalities", m, "label_mentions", lab, "fraction_text_contains_own_label"],
                                                              T["text_label_mention"], ">=")])
+        cc = s.get("cell_cycle")
+        if cc and cc.get("scored"):
+            ev = [_ev(p, ["modalities", m, "cell_cycle", "variance_explained_by_scores"], T["cell_cycle_r2"], ">=")]
+            if cc["variance_explained_by_scores"] >= T["cell_cycle_r2"]:
+                fire("cell_cycle_variation", "high" if cc["variance_explained_by_scores"] >= T["cell_cycle_r2_high"] else "medium", ev)
+            else:
+                checked.setdefault("cell_cycle_variation", []).extend(ev)
         cond_r2 = None
         for g, r in (s.get("group_structure") or {}).items():
             if r["role"] == "condition":
