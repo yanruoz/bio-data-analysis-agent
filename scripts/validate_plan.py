@@ -90,6 +90,8 @@ def validate(profile, objective, challenges, plan):
                               f"but this input needs role {sorted(roles)}")
 
         def grouping_ok(g, where):
+            if isinstance(g, str) and g.startswith("step:") and g.endswith("_phase") and seen.get(g[5:-6]) == "cell_cycle":
+                return  # phase grouping saved by a cell_cycle step
             if isinstance(g, str) and g.startswith("step:"):
                 ref_ok(g, {"grouping"}, where)
             elif g not in groupings and g != "split" and not str(g).startswith("qc:"):
@@ -114,8 +116,17 @@ def validate(profile, objective, challenges, plan):
                         ref_ok(r, {"representation"}, where)
             elif kind == "grouping":
                 grouping_ok(v, where)
-        for g in params.get("groupings", []) + params.get("compare_to", []) + params.get("labels", []):
+        for g in (params.get("groupings", []) + params.get("compare_to", []) + params.get("labels", [])
+                  + params.get("nuisance_groupings", []) + ([params["replicate"]] if params.get("replicate") else [])):
             grouping_ok(g, f"{w}.params")
+        if params.get("replicate") and profile.get("groupings", {}).get(params["replicate"], {}).get("role") not in ("batch", "batch_candidate"):
+            errors.append(f"{w}.params.replicate: {params['replicate']!r} is not a batch/replicate grouping")
+        if tool in ("de", "effect_size", "cpca"):
+            cg = profile.get("groupings", {}).get(inputs.get("condition"), {})
+            if params.get("control") is None:
+                errors.append(f"{w}.params.control: the reference level is required")
+            elif cg and not cg.get("counts_truncated") and params["control"] not in cg.get("counts", {}):
+                errors.append(f"{w}.params.control: {params['control']!r} is not a level of {inputs.get('condition')}")
         for c in params.get("covariates", []) + params.get("regress_out", []) + params.get("background_covariates", []):
             if str(c).startswith("step:"):
                 ref_ok(c, {"representation"}, f"{w}.params")

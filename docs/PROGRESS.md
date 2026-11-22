@@ -36,3 +36,39 @@
     small_groups, multimodal_paired, low_modality_agreement, label_input_leakage.
 - Decision (applies the user's menu rule): VAE outlier tool removed from the
   menu, listed as an extension, because qc_outliers fires on no dataset.
+
+## Sun Nov 22 (feedback + M2 + start of M3)
+- Feedback applied: ROCOv2 audit objective (PLAN §2, README); pseudobulk DE rule
+  (validator + critic check 3); cell-cycle tool + `cell_cycle_variation` rule;
+  schedule and cut list (1-3 assumed cut); report format (PLAN §11).
+- L20: not found anywhere under BIOS774/ (no resources/ folder in this repo).
+  CPCA follows Abid et al. 2018 and cites L20 by name; align when the file appears.
+- P3 reporting skill copied from P3 commit 362ed67 (structure + rules), adapted.
+- M2 built: tool framework (scripts/tools/), tool_menu.py, run_tool.py, run_plan.py,
+  validate_objective.py, validate_plan.py, report.py (15-page cap, <=4 figures,
+  untraced-number refusal), AGENT.md, 5 skills, bio-critic, smoke test passes.
+- M3 tools written and tested on synthetic data and on papalexi (not yet enabled in
+  tool_menu.py while the first full ROCOv2 run was in progress):
+  - cell_cycle: phases G1 0.8089 / G2M 0.1271 / S 0.064.
+  - de (pseudobulk, paired moderated t across rep1/rep3/rep4; rep2 too small):
+    IFNGR1 1707, IFNGR2 2253, JAK2 2369, SMAD4 1016, STAT1 886 RNA features at
+    FDR 0.05; sign-flip null 0. On-target log2FC JAK2 -2.036, STAT1 -2.276.
+  - effect_size (E-distance, permutations within replicate): 12/25 q < 0.05.
+  - cpca (alpha chosen on half A): held-out condition kNN macro-F1 0.147 vs 0.106
+    at alpha 0 (chance 0.042); replicate R2 0.067 -> 0.038; cell-cycle R2
+    0.069 -> 0.008 in the top components.
+
+## Sun Nov 22 evening: first full agent run (rocov2), Tuesday target met early
+- `./run.sh rocov2 "<audit objective>" --report-number 1`: 5.5 min, 48 turns, 6-page
+  report, all validators passed, critic ran (readiness not_ready: the planned
+  caption-minus-image leakage gap sits inside the spread; agent answered every
+  finding in the Critic section). 1 permission denial (python heredoc edit; it
+  fell back to Edit).
+- Agent's own choice worth showing in the talk: added a second, non-biomedical
+  image encoder (DINOv2) to test the pretraining-overlap caveat.
+- Candidate tools from the critic (address challenges the profiler detects; build
+  if time after M4): shortcut probe on image metadata (size, color mode) for
+  `heterogeneous_inputs`; keyword/TF-IDF caption baseline for `label_input_leakage`.
+- Fixes after the run: italics rendered as plain text; reporting skill forbids em
+  dashes and inline emphasis; M3 tools enabled; validator checks replicate,
+  control level and nuisance groupings.

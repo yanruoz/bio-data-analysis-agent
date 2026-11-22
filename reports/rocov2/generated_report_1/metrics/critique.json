@@ -1,0 +1,79 @@
+{
+  "summary": "The primary result (q3) holds up. Image-only modality and X-ray body-region probes beat the majority and random baselines by a wide margin, and DINOv2, which was not trained on PMC, gives close results for modality (macro-F1 0.9195 vs 0.9321 for BiomedCLIP, logistic). The main problem is q4 (leakage). The planned caption-minus-image gap is near zero or negative and inside the bootstrap spread. Someone could wrongly read that as 'captions do not leak', even though a caption-only probe reaches macro-F1 0.9376 for modality and the labels were partly extracted from captions. Using image-caption label agreement as evidence that the labels are reliable is also circular. The variation ranking compares R2 values computed on different subsets, so it cannot say which label is the 'largest source'.",
+  "readiness": "not_ready",
+  "checked": [
+    "1 Questions answered: matched q1-q4 in objective.json against metrics/summary.json. q1 uses variation_image*/r2 and knn_enrichment with permutation baselines. q2 uses missingness only from profile.json plus kNN enrichment and crossmodal label_agreement. q3 uses probe_* macro_f1/balanced_accuracy with random and majority baselines. For q4 I looked for a caption-vs-image gap metric, an accuracy-vs-balanced-accuracy gap metric and a train/test shift metric.",
+    "2 Challenge coverage: traced each of the 7 challenges in challenges.json to the plan steps that address them and checked whether a result actually measures each one (label_input_leakage, heterogeneous_inputs color-mode shortcut, pretraining_overlap, missing_values_or_labels, small_groups, class_imbalance, multimodal_paired).",
+    "3 Pseudoreplication: profile.json groupings are label:modality, label:body_region and split only, with no batch: grouping. No results file reports p-values, FDR counts or differential tests. Not applicable apart from the sample-independence concern raised under check 6.",
+    "4 Baselines and spread: compared image vs caption and BiomedCLIP vs DINOv2 macro-F1 gaps in probe_modality.json and probe_body_region.json against sd_bootstrap_test (n_splits 1). Compared the split R2 and kNN enrichment against their 95th-percentile permutation baselines.",
+    "5 Confounding: checked body_region missingness by modality (spread 0.975), split vs labels in variation (split R2 0.0012 and 0.0006), body_region missingness by split (0.756 test vs 0.723 train), and whether body_region and modality R2 are computed on comparable rows (n 2172 vs 7934).",
+    "6 Leakage and label construction: compared DATA_DESCRIPTION.md caveats (labels partly extracted from captions; BiomedCLIP trained on PMC figure-caption pairs) with enc_*.json pretraining_data, crossmodal_image_caption.json and the plan reasons that use caption-derived agreement. Also checked whether the split could separate panels from the same article.",
+    "7 Small groups and imbalance: reviewed per_class_f1 and excluded_classes in both probe results, PET (52 images) and breast (13 images, excluded), accuracy vs balanced accuracy, and majority_class_baseline values.",
+    "8 Unjustified choices: read every reason in plan.json (9 steps plus not_used) and every why_it_matters in challenges.json, and checked each against the results."
+  ],
+  "findings": [
+    {
+      "check": "2 Challenge coverage / 4 Baselines and spread",
+      "severity": "high",
+      "title": "The planned leakage measure (caption minus image) is near zero, changes sign and sits inside the spread, so q4 has no valid leakage answer.",
+      "finding": "challenges.json label_input_leakage says the caption score should be treated as a 'leakage ceiling', and plan.json probe_modality says 'the caption-minus-image gap measures text leakage'. The results show the caption is not a ceiling. Modality: caption macro-F1 0.9115 (logistic) and 0.9376 (knn) vs image BiomedCLIP 0.9321 and 0.9593. The gaps of -0.0206 and -0.0217 are about 1-1.5 times sd_bootstrap_test (0.0218/0.0157 and 0.0135/0.0143). Body region: caption knn 0.8135 vs image BiomedCLIP knn 0.8113 (+0.0022, sd 0.0243/0.024), but caption logistic 0.7215 vs image 0.7984 (-0.0769). The sign depends on the probe model, and no gap metric with a baseline appears in metrics/summary.json, although objective.json success_criteria q4 requires one. The leakage that matters for a naive model is that text alone reaches macro-F1 0.9376 (modality) and 0.8135 (body region), on labels that DATA_DESCRIPTION.md says were 'partly extracted from the captions'. 45.16% of captions contain their own modality label (profile.json). A frozen CLIP text embedding is a weak stand-in for keyword reading, so a near-zero gap does not show there is little leakage.",
+      "suggested_fix": "Add a keyword-match caption baseline: predict the label from an explicit label mention, and report coverage and accuracy on the rows that mention it. Report caption-only macro-F1 as an absolute leakage score against the random baseline, not as a gap with image. Emit the gap as a metric with a paired-bootstrap interval, and state that the frozen-encoder caption probe is a lower bound on text leakage."
+    },
+    {
+      "check": "6 Leakage and label construction",
+      "severity": "medium",
+      "title": "Image-caption label agreement is used as evidence of label reliability, but the labels were extracted from those same captions.",
+      "finding": "plan.json crossmodal_image_caption reason: 'high label agreement across modalities supports label reliability'. crossmodal_image_caption.json reports label_agreement@10__label:modality 0.9264 (chance 0.2631) and label:body_region 0.7685 (chance 0.2204). DATA_DESCRIPTION.md says 'The concept codes were partly extracted from the captions, so concept labels are not independent of the text'. Both embeddings also come from BiomedCLIP, whose pretraining_data (enc_image_biomedclip.json) is 'PMC-15M ... figure-caption pairs from PubMed Central Open Access', the same source as ROCOv2. Recall@1 of 0.5202 among 1655 test candidates (median rank 1.0) fits memorized pairs as well as genuine alignment. Agreement between an image and a caption that the label was partly derived from, in a space trained on these pairs, cannot independently confirm that the label is correct.",
+      "suggested_fix": "Base the q2 reliability verdict on image-only evidence: DINOv2 kNN enrichment and DINOv2 probe per-class F1. Report crossmodal agreement only as a measure of how tightly captions are tied to images, and state the pretraining overlap as a limitation of the retrieval numbers."
+    },
+    {
+      "check": "8 Unjustified choices / 5 Confounding",
+      "severity": "medium",
+      "title": "The 'largest source of variation' ranking compares R2 values computed on different subsets, and the two encoders disagree on it.",
+      "finding": "variation_image.json ranks 'label:body_region (n=2172)' first (R2 0.2171) above 'label:modality (n=7934)' (R2 0.1634). body_region R2 is computed only within X-ray (missingness_by label:modality spread 0.975), where modality has no variance, so the two R2 values do not partition the same variance and cannot be ranked against each other. variation_image_dinov2.json reverses the order: modality 0.3497 first, body_region 0.2249 second. The run_log summary for variation_image ('largest source of variation: label:body_region') would therefore mislead an answer to q1.",
+      "suggested_fix": "Rank variation sources only on a common row set (e.g. modality on all rows; body_region vs split within X-ray only), or report the R2 values as unranked with their n. State that the ranking depends on the encoder."
+    },
+    {
+      "check": "6 Leakage and label construction / 4 Baselines and spread",
+      "severity": "medium",
+      "title": "Body-region learnability depends noticeably on the PMC-pretrained encoder, which the pretraining-overlap check does not acknowledge.",
+      "finding": "challenges.json pretraining_overlap says 'if the two agree, overlap is a smaller concern'. For modality they agree within spread: logistic 0.9321 vs 0.9195, with sd_bootstrap_test 0.0218/0.0151. For body region they do not: knn macro-F1 0.8113 (BiomedCLIP) vs 0.7172 (DINOv2), a gap of 0.0941 against sd 0.024/0.0288, and logistic 0.7984 vs 0.7638. Per class, DINOv2 knn upper limb is 0.4762 vs 0.68 and spine 0.4865 vs 0.6667. The headline body-region learnability (best image macro-F1 0.8113) therefore rests on the encoder that may have seen these images and captions.",
+      "suggested_fix": "Report the DINOv2 body-region scores as the conservative image-only estimate, alongside BiomedCLIP, and state that the BiomedCLIP advantage may partly reflect pretraining overlap."
+    },
+    {
+      "check": "2 Challenge coverage",
+      "severity": "medium",
+      "title": "The color-mode shortcut was raised as a challenge but never measured.",
+      "finding": "challenges.json heterogeneous_inputs: 'Color mode may track modality ... and act as a shortcut ... a naive model trained from scratch could key on format' (L 0.383, RGB 0.617). The only step addressing it is enc_image_biomedclip/enc_image_dinov2, whose reason is that preprocessing 'converts all images to the same 3-channel input'. That harmonizes the input format, but it does not show whether color mode, image size or aspect ratio predict modality. No results file cross-tabulates color mode with modality or probes on format features, yet q4 asks where a naive model would be misled.",
+      "suggested_fix": "Add a shortcut baseline: probe label:modality from color mode, width, height and aspect ratio alone, and report its macro-F1 against the random baseline."
+    },
+    {
+      "check": "6 Leakage and label construction",
+      "severity": "medium",
+      "title": "No article-level grouping, so related panels may fall on both sides of the official split and inflate the kNN probes.",
+      "finding": "DATA_DESCRIPTION.md says images are 'taken from figures in PubMed Central Open Access articles' and are 'figure panels'. The only identifier is image_id, and nothing states that the official split is by article. Sibling panels of one figure, with near-identical captions, could sit in both train and test. For modality, kNN beats logistic for both BiomedCLIP inputs (image 0.9593 vs 0.9321; caption 0.9376 vs 0.9115), which fits near-duplicate matching but does not prove it. The split checks (variation split R2 0.0012) cannot detect this.",
+      "suggested_fix": "Check for near-duplicate train-test pairs (e.g. top-1 cosine similarity of each test image to train in DINOv2 space, compared with a train-train baseline). If none can be found, state that the absence of article grouping is a limitation of the probe scores."
+    },
+    {
+      "check": "1 Do the results answer the questions",
+      "severity": "medium",
+      "title": "Several q2 and q4 success criteria have no metric in summary.json.",
+      "finding": "objective.json success_criteria q4 asks for 'caption-only vs image-only score gap per label, accuracy vs balanced accuracy gap, and a train/test shift metric, each with a baseline'. summary.json has no gap metrics. They can only be derived by hand. Modality accuracy is actually below balanced accuracy (BiomedCLIP logistic 0.9615 vs 0.9733), while body region accuracy is above it (0.8546 vs 0.8282). That contradicts the premise in challenges.json class_imbalance that accuracy flatters performance, and nothing reports this. q2's 'per-label missing fraction and missingness pattern ... and a verdict per label' exists only in profile.json, not as a run metric. q1 includes caption embeddings, but no variation step runs on enc_caption_biomedclip.",
+      "suggested_fix": "Emit the derived gap metrics (caption-image, accuracy-balanced accuracy) with paired-bootstrap spread. Add variation on enc_caption_biomedclip or drop the caption part of q1."
+    },
+    {
+      "check": "7 Small groups and imbalance",
+      "severity": "medium",
+      "title": "Per-class F1 for PET and other small classes rests on an unreported, probably tiny test support, and breast is silently dropped from the body-region headline.",
+      "finding": "PET has 52 images in total (profile.json). The test split is 1655 of 10539 images, so if split proportionally PET has roughly 8 test images. PET per-class F1 jumps between 0.8889 and 1.0 across probes, and with 6 classes it carries 1/6 of each macro-F1. probe_*.json report no per-class test support. probe_body_region.json lists excluded_classes ['breast'] (13 images), and its baselines use 7 classes (chance 0.1429), so body-region macro-F1 covers 7 of the 8 classes that variation_image.json counts (n_groups 8). Angiography (661 images) is the consistently weakest modality class (0.7419-0.8519) and pulls modality macro-F1 down more than any other class.",
+      "suggested_fix": "Report per-class test support next to per-class F1. State that body-region results exclude breast, and that PET F1 is based on a single-digit number of test images."
+    },
+    {
+      "check": "4 Baselines and spread",
+      "severity": "low",
+      "title": "The split 'exceeds_baseline' flags are statistically above the null but negligible in size, and the spread comes from one split only.",
+      "finding": "summary.json variation_image.r2__split is 0.0012 vs baseline 0.0002, and knn_enrichment__split is 1.0201 vs 1.0035. DINOv2 gives 0.0006 vs 0.0002 and 1.0183 vs 1.0057. All are flagged exceeds_baseline true, but the effect is about 1/100 of the label effects, and the baseline is a 95th percentile from only 20 permutations. Every probe has n_splits 1, so sd_bootstrap_test reflects only test resampling and not variation from training.",
+      "suggested_fix": "Describe the train/test shift as statistically detectable but negligible in size (R2 about 0.001), and state that the probe spread covers test resampling only."
+    }
+  ]
+}

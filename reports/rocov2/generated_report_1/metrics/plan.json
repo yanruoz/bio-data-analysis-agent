@@ -1,0 +1,131 @@
+{
+  "seed": 0,
+  "steps": [
+    {
+      "id": "enc_image_biomedclip",
+      "tool": "encode",
+      "inputs": {"modality": "image"},
+      "params": {"encoder": "biomedclip_frozen"},
+      "addresses": ["unstructured_modality", "heterogeneous_inputs", "multimodal_paired"],
+      "answers": ["q1", "q2", "q3", "q4"],
+      "evidence": [
+        {"path": ["modalities", "image", "cached_encoders"], "value": ["biomedclip_frozen", "dinov2_vitb14_frozen"]},
+        {"path": ["modalities", "image", "color_modes"], "value": {"L": 0.383, "RGB": 0.617}}
+      ],
+      "reason": "Images are raw bytes of varying size (250-896 px wide) and mixed L/RGB mode; BiomedCLIP is cached for both image and caption, so using it for both puts them in one shared space where image-caption agreement can be measured, and its preprocessing resizes and converts all images to the same 3-channel input."
+    },
+    {
+      "id": "enc_image_dinov2",
+      "tool": "encode",
+      "inputs": {"modality": "image"},
+      "params": {"encoder": "dinov2_vitb14_frozen"},
+      "addresses": ["unstructured_modality", "heterogeneous_inputs"],
+      "answers": ["q3", "q4"],
+      "evidence": [
+        {"path": ["caveat_flags", "pretraining_overlap"], "value": ["Pretrained biomedical image-text models were trained on PubMed Central figure-caption pairs.", "Some of these images may have been in their training data, which can inflate zero-shot results."]}
+      ],
+      "reason": "BiomedCLIP may have seen these PMC figures with their captions; DINOv2 is a self-supervised general-domain image encoder trained without captions, so image-only learnability from DINOv2 gives a second estimate not exposed to caption text. Agreement between the two would make pretraining overlap a smaller concern."
+    },
+    {
+      "id": "enc_caption_biomedclip",
+      "tool": "encode",
+      "inputs": {"modality": "caption"},
+      "params": {"encoder": "biomedclip_frozen"},
+      "addresses": ["unstructured_modality", "label_input_leakage", "multimodal_paired"],
+      "answers": ["q4"],
+      "evidence": [
+        {"path": ["modalities", "caption", "cached_encoders"], "value": ["biomedclip_frozen"]},
+        {"path": ["modalities", "caption", "label_mentions", "label:modality", "fraction_text_contains_own_label"], "value": 0.4516}
+      ],
+      "reason": "Captions name their own modality in 45% of rows; encoding them lets the caption-only probe measure how much a text-reading model would gain over images, which is the leakage measurement. BiomedCLIP is the only cached caption encoder and shares a space with the image embedding."
+    },
+    {
+      "id": "variation_image",
+      "tool": "variation",
+      "inputs": {"rep": "step:enc_image_biomedclip"},
+      "params": {"groupings": ["label:modality", "label:body_region", "split"]},
+      "addresses": ["missing_values_or_labels"],
+      "answers": ["q1", "q2", "q4"],
+      "evidence": [
+        {"path": ["modalities", "image", "group_structure", "label:modality", "variance_explained_by_group"], "value": 0.2213},
+        {"path": ["modalities", "image", "group_structure", "split", "variance_explained_by_group"], "value": 0.0015}
+      ],
+      "reason": "Ranks modality, body region and the official split as sources of image variation with a permutation baseline; the split serves as the train/test shift check (profile R2 0.0015) next to the labels (0.2213 for modality). Body region is evaluated only on the X-ray rows where it exists, which is what the missingness pattern requires."
+    },
+    {
+      "id": "variation_image_dinov2",
+      "tool": "variation",
+      "inputs": {"rep": "step:enc_image_dinov2"},
+      "params": {"groupings": ["label:modality", "label:body_region", "split"]},
+      "addresses": ["pretraining_overlap"],
+      "answers": ["q1"],
+      "evidence": [
+        {"path": ["modalities", "image", "cached_encoders"], "value": ["biomedclip_frozen", "dinov2_vitb14_frozen"]}
+      ],
+      "reason": "Repeats the variation ranking in the DINOv2 space so the claim about main sources of image variation does not rest on one encoder that may have seen these captions during pretraining."
+    },
+    {
+      "id": "probe_modality",
+      "tool": "probe",
+      "inputs": {"reps": ["step:enc_image_biomedclip", "step:enc_image_dinov2", "step:enc_caption_biomedclip"], "label": "label:modality"},
+      "params": {"models": ["logistic", "knn"], "concat": false},
+      "addresses": ["class_imbalance", "label_input_leakage", "missing_values_or_labels", "pretraining_overlap"],
+      "answers": ["q2", "q3", "q4"],
+      "evidence": [
+        {"path": ["groupings", "label:modality", "imbalance_ratio"], "value": 70.25},
+        {"path": ["groupings", "label:modality", "counts", "PET"], "value": 52},
+        {"path": ["modalities", "caption", "label_mentions", "label:modality", "fraction_text_contains_own_label"], "value": 0.4516}
+      ],
+      "reason": "Macro-F1 against majority and random baselines is the headline because CT/PET imbalance is 70.25; per-class F1 shows whether PET (52 images) is learned. Image (two encoders) and caption are probed separately, never concatenated, so the caption-minus-image gap measures text leakage. Rows without a modality code are excluded by the probe."
+    },
+    {
+      "id": "probe_body_region",
+      "tool": "probe",
+      "inputs": {"reps": ["step:enc_image_biomedclip", "step:enc_image_dinov2", "step:enc_caption_biomedclip"], "label": "label:body_region"},
+      "params": {"models": ["logistic", "knn"], "concat": false},
+      "addresses": ["class_imbalance", "small_groups", "label_input_leakage", "missing_values_or_labels"],
+      "answers": ["q2", "q3", "q4"],
+      "evidence": [
+        {"path": ["groupings", "label:body_region", "imbalance_ratio"], "value": 79.31},
+        {"path": ["groupings", "label:body_region", "min_group_size"], "value": 13},
+        {"path": ["groupings", "label:body_region", "missingness_by", "label:modality", "spread"], "value": 0.975}
+      ],
+      "reason": "Body region exists only for X-ray rows (missing rate 1.0 for every other modality), so the probe runs on labeled rows only and the result applies only to X-ray. Breast has 13 images in total; a minimum of 10 training images per class decides whether it is scored, and its per-class F1 will be read as unstable. Caption vs image gap measures leakage (33% of captions name the region)."
+    },
+    {
+      "id": "crossmodal_image_caption",
+      "tool": "crossmodal",
+      "inputs": {"reps": ["step:enc_image_biomedclip", "step:enc_caption_biomedclip"]},
+      "params": {"labels": ["label:modality", "label:body_region"]},
+      "addresses": ["multimodal_paired", "label_input_leakage"],
+      "answers": ["q2", "q4"],
+      "evidence": [
+        {"path": ["multimodal", "agreement", "image~caption", "knn_overlap"], "value": 0.1749},
+        {"path": ["multimodal", "agreement", "image~caption", "chance"], "value": 0.0025}
+      ],
+      "reason": "Measures whether images and captions describe the same samples (retrieval recall@k vs chance) and whether the label of an image's nearest caption matches, in the shared BiomedCLIP space; high label agreement across modalities supports label reliability, while the retrieval level shows how strongly captions are tied to their images."
+    },
+    {
+      "id": "umap_image",
+      "tool": "umap",
+      "inputs": {"rep": "step:enc_image_biomedclip"},
+      "params": {"color_by": ["label:modality", "label:body_region", "split"]},
+      "addresses": ["class_imbalance"],
+      "answers": ["q1"],
+      "evidence": [
+        {"path": ["modalities", "image", "group_structure", "label:modality", "knn_enrichment"], "value": 3.752}
+      ],
+      "reason": "One picture of image-embedding structure colored by the two labels and the split, for the report; it illustrates the variation metrics and is not used as evidence."
+    }
+  ],
+  "deferred": [],
+  "not_used": [
+    {"tool": "preprocess", "reason": "Inputs are image and text, not count matrices; there is nothing to depth-normalize."},
+    {"tool": "pca", "reason": "Variation, probe and crossmodal run on the 512-d frozen embeddings directly; the profile already reports a 30-PC diagnostic space, so a separate PCA step would add cost without a question it answers."},
+    {"tool": "cluster", "reason": "Label agreement with the image structure is already measured by variation kNN enrichment and probe macro-F1 against baselines; k-means ARI would repeat this at 30-90 s cost and the clusters themselves are not asked for."},
+    {"tool": "cell_cycle", "reason": "Not available and not applicable: no expression matrix."},
+    {"tool": "de", "reason": "Not available and no condition/control design."},
+    {"tool": "effect_size", "reason": "Not available and no condition/control design."},
+    {"tool": "cpca", "reason": "Not available and no foreground/background design."}
+  ]
+}

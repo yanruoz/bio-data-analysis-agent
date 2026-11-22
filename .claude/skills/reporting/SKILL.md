@@ -43,6 +43,6 @@ Choose figures that carry the answer to the primary question first. A visualizat
 - **Every decimal number must appear in an artifact** (profile, challenges, plan, results, metrics summary, critique) at the precision you write. `report.py` refuses to build otherwise. Copy numbers; never round differently or compute new ones (no differences, no ratios, no percent changes).
 - Spell out every abbreviation the first time it appears (for example kNN, macro-F1, recall@k, ARI, NMI, PCA, UMAP, CCA, CPCA, DE, FDR, R²).
 - Use step ids as they appear in the plan, and say in plain words what each is the first time.
-- No field names or JSON paths in prose.
+- No field names or JSON paths in prose. Plain text only: no bold or italics inside sentences, no em dashes (use a colon, a comma or a new sentence).
 - Say "no clear difference" when a gap is within the spread. Never claim more than the numbers show.
 - After `report.py`, look at the page images in `outputs/<dataset>/report_pages/`. Fix any page that is empty, cut off, or unreadable, then rebuild.

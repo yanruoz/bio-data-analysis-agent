@@ -86,3 +86,24 @@ def r2_on_pcs(Z, evr, covariates):
     r2 = np.clip(np.array(r2), 0, 1)
     w = evr[: len(r2)] / evr[: len(r2)].sum()
     return float((w * r2).sum()), float(r2[0]), float(r2.max())
+
+
+def run(ctx, inputs, params):
+    """Plan-step entry: scores per sample saved as a 2-column representation
+    (S, G2M) for use as covariates, and the phase saved as a grouping."""
+    from tools import common
+    mod = ctx.ds.modalities[inputs["modality"]]
+    Xn = lognorm(mod.X)
+    sc, cover = score(Xn, mod.feature_names, ctx.seed)
+    if sc is None:
+        raise ValueError(f"too few cell-cycle genes found in {inputs['modality']}: {cover}")
+    S = np.column_stack([sc["s_score"], sc["g2m_score"]])
+    rid = ctx.save_rep(S, {"role": "representation", "source": f"modality:{inputs['modality']}",
+                           "method": "cell-cycle scores (S, G2M)", "columns": ["s_score", "g2m_score"]})
+    gid = ctx.save_grouping(sc["phase"], {"source": rid, "kind": "cell-cycle phase"}, name=f"{ctx.step_id}_phase")
+    ph, n = np.unique(sc["phase"], return_counts=True)
+    frac = {k: common.rnd(v / n.sum(), 4) for k, v in zip(ph, n)}
+    return {"summary": f"cell-cycle scores for {len(S)} samples; phase fractions {frac}",
+            "metrics": {f"phase_fraction__{k}": common.metric(v) for k, v in frac.items()},
+            "figures": [], "rep": rid, "grouping": gid,
+            "details": {"genes": cover, "phase_grouping": f"step:{gid}"}}

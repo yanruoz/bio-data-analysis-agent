@@ -1,0 +1,26 @@
+{
+  "status": "ok",
+  "step_id": "umap_image",
+  "tool": "umap",
+  "summary": "UMAP of 10539 samples; trustworthiness 0.976 vs 0.793 for the first two PCs",
+  "metrics": {
+    "trustworthiness": {
+      "value": 0.9756,
+      "baseline": 0.7926,
+      "baseline_kind": "first two principal components",
+      "n_scored": 5000
+    }
+  },
+  "figures": [
+    "figures/umap_image__umap.png"
+  ],
+  "details": {
+    "n_points": 10539,
+    "color_by": [
+      "label:modality",
+      "label:body_region",
+      "split"
+    ]
+  },
+  "runtime_s": 17.6
+}

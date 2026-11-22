@@ -1,0 +1,78 @@
+{
+  "started": "2026-11-22 17:09:44",
+  "steps": [
+    {
+      "id": "enc_image_biomedclip",
+      "tool": "encode",
+      "status": "ok",
+      "runtime_s": 0.3,
+      "summary": "image encoded with frozen biomedclip_frozen (512 dims); P3 tool status: cached (fallback_frozen_cache: P3 not synced)",
+      "error": null
+    },
+    {
+      "id": "enc_image_dinov2",
+      "tool": "encode",
+      "status": "ok",
+      "runtime_s": 0.3,
+      "summary": "image encoded with frozen dinov2_vitb14_frozen (768 dims); P3 tool status: cached (fallback_frozen_cache: P3 not synced)",
+      "error": null
+    },
+    {
+      "id": "enc_caption_biomedclip",
+      "tool": "encode",
+      "status": "ok",
+      "runtime_s": 0.3,
+      "summary": "caption encoded with frozen biomedclip_frozen (512 dims); P3 tool status: cached (fallback_frozen_cache: P3 not synced)",
+      "error": null
+    },
+    {
+      "id": "variation_image",
+      "tool": "variation",
+      "status": "ok",
+      "runtime_s": 2.9,
+      "summary": "largest source of variation: label:body_region (n=2172) (R2 0.217, permutation 95th pct 0.004)",
+      "error": null
+    },
+    {
+      "id": "variation_image_dinov2",
+      "tool": "variation",
+      "status": "ok",
+      "runtime_s": 2.8,
+      "summary": "largest source of variation: label:modality (n=7934) (R2 0.350, permutation 95th pct 0.001)",
+      "error": null
+    },
+    {
+      "id": "probe_modality",
+      "tool": "probe",
+      "status": "ok",
+      "runtime_s": 4.4,
+      "summary": "label:modality: best macro-F1 0.9593 (enc_image_biomedclip__knn) vs random 0.1658",
+      "error": null
+    },
+    {
+      "id": "probe_body_region",
+      "tool": "probe",
+      "status": "ok",
+      "runtime_s": 2.2,
+      "summary": "label:body_region: best macro-F1 0.8135 (enc_caption_biomedclip__knn) vs random 0.141",
+      "error": null
+    },
+    {
+      "id": "crossmodal_image_caption",
+      "tool": "crossmodal",
+      "status": "ok",
+      "runtime_s": 0.6,
+      "summary": "step:enc_image_biomedclip vs step:enc_caption_biomedclip: recall@10 0.8858 (chance 0.006) via shared encoder space (cosine)",
+      "error": null
+    },
+    {
+      "id": "umap_image",
+      "tool": "umap",
+      "status": "ok",
+      "runtime_s": 18.1,
+      "summary": "UMAP of 10539 samples; trustworthiness 0.976 vs 0.793 for the first two PCs",
+      "error": null
+    }
+  ],
+  "finished": "2026-11-22 17:10:16"
+}

@@ -1,0 +1,80 @@
+{
+  "dataset": "rocov2",
+  "challenges": [
+    {
+      "id": "unstructured_modality",
+      "severity": "high",
+      "evidence": [
+        {"path": ["modalities", "image", "kind"], "value": "image"},
+        {"path": ["modalities", "caption", "kind"], "value": "text"}
+      ],
+      "why_it_matters": "Both inputs are raw image bytes and free text, so every question (variation, label agreement, learnability, leakage) depends on which frozen encoder turns them into vectors; the image encoder choice decides whether 'learnable from the images' is measured at all, and results are conditional on that encoder."
+    },
+    {
+      "id": "label_input_leakage",
+      "severity": "high",
+      "evidence": [
+        {"path": ["modalities", "caption", "label_mentions", "label:modality", "fraction_text_contains_own_label"], "value": 0.4516},
+        {"path": ["modalities", "caption", "label_mentions", "label:body_region", "fraction_text_contains_own_label"], "value": 0.3295},
+        {"path": ["caveat_flags", "label_derived_from_input"], "value": ["The concept codes were partly extracted from the captions, so concept labels are not independent of the text."]}
+      ],
+      "why_it_matters": "45% of captions name their own modality label and 33% name their body region, and the codes were partly extracted from captions. Any model or agreement score that uses the caption will overstate how learnable the labels are from images; a naive multimodal classifier would learn to read the caption. Image-only and caption-only scores must be reported separately and the caption score treated as a leakage ceiling, not as evidence of label quality."
+    },
+    {
+      "id": "class_imbalance",
+      "severity": "high",
+      "evidence": [
+        {"path": ["groupings", "label:modality", "imbalance_ratio"], "value": 70.25},
+        {"path": ["groupings", "label:body_region", "imbalance_ratio"], "value": 79.31}
+      ],
+      "why_it_matters": "CT is 3653 images vs PET 52 (ratio 70.25), and chest is 1031 vs breast 13 (ratio 79.31). A naive model optimizing accuracy can look good while failing PET or breast entirely, so learnability must be judged by macro-F1 with per-class F1 against a majority-class baseline."
+    },
+    {
+      "id": "missing_values_or_labels",
+      "severity": "high",
+      "evidence": [
+        {"path": ["groupings", "label:body_region", "missing_fraction"], "value": 0.7279},
+        {"path": ["groupings", "label:body_region", "missingness_by", "label:modality", "spread"], "value": 0.975},
+        {"path": ["groupings", "label:modality", "missing_fraction"], "value": 0.0083}
+      ],
+      "why_it_matters": "Body region is missing for 73% of images, and the missingness is almost entirely determined by modality (missing rate 1.0 for every non-X-ray modality, 0.025 for X-ray). A body-region model trained on this data is only valid for X-ray images; treating missing as a class would turn it into a modality detector. The 88 images with no modality code (0.83%) must be excluded rather than imputed."
+    },
+    {
+      "id": "multimodal_paired",
+      "severity": "high",
+      "evidence": [
+        {"path": ["multimodal", "n_modalities"], "value": 2},
+        {"path": ["multimodal", "agreement", "image~caption", "knn_overlap"], "value": 0.1749}
+      ],
+      "why_it_matters": "Image and caption are paired per sample. For this objective the pairing is a tool for measuring leakage (caption vs image predictiveness) and image-caption agreement, not something to integrate: concatenating them for the learnability question would hide the leakage the user needs to see."
+    },
+    {
+      "id": "heterogeneous_inputs",
+      "severity": "medium",
+      "evidence": [
+        {"path": ["modalities", "image", "size_heterogeneous"], "value": true},
+        {"path": ["modalities", "image", "color_modes"], "value": {"L": 0.383, "RGB": 0.617}}
+      ],
+      "why_it_matters": "Widths range 250-896 px and 61.7% of images are RGB vs 38.3% grayscale (L). Color mode may track modality (ultrasound/angiography/PET figures often colored) and act as a shortcut; the encoder's own resize and channel handling must harmonize them, and a naive model trained from scratch could key on format."
+    },
+    {
+      "id": "small_groups",
+      "severity": "medium",
+      "evidence": [
+        {"path": ["groupings", "label:body_region", "small_groups"], "value": ["breast"]},
+        {"path": ["groupings", "label:body_region", "min_group_size"], "value": 13}
+      ],
+      "why_it_matters": "Breast has only 13 images across both splits, so its per-class F1 on the test split rests on a handful of images and is unstable; it should be reported but not used to judge the label, and the probe's minimum-class-size rule decides whether it is scored."
+    },
+    {
+      "id": "pretraining_overlap",
+      "severity": "medium",
+      "evidence": [
+        {"path": ["caveat_flags", "pretraining_overlap"], "value": ["Pretrained biomedical image-text models were trained on PubMed Central figure-caption pairs.", "Some of these images may have been in their training data, which can inflate zero-shot results."]},
+        {"path": ["modalities", "image", "cached_encoders"], "value": ["biomedclip_frozen", "dinov2_vitb14_frozen"]}
+      ],
+      "why_it_matters": "BiomedCLIP was trained on PubMed Central figure-caption pairs, possibly including these images, so its embeddings may encode memorized caption content and inflate image-only learnability. A general-domain encoder (DINOv2) not trained on PMC gives a comparison; if the two agree, overlap is a smaller concern."
+    }
+  ],
+  "dismissed": []
+}

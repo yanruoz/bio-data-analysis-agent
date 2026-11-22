@@ -1,0 +1,296 @@
+{
+  "dataset": "rocov2",
+  "n_samples": 10539,
+  "seed": 0,
+  "modalities": {
+    "image": {
+      "kind": "image",
+      "structured": false,
+      "n_samples": 10539,
+      "n_checked": 300,
+      "n_undecodable": 0,
+      "width_median": 669.0,
+      "width_min": 250,
+      "width_max": 896,
+      "height_median": 558.0,
+      "height_min": 176,
+      "height_max": 1367,
+      "aspect_ratio_p10": 0.81,
+      "aspect_ratio_p90": 1.55,
+      "color_modes": {
+        "L": 0.383,
+        "RGB": 0.617
+      },
+      "size_heterogeneous": true,
+      "cached_encoders": [
+        "biomedclip_frozen",
+        "dinov2_vitb14_frozen"
+      ],
+      "diagnostic_space": {
+        "source": "cached frozen embedding 'biomedclip_frozen', standardized, PCA",
+        "embedding_dim": 512,
+        "n_pcs": 30,
+        "explained_variance_top": [
+          0.079,
+          0.0636,
+          0.0541,
+          0.0486,
+          0.0396,
+          0.0311,
+          0.0301,
+          0.0284,
+          0.0273,
+          0.0263
+        ],
+        "explained_variance_total": 0.7414
+      },
+      "group_structure": {
+        "label:modality": {
+          "role": "label",
+          "n_samples_used": 5951,
+          "variance_explained_by_group": 0.2213,
+          "pc1_r2": 0.7574,
+          "max_pc_r2": 0.7574,
+          "knn_same_group_fraction": 0.934,
+          "knn_same_group_expected": 0.2489,
+          "knn_enrichment": 3.752,
+          "silhouette": 0.0645
+        },
+        "label:body_region": {
+          "role": "label",
+          "n_samples_used": 1612,
+          "variance_explained_by_group": 0.3282,
+          "pc1_r2": 0.5107,
+          "max_pc_r2": 0.8714,
+          "knn_same_group_fraction": 0.8213,
+          "knn_same_group_expected": 0.2097,
+          "knn_enrichment": 3.917,
+          "silhouette": 0.1825
+        },
+        "split": {
+          "role": "split",
+          "n_samples_used": 6000,
+          "variance_explained_by_group": 0.0015,
+          "pc1_r2": 0.0003,
+          "max_pc_r2": 0.0107,
+          "knn_same_group_fraction": 0.7411,
+          "knn_same_group_expected": 0.7312,
+          "knn_enrichment": 1.014,
+          "silhouette": -0.0092
+        }
+      }
+    },
+    "caption": {
+      "kind": "text",
+      "structured": false,
+      "n_samples": 10539,
+      "empty_fraction": 0.0,
+      "words_median": 17.0,
+      "words_p10": 7.0,
+      "words_p90": 38.0,
+      "label_mentions": {
+        "label:modality": {
+          "fraction_text_contains_own_label": 0.4516,
+          "n": 10451
+        },
+        "label:body_region": {
+          "fraction_text_contains_own_label": 0.3295,
+          "n": 2868
+        }
+      },
+      "cached_encoders": [
+        "biomedclip_frozen"
+      ],
+      "diagnostic_space": {
+        "source": "cached frozen embedding 'biomedclip_frozen', standardized, PCA",
+        "embedding_dim": 512,
+        "n_pcs": 30,
+        "explained_variance_top": [
+          0.0623,
+          0.0514,
+          0.0436,
+          0.0381,
+          0.0346,
+          0.03,
+          0.0281,
+          0.0268,
+          0.0259,
+          0.0251
+        ],
+        "explained_variance_total": 0.6944
+      },
+      "group_structure": {
+        "label:modality": {
+          "role": "label",
+          "n_samples_used": 5951,
+          "variance_explained_by_group": 0.1646,
+          "pc1_r2": 0.6821,
+          "max_pc_r2": 0.6821,
+          "knn_same_group_fraction": 0.8581,
+          "knn_same_group_expected": 0.2489,
+          "knn_enrichment": 3.447,
+          "silhouette": 0.0608
+        },
+        "label:body_region": {
+          "role": "label",
+          "n_samples_used": 1612,
+          "variance_explained_by_group": 0.2382,
+          "pc1_r2": 0.263,
+          "max_pc_r2": 0.8274,
+          "knn_same_group_fraction": 0.77,
+          "knn_same_group_expected": 0.2097,
+          "knn_enrichment": 3.672,
+          "silhouette": 0.1294
+        },
+        "split": {
+          "role": "split",
+          "n_samples_used": 6000,
+          "variance_explained_by_group": 0.001,
+          "pc1_r2": 0.0005,
+          "max_pc_r2": 0.0053,
+          "knn_same_group_fraction": 0.7411,
+          "knn_same_group_expected": 0.7312,
+          "knn_enrichment": 1.014,
+          "silhouette": 0.0019
+        }
+      }
+    }
+  },
+  "groupings": {
+    "label:modality": {
+      "role": "label",
+      "n_groups": 6,
+      "n_missing": 88,
+      "missing_fraction": 0.0083,
+      "counts": {
+        "CT": 3653,
+        "X-ray": 2941,
+        "MRI": 1682,
+        "ultrasound": 1462,
+        "angiography": 661,
+        "PET": 52
+      },
+      "imbalance_ratio": 70.25,
+      "largest_fraction": 0.3495,
+      "min_group_size": 52,
+      "n_small_groups": 0,
+      "small_groups": [],
+      "missingness_by": {
+        "label:body_region": {
+          "missing_rate_by_group": {
+            "abdomen": 0.0,
+            "breast": 0.0,
+            "chest": 0.0,
+            "lower limb": 0.0,
+            "pelvis": 0.0,
+            "skull and jaw": 0.0,
+            "spine": 0.0,
+            "upper limb": 0.0
+          },
+          "spread": 0.0
+        },
+        "split": {
+          "missing_rate_by_group": {
+            "test": 0.01,
+            "train": 0.008
+          },
+          "spread": 0.002
+        }
+      }
+    },
+    "label:body_region": {
+      "role": "label",
+      "n_groups": 8,
+      "n_missing": 7671,
+      "missing_fraction": 0.7279,
+      "counts": {
+        "chest": 1031,
+        "skull and jaw": 521,
+        "lower limb": 373,
+        "abdomen": 320,
+        "pelvis": 226,
+        "upper limb": 193,
+        "spine": 191,
+        "breast": 13
+      },
+      "imbalance_ratio": 79.31,
+      "largest_fraction": 0.3595,
+      "min_group_size": 13,
+      "n_small_groups": 1,
+      "small_groups": [
+        "breast"
+      ],
+      "missingness_by": {
+        "label:modality": {
+          "missing_rate_by_group": {
+            "CT": 1.0,
+            "MRI": 1.0,
+            "PET": 1.0,
+            "X-ray": 0.025,
+            "angiography": 1.0,
+            "ultrasound": 1.0
+          },
+          "spread": 0.975
+        },
+        "split": {
+          "missing_rate_by_group": {
+            "test": 0.756,
+            "train": 0.723
+          },
+          "spread": 0.034
+        }
+      }
+    },
+    "split": {
+      "role": "split",
+      "n_groups": 2,
+      "n_missing": 0,
+      "missing_fraction": 0.0,
+      "counts": {
+        "train": 8884,
+        "test": 1655
+      },
+      "imbalance_ratio": 5.37,
+      "largest_fraction": 0.843,
+      "min_group_size": 1655,
+      "n_small_groups": 0,
+      "small_groups": []
+    }
+  },
+  "warnings": [],
+  "constant_metadata_columns": [],
+  "multimodal": {
+    "n_modalities": 2,
+    "kinds": {
+      "image": "image",
+      "caption": "text"
+    },
+    "paired": true,
+    "has_unstructured": true,
+    "has_structured": false,
+    "feature_counts": {
+      "image": null,
+      "caption": null
+    },
+    "agreement": {
+      "image~caption": {
+        "knn_overlap": 0.1749,
+        "chance": 0.0025,
+        "n": 6000
+      }
+    }
+  },
+  "caveat_flags": {
+    "label_derived_from_input": [
+      "The concept codes were partly extracted from the captions, so concept labels are not independent of the text."
+    ],
+    "label_leakage": [
+      "Many name the imaging modality explicitly (\"CT of the chest ...\"), so a modality label is easy to predict from text alone."
+    ],
+    "pretraining_overlap": [
+      "Pretrained biomedical image-text models were trained on PubMed Central figure-caption pairs.",
+      "Some of these images may have been in their training data, which can inflate zero-shot results."
+    ]
+  },
+  "runtime_s": 4.1
+}

@@ -1,0 +1,477 @@
+{
+  "variation_image.r2__label:modality": {
+    "step": "variation_image",
+    "tool": "variation",
+    "value": 0.1634,
+    "baseline": 0.0008,
+    "baseline_kind": "95th percentile over 20 label permutations",
+    "n": 7934,
+    "n_groups": 6,
+    "exceeds_baseline": true
+  },
+  "variation_image.knn_enrichment__label:modality": {
+    "step": "variation_image",
+    "tool": "variation",
+    "value": 3.6694,
+    "baseline": 1.0095,
+    "baseline_kind": "95th percentile over 20 label permutations",
+    "exceeds_baseline": true
+  },
+  "variation_image.r2__label:body_region": {
+    "step": "variation_image",
+    "tool": "variation",
+    "value": 0.2171,
+    "baseline": 0.0039,
+    "baseline_kind": "95th percentile over 20 label permutations",
+    "n": 2172,
+    "n_groups": 8,
+    "exceeds_baseline": true
+  },
+  "variation_image.knn_enrichment__label:body_region": {
+    "step": "variation_image",
+    "tool": "variation",
+    "value": 4.0068,
+    "baseline": 1.0217,
+    "baseline_kind": "95th percentile over 20 label permutations",
+    "exceeds_baseline": true
+  },
+  "variation_image.r2__split": {
+    "step": "variation_image",
+    "tool": "variation",
+    "value": 0.0012,
+    "baseline": 0.0002,
+    "baseline_kind": "95th percentile over 20 label permutations",
+    "n": 8000,
+    "n_groups": 2,
+    "exceeds_baseline": true
+  },
+  "variation_image.knn_enrichment__split": {
+    "step": "variation_image",
+    "tool": "variation",
+    "value": 1.0201,
+    "baseline": 1.0035,
+    "baseline_kind": "95th percentile over 20 label permutations",
+    "exceeds_baseline": true
+  },
+  "variation_image_dinov2.r2__label:modality": {
+    "step": "variation_image_dinov2",
+    "tool": "variation",
+    "value": 0.3497,
+    "baseline": 0.0009,
+    "baseline_kind": "95th percentile over 20 label permutations",
+    "n": 7934,
+    "n_groups": 6,
+    "exceeds_baseline": true
+  },
+  "variation_image_dinov2.knn_enrichment__label:modality": {
+    "step": "variation_image_dinov2",
+    "tool": "variation",
+    "value": 3.5082,
+    "baseline": 1.0082,
+    "baseline_kind": "95th percentile over 20 label permutations",
+    "exceeds_baseline": true
+  },
+  "variation_image_dinov2.r2__label:body_region": {
+    "step": "variation_image_dinov2",
+    "tool": "variation",
+    "value": 0.2249,
+    "baseline": 0.0038,
+    "baseline_kind": "95th percentile over 20 label permutations",
+    "n": 2172,
+    "n_groups": 8,
+    "exceeds_baseline": true
+  },
+  "variation_image_dinov2.knn_enrichment__label:body_region": {
+    "step": "variation_image_dinov2",
+    "tool": "variation",
+    "value": 3.4886,
+    "baseline": 1.024,
+    "baseline_kind": "95th percentile over 20 label permutations",
+    "exceeds_baseline": true
+  },
+  "variation_image_dinov2.r2__split": {
+    "step": "variation_image_dinov2",
+    "tool": "variation",
+    "value": 0.0006,
+    "baseline": 0.0002,
+    "baseline_kind": "95th percentile over 20 label permutations",
+    "n": 8000,
+    "n_groups": 2,
+    "exceeds_baseline": true
+  },
+  "variation_image_dinov2.knn_enrichment__split": {
+    "step": "variation_image_dinov2",
+    "tool": "variation",
+    "value": 1.0183,
+    "baseline": 1.0057,
+    "baseline_kind": "95th percentile over 20 label permutations",
+    "exceeds_baseline": true
+  },
+  "probe_modality.macro_f1__enc_image_biomedclip__logistic": {
+    "step": "probe_modality",
+    "tool": "probe",
+    "value": 0.9321,
+    "baseline": 0.1658,
+    "baseline_kind": "frequency-matched random guessing",
+    "majority_class_baseline": 0.0917,
+    "n_splits": 1,
+    "sd_bootstrap_test": 0.0218,
+    "exceeds_baseline": true
+  },
+  "probe_modality.balanced_accuracy__enc_image_biomedclip__logistic": {
+    "step": "probe_modality",
+    "tool": "probe",
+    "value": 0.9733,
+    "baseline": 0.1667,
+    "baseline_kind": "chance (1 / number of classes)",
+    "exceeds_baseline": true
+  },
+  "probe_modality.accuracy__enc_image_biomedclip__logistic": {
+    "step": "probe_modality",
+    "tool": "probe",
+    "value": 0.9615
+  },
+  "probe_modality.macro_f1__enc_image_biomedclip__knn": {
+    "step": "probe_modality",
+    "tool": "probe",
+    "value": 0.9593,
+    "baseline": 0.1658,
+    "baseline_kind": "frequency-matched random guessing",
+    "majority_class_baseline": 0.0917,
+    "n_splits": 1,
+    "sd_bootstrap_test": 0.0135,
+    "exceeds_baseline": true
+  },
+  "probe_modality.balanced_accuracy__enc_image_biomedclip__knn": {
+    "step": "probe_modality",
+    "tool": "probe",
+    "value": 0.9804,
+    "baseline": 0.1667,
+    "baseline_kind": "chance (1 / number of classes)",
+    "exceeds_baseline": true
+  },
+  "probe_modality.accuracy__enc_image_biomedclip__knn": {
+    "step": "probe_modality",
+    "tool": "probe",
+    "value": 0.9707
+  },
+  "probe_modality.macro_f1__enc_image_dinov2__logistic": {
+    "step": "probe_modality",
+    "tool": "probe",
+    "value": 0.9195,
+    "baseline": 0.1658,
+    "baseline_kind": "frequency-matched random guessing",
+    "majority_class_baseline": 0.0917,
+    "n_splits": 1,
+    "sd_bootstrap_test": 0.0151,
+    "exceeds_baseline": true
+  },
+  "probe_modality.balanced_accuracy__enc_image_dinov2__logistic": {
+    "step": "probe_modality",
+    "tool": "probe",
+    "value": 0.947,
+    "baseline": 0.1667,
+    "baseline_kind": "chance (1 / number of classes)",
+    "exceeds_baseline": true
+  },
+  "probe_modality.accuracy__enc_image_dinov2__logistic": {
+    "step": "probe_modality",
+    "tool": "probe",
+    "value": 0.9316
+  },
+  "probe_modality.macro_f1__enc_image_dinov2__knn": {
+    "step": "probe_modality",
+    "tool": "probe",
+    "value": 0.9128,
+    "baseline": 0.1658,
+    "baseline_kind": "frequency-matched random guessing",
+    "majority_class_baseline": 0.0917,
+    "n_splits": 1,
+    "sd_bootstrap_test": 0.0269,
+    "exceeds_baseline": true
+  },
+  "probe_modality.balanced_accuracy__enc_image_dinov2__knn": {
+    "step": "probe_modality",
+    "tool": "probe",
+    "value": 0.9152,
+    "baseline": 0.1667,
+    "baseline_kind": "chance (1 / number of classes)",
+    "exceeds_baseline": true
+  },
+  "probe_modality.accuracy__enc_image_dinov2__knn": {
+    "step": "probe_modality",
+    "tool": "probe",
+    "value": 0.9432
+  },
+  "probe_modality.macro_f1__enc_caption_biomedclip__logistic": {
+    "step": "probe_modality",
+    "tool": "probe",
+    "value": 0.9115,
+    "baseline": 0.1658,
+    "baseline_kind": "frequency-matched random guessing",
+    "majority_class_baseline": 0.0917,
+    "n_splits": 1,
+    "sd_bootstrap_test": 0.0157,
+    "exceeds_baseline": true
+  },
+  "probe_modality.balanced_accuracy__enc_caption_biomedclip__logistic": {
+    "step": "probe_modality",
+    "tool": "probe",
+    "value": 0.9431,
+    "baseline": 0.1667,
+    "baseline_kind": "chance (1 / number of classes)",
+    "exceeds_baseline": true
+  },
+  "probe_modality.accuracy__enc_caption_biomedclip__logistic": {
+    "step": "probe_modality",
+    "tool": "probe",
+    "value": 0.9231
+  },
+  "probe_modality.macro_f1__enc_caption_biomedclip__knn": {
+    "step": "probe_modality",
+    "tool": "probe",
+    "value": 0.9376,
+    "baseline": 0.1658,
+    "baseline_kind": "frequency-matched random guessing",
+    "majority_class_baseline": 0.0917,
+    "n_splits": 1,
+    "sd_bootstrap_test": 0.0143,
+    "exceeds_baseline": true
+  },
+  "probe_modality.balanced_accuracy__enc_caption_biomedclip__knn": {
+    "step": "probe_modality",
+    "tool": "probe",
+    "value": 0.9508,
+    "baseline": 0.1667,
+    "baseline_kind": "chance (1 / number of classes)",
+    "exceeds_baseline": true
+  },
+  "probe_modality.accuracy__enc_caption_biomedclip__knn": {
+    "step": "probe_modality",
+    "tool": "probe",
+    "value": 0.9377
+  },
+  "probe_body_region.macro_f1__enc_image_biomedclip__logistic": {
+    "step": "probe_body_region",
+    "tool": "probe",
+    "value": 0.7984,
+    "baseline": 0.141,
+    "baseline_kind": "frequency-matched random guessing",
+    "majority_class_baseline": 0.0799,
+    "n_splits": 1,
+    "sd_bootstrap_test": 0.0229,
+    "exceeds_baseline": true
+  },
+  "probe_body_region.balanced_accuracy__enc_image_biomedclip__logistic": {
+    "step": "probe_body_region",
+    "tool": "probe",
+    "value": 0.8282,
+    "baseline": 0.1429,
+    "baseline_kind": "chance (1 / number of classes)",
+    "exceeds_baseline": true
+  },
+  "probe_body_region.accuracy__enc_image_biomedclip__logistic": {
+    "step": "probe_body_region",
+    "tool": "probe",
+    "value": 0.8546
+  },
+  "probe_body_region.macro_f1__enc_image_biomedclip__knn": {
+    "step": "probe_body_region",
+    "tool": "probe",
+    "value": 0.8113,
+    "baseline": 0.141,
+    "baseline_kind": "frequency-matched random guessing",
+    "majority_class_baseline": 0.0799,
+    "n_splits": 1,
+    "sd_bootstrap_test": 0.024,
+    "exceeds_baseline": true
+  },
+  "probe_body_region.balanced_accuracy__enc_image_biomedclip__knn": {
+    "step": "probe_body_region",
+    "tool": "probe",
+    "value": 0.8155,
+    "baseline": 0.1429,
+    "baseline_kind": "chance (1 / number of classes)",
+    "exceeds_baseline": true
+  },
+  "probe_body_region.accuracy__enc_image_biomedclip__knn": {
+    "step": "probe_body_region",
+    "tool": "probe",
+    "value": 0.8722
+  },
+  "probe_body_region.macro_f1__enc_image_dinov2__logistic": {
+    "step": "probe_body_region",
+    "tool": "probe",
+    "value": 0.7638,
+    "baseline": 0.141,
+    "baseline_kind": "frequency-matched random guessing",
+    "majority_class_baseline": 0.0799,
+    "n_splits": 1,
+    "sd_bootstrap_test": 0.0256,
+    "exceeds_baseline": true
+  },
+  "probe_body_region.balanced_accuracy__enc_image_dinov2__logistic": {
+    "step": "probe_body_region",
+    "tool": "probe",
+    "value": 0.7791,
+    "baseline": 0.1429,
+    "baseline_kind": "chance (1 / number of classes)",
+    "exceeds_baseline": true
+  },
+  "probe_body_region.accuracy__enc_image_dinov2__logistic": {
+    "step": "probe_body_region",
+    "tool": "probe",
+    "value": 0.8296
+  },
+  "probe_body_region.macro_f1__enc_image_dinov2__knn": {
+    "step": "probe_body_region",
+    "tool": "probe",
+    "value": 0.7172,
+    "baseline": 0.141,
+    "baseline_kind": "frequency-matched random guessing",
+    "majority_class_baseline": 0.0799,
+    "n_splits": 1,
+    "sd_bootstrap_test": 0.0288,
+    "exceeds_baseline": true
+  },
+  "probe_body_region.balanced_accuracy__enc_image_dinov2__knn": {
+    "step": "probe_body_region",
+    "tool": "probe",
+    "value": 0.7057,
+    "baseline": 0.1429,
+    "baseline_kind": "chance (1 / number of classes)",
+    "exceeds_baseline": true
+  },
+  "probe_body_region.accuracy__enc_image_dinov2__knn": {
+    "step": "probe_body_region",
+    "tool": "probe",
+    "value": 0.817
+  },
+  "probe_body_region.macro_f1__enc_caption_biomedclip__logistic": {
+    "step": "probe_body_region",
+    "tool": "probe",
+    "value": 0.7215,
+    "baseline": 0.141,
+    "baseline_kind": "frequency-matched random guessing",
+    "majority_class_baseline": 0.0799,
+    "n_splits": 1,
+    "sd_bootstrap_test": 0.0262,
+    "exceeds_baseline": true
+  },
+  "probe_body_region.balanced_accuracy__enc_caption_biomedclip__logistic": {
+    "step": "probe_body_region",
+    "tool": "probe",
+    "value": 0.7593,
+    "baseline": 0.1429,
+    "baseline_kind": "chance (1 / number of classes)",
+    "exceeds_baseline": true
+  },
+  "probe_body_region.accuracy__enc_caption_biomedclip__logistic": {
+    "step": "probe_body_region",
+    "tool": "probe",
+    "value": 0.782
+  },
+  "probe_body_region.macro_f1__enc_caption_biomedclip__knn": {
+    "step": "probe_body_region",
+    "tool": "probe",
+    "value": 0.8135,
+    "baseline": 0.141,
+    "baseline_kind": "frequency-matched random guessing",
+    "majority_class_baseline": 0.0799,
+    "n_splits": 1,
+    "sd_bootstrap_test": 0.0243,
+    "exceeds_baseline": true
+  },
+  "probe_body_region.balanced_accuracy__enc_caption_biomedclip__knn": {
+    "step": "probe_body_region",
+    "tool": "probe",
+    "value": 0.8104,
+    "baseline": 0.1429,
+    "baseline_kind": "chance (1 / number of classes)",
+    "exceeds_baseline": true
+  },
+  "probe_body_region.accuracy__enc_caption_biomedclip__knn": {
+    "step": "probe_body_region",
+    "tool": "probe",
+    "value": 0.8596
+  },
+  "crossmodal_image_caption.recall@1__a_to_b": {
+    "step": "crossmodal_image_caption",
+    "tool": "crossmodal",
+    "value": 0.5202,
+    "baseline": 0.0006,
+    "baseline_kind": "chance (k / candidates)",
+    "n_candidates": 1655,
+    "exceeds_baseline": true
+  },
+  "crossmodal_image_caption.recall@10__a_to_b": {
+    "step": "crossmodal_image_caption",
+    "tool": "crossmodal",
+    "value": 0.8858,
+    "baseline": 0.006,
+    "baseline_kind": "chance (k / candidates)",
+    "n_candidates": 1655,
+    "exceeds_baseline": true
+  },
+  "crossmodal_image_caption.median_rank__a_to_b": {
+    "step": "crossmodal_image_caption",
+    "tool": "crossmodal",
+    "value": 1.0,
+    "baseline": 828.0,
+    "baseline_kind": "chance (middle rank)",
+    "exceeds_baseline": false
+  },
+  "crossmodal_image_caption.recall@1__b_to_a": {
+    "step": "crossmodal_image_caption",
+    "tool": "crossmodal",
+    "value": 0.5293,
+    "baseline": 0.0006,
+    "baseline_kind": "chance (k / candidates)",
+    "n_candidates": 1655,
+    "exceeds_baseline": true
+  },
+  "crossmodal_image_caption.recall@10__b_to_a": {
+    "step": "crossmodal_image_caption",
+    "tool": "crossmodal",
+    "value": 0.8912,
+    "baseline": 0.006,
+    "baseline_kind": "chance (k / candidates)",
+    "n_candidates": 1655,
+    "exceeds_baseline": true
+  },
+  "crossmodal_image_caption.median_rank__b_to_a": {
+    "step": "crossmodal_image_caption",
+    "tool": "crossmodal",
+    "value": 1.0,
+    "baseline": 828.0,
+    "baseline_kind": "chance (middle rank)",
+    "exceeds_baseline": false
+  },
+  "crossmodal_image_caption.label_agreement@10__label:modality": {
+    "step": "crossmodal_image_caption",
+    "tool": "crossmodal",
+    "value": 0.9264,
+    "baseline": 0.2631,
+    "baseline_kind": "chance (sum of squared label frequencies)",
+    "n": 1638,
+    "exceeds_baseline": true
+  },
+  "crossmodal_image_caption.label_agreement@10__label:body_region": {
+    "step": "crossmodal_image_caption",
+    "tool": "crossmodal",
+    "value": 0.7685,
+    "baseline": 0.2204,
+    "baseline_kind": "chance (sum of squared label frequencies)",
+    "n": 403,
+    "exceeds_baseline": true
+  },
+  "umap_image.trustworthiness": {
+    "step": "umap_image",
+    "tool": "umap",
+    "value": 0.9756,
+    "baseline": 0.7926,
+    "baseline_kind": "first two principal components",
+    "n_scored": 5000,
+    "exceeds_baseline": true
+  }
+}

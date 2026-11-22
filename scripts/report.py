@@ -185,6 +185,7 @@ class Doc:
 
     def paragraph(self, s, size=BODY_PT, indent=0.0, color=common.INK):
         s = re.sub(r"\*\*(.+?)\*\*", r"\1", s)
+        s = re.sub(r"(?<![\w*])\*(?!\s)(.+?)(?<!\s)\*(?![\w*])", r"\1", s)  # *italics* -> plain
         s = re.sub(r"`([^`]+)`", r"\1", s)
         width = PAGE_W - 2 * MARGIN - indent
         for line in self.wrap(s, size, width):

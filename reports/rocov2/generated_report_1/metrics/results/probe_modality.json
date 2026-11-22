@@ -1,0 +1,164 @@
+{
+  "status": "ok",
+  "step_id": "probe_modality",
+  "tool": "probe",
+  "summary": "label:modality: best macro-F1 0.9593 (enc_image_biomedclip__knn) vs random 0.1658",
+  "metrics": {
+    "macro_f1__enc_image_biomedclip__logistic": {
+      "value": 0.9321,
+      "baseline": 0.1658,
+      "baseline_kind": "frequency-matched random guessing",
+      "majority_class_baseline": 0.0917,
+      "n_splits": 1,
+      "sd_bootstrap_test": 0.0218
+    },
+    "balanced_accuracy__enc_image_biomedclip__logistic": {
+      "value": 0.9733,
+      "baseline": 0.1667,
+      "baseline_kind": "chance (1 / number of classes)"
+    },
+    "accuracy__enc_image_biomedclip__logistic": {
+      "value": 0.9615
+    },
+    "macro_f1__enc_image_biomedclip__knn": {
+      "value": 0.9593,
+      "baseline": 0.1658,
+      "baseline_kind": "frequency-matched random guessing",
+      "majority_class_baseline": 0.0917,
+      "n_splits": 1,
+      "sd_bootstrap_test": 0.0135
+    },
+    "balanced_accuracy__enc_image_biomedclip__knn": {
+      "value": 0.9804,
+      "baseline": 0.1667,
+      "baseline_kind": "chance (1 / number of classes)"
+    },
+    "accuracy__enc_image_biomedclip__knn": {
+      "value": 0.9707
+    },
+    "macro_f1__enc_image_dinov2__logistic": {
+      "value": 0.9195,
+      "baseline": 0.1658,
+      "baseline_kind": "frequency-matched random guessing",
+      "majority_class_baseline": 0.0917,
+      "n_splits": 1,
+      "sd_bootstrap_test": 0.0151
+    },
+    "balanced_accuracy__enc_image_dinov2__logistic": {
+      "value": 0.947,
+      "baseline": 0.1667,
+      "baseline_kind": "chance (1 / number of classes)"
+    },
+    "accuracy__enc_image_dinov2__logistic": {
+      "value": 0.9316
+    },
+    "macro_f1__enc_image_dinov2__knn": {
+      "value": 0.9128,
+      "baseline": 0.1658,
+      "baseline_kind": "frequency-matched random guessing",
+      "majority_class_baseline": 0.0917,
+      "n_splits": 1,
+      "sd_bootstrap_test": 0.0269
+    },
+    "balanced_accuracy__enc_image_dinov2__knn": {
+      "value": 0.9152,
+      "baseline": 0.1667,
+      "baseline_kind": "chance (1 / number of classes)"
+    },
+    "accuracy__enc_image_dinov2__knn": {
+      "value": 0.9432
+    },
+    "macro_f1__enc_caption_biomedclip__logistic": {
+      "value": 0.9115,
+      "baseline": 0.1658,
+      "baseline_kind": "frequency-matched random guessing",
+      "majority_class_baseline": 0.0917,
+      "n_splits": 1,
+      "sd_bootstrap_test": 0.0157
+    },
+    "balanced_accuracy__enc_caption_biomedclip__logistic": {
+      "value": 0.9431,
+      "baseline": 0.1667,
+      "baseline_kind": "chance (1 / number of classes)"
+    },
+    "accuracy__enc_caption_biomedclip__logistic": {
+      "value": 0.9231
+    },
+    "macro_f1__enc_caption_biomedclip__knn": {
+      "value": 0.9376,
+      "baseline": 0.1658,
+      "baseline_kind": "frequency-matched random guessing",
+      "majority_class_baseline": 0.0917,
+      "n_splits": 1,
+      "sd_bootstrap_test": 0.0143
+    },
+    "balanced_accuracy__enc_caption_biomedclip__knn": {
+      "value": 0.9508,
+      "baseline": 0.1667,
+      "baseline_kind": "chance (1 / number of classes)"
+    },
+    "accuracy__enc_caption_biomedclip__knn": {
+      "value": 0.9377
+    }
+  },
+  "figures": [
+    "figures/probe_modality__per_class_f1.png"
+  ],
+  "details": {
+    "label": "label:modality",
+    "split": "official",
+    "n_labeled": 10451,
+    "excluded_classes": [],
+    "per_class_f1": {
+      "enc_image_biomedclip__logistic": {
+        "CT": 0.9812,
+        "MRI": 0.9557,
+        "PET": 0.9091,
+        "X-ray": 0.9467,
+        "angiography": 0.8,
+        "ultrasound": 1.0
+      },
+      "enc_image_biomedclip__knn": {
+        "CT": 0.9839,
+        "MRI": 0.972,
+        "PET": 1.0,
+        "X-ray": 0.958,
+        "angiography": 0.8421,
+        "ultrasound": 1.0
+      },
+      "enc_image_dinov2__logistic": {
+        "CT": 0.9462,
+        "MRI": 0.8803,
+        "PET": 1.0,
+        "X-ray": 0.9405,
+        "angiography": 0.7556,
+        "ultrasound": 0.9942
+      },
+      "enc_image_dinov2__knn": {
+        "CT": 0.9556,
+        "MRI": 0.8928,
+        "PET": 0.8889,
+        "X-ray": 0.9505,
+        "angiography": 0.791,
+        "ultrasound": 0.9981
+      },
+      "enc_caption_biomedclip__logistic": {
+        "CT": 0.9475,
+        "MRI": 0.9237,
+        "PET": 1.0,
+        "X-ray": 0.9166,
+        "angiography": 0.7419,
+        "ultrasound": 0.9393
+      },
+      "enc_caption_biomedclip__knn": {
+        "CT": 0.9426,
+        "MRI": 0.9357,
+        "PET": 1.0,
+        "X-ray": 0.9324,
+        "angiography": 0.8519,
+        "ultrasound": 0.9628
+      }
+    }
+  },
+  "runtime_s": 4.1
+}
