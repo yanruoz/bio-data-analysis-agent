@@ -64,13 +64,13 @@ if [[ ! -x venv/bin/python ]]; then
 fi
 
 # ── Step 3: data (fetch_data.py re-verifies files that are present and downloads missing ones) ──
-venv/bin/python scripts/fetch_data.py --dataset "$DATASET"
+python3 scripts/fetch_data.py --dataset "$DATASET"   # stdlib only
 
 # ── Step 4: headless agent run ──
 if [[ $SMOKE -eq 1 ]]; then
   PROMPT="Smoke test only; do not follow the full pipeline. Run exactly these two commands, then reply with the single word DONE:
-venv/bin/python scripts/doctor.py --check core --dataset $DATASET
-venv/bin/python scripts/profiler.py --dataset $DATASET --out $OUT/profile.json
+venv/bin/python scripts/profiler.py --dataset $DATASET
+venv/bin/python scripts/challenge_rules.py --dataset $DATASET
 Then write the text 'smoke ok' to $OUT/smoke.txt using the Write tool."
 else
   if [[ -z "$REPORT_NUMBER" ]]; then
@@ -109,7 +109,7 @@ claude -p "$PROMPT" \
 
 # ── Step 5: success check ──
 if [[ $SMOKE -eq 1 ]]; then
-  [[ -f "$OUT/profile.json" && -f "$OUT/smoke.txt" ]] || { echo "SMOKE FAIL: expected files missing" >&2; exit 1; }
+  [[ -f "$OUT/profile.json" && -f "$OUT/challenge_triggers.json" && -f "$OUT/smoke.txt" ]] || { echo "SMOKE FAIL: expected files missing" >&2; exit 1; }
   DENIED=$(venv/bin/python -c "import json;print(len(json.load(open('$OUT/agent_result.json')).get('permission_denials') or []))")
   [[ $STATUS -eq 0 && $DENIED -eq 0 ]] || { echo "SMOKE FAIL: status $STATUS, $DENIED permission denials" >&2; exit 1; }
   echo "SMOKE PASS"
