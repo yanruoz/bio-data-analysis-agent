@@ -72,3 +72,12 @@
 - Fixes after the run: italics rendered as plain text; reporting skill forbids em
   dashes and inline emphasis; M3 tools enabled; validator checks replicate,
   control level and nuisance groupings.
+
+## Sun Nov 22 late: first papalexi agent run stopped by the usage limit
+- Run reached the critic (4.9 min): objective, challenges and plan passed their
+  validators, all plan steps ran, then the Claude usage limit (5-hour window)
+  ended the session before critique.json, findings.md and the report.
+- Not a pipeline bug. Next: rerun `./run.sh papalexi_eccite "<objective>" --report-number 2`
+  after the limit resets (outputs/papalexi_eccite/ holds the partial run).
+- Note: the agent's plan did not include cpca (check the plan before rerunning;
+  the planning skill may need to make the weak-signal case for it clearer).
