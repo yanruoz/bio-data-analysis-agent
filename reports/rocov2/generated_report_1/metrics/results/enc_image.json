@@ -1,0 +1,17 @@
+{
+  "status": "ok",
+  "step_id": "enc_image",
+  "tool": "encode",
+  "summary": "image encoded with frozen biomedclip_frozen (512 dims); P3 tool status: cached (fallback_frozen_cache: P3 not synced)",
+  "metrics": {},
+  "figures": [],
+  "rep": "enc_image",
+  "details": {
+    "encoder": "biomedclip_frozen",
+    "p3_status": "cached (fallback_frozen_cache: P3 not synced)",
+    "model": "hf-hub:microsoft/BiomedCLIP-PubMedBERT_256-vit_base_patch16_224",
+    "pretraining_data": "PMC-15M: about 15 million figure-caption pairs from PubMed Central Open Access articles (images and captions).",
+    "description": "BiomedCLIP: ViT-B/16 image tower and PubMedBERT text tower trained together with a CLIP-style contrastive loss on figure-caption pairs; frozen."
+  },
+  "runtime_s": 0.1
+}

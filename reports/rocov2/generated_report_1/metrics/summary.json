@@ -1,0 +1,388 @@
+{
+  "pca_image.variance_explained": {
+    "step": "pca_image",
+    "tool": "pca",
+    "value": 0.749,
+    "baseline": 0.1211,
+    "baseline_kind": "independently permuted features",
+    "exceeds_baseline": true
+  },
+  "pca_image.pc1_variance": {
+    "step": "pca_image",
+    "tool": "pca",
+    "value": 0.0872,
+    "baseline": 0.0056,
+    "baseline_kind": "independently permuted features",
+    "exceeds_baseline": true
+  },
+  "pca_image.components_for_90pct": {
+    "step": "pca_image",
+    "tool": "pca",
+    "value": 57.0,
+    "lower_bound": false
+  },
+  "var_image.r2__label:modality": {
+    "step": "var_image",
+    "tool": "variation",
+    "value": 0.2325,
+    "baseline": 0.0008,
+    "baseline_kind": "95th percentile over 20 label permutations",
+    "n": 7934,
+    "n_groups": 6,
+    "exceeds_baseline": true
+  },
+  "var_image.knn_enrichment__label:modality": {
+    "step": "var_image",
+    "tool": "variation",
+    "value": 3.7717,
+    "baseline": 1.0101,
+    "baseline_kind": "95th percentile over 20 label permutations",
+    "exceeds_baseline": true
+  },
+  "var_image.r2__label:body_region": {
+    "step": "var_image",
+    "tool": "variation",
+    "value": 0.3309,
+    "baseline": 0.0038,
+    "baseline_kind": "95th percentile over 20 label permutations",
+    "n": 2172,
+    "n_groups": 8,
+    "exceeds_baseline": true
+  },
+  "var_image.knn_enrichment__label:body_region": {
+    "step": "var_image",
+    "tool": "variation",
+    "value": 4.0842,
+    "baseline": 1.0299,
+    "baseline_kind": "95th percentile over 20 label permutations",
+    "exceeds_baseline": true
+  },
+  "var_image.r2__split": {
+    "step": "var_image",
+    "tool": "variation",
+    "value": 0.0016,
+    "baseline": 0.0002,
+    "baseline_kind": "95th percentile over 20 label permutations",
+    "n": 8000,
+    "n_groups": 2,
+    "exceeds_baseline": true
+  },
+  "var_image.knn_enrichment__split": {
+    "step": "var_image",
+    "tool": "variation",
+    "value": 1.0175,
+    "baseline": 1.0031,
+    "baseline_kind": "95th percentile over 20 label permutations",
+    "exceeds_baseline": true
+  },
+  "umap_image.trustworthiness": {
+    "step": "umap_image",
+    "tool": "umap",
+    "value": 0.9814,
+    "baseline": 0.8068,
+    "baseline_kind": "first two principal components",
+    "n_scored": 5000,
+    "exceeds_baseline": true
+  },
+  "probe_modality.macro_f1__enc_image__knn": {
+    "step": "probe_modality",
+    "tool": "probe",
+    "value": 0.9593,
+    "baseline": 0.1658,
+    "baseline_kind": "frequency-matched random guessing",
+    "majority_class_baseline": 0.0917,
+    "n_splits": 1,
+    "sd_bootstrap_test": 0.0135,
+    "exceeds_baseline": true
+  },
+  "probe_modality.balanced_accuracy__enc_image__knn": {
+    "step": "probe_modality",
+    "tool": "probe",
+    "value": 0.9804,
+    "baseline": 0.1667,
+    "baseline_kind": "chance (1 / number of classes)",
+    "exceeds_baseline": true
+  },
+  "probe_modality.accuracy__enc_image__knn": {
+    "step": "probe_modality",
+    "tool": "probe",
+    "value": 0.9707
+  },
+  "probe_modality.macro_f1__enc_image__logistic": {
+    "step": "probe_modality",
+    "tool": "probe",
+    "value": 0.9321,
+    "baseline": 0.1658,
+    "baseline_kind": "frequency-matched random guessing",
+    "majority_class_baseline": 0.0917,
+    "n_splits": 1,
+    "sd_bootstrap_test": 0.0218,
+    "exceeds_baseline": true
+  },
+  "probe_modality.balanced_accuracy__enc_image__logistic": {
+    "step": "probe_modality",
+    "tool": "probe",
+    "value": 0.9733,
+    "baseline": 0.1667,
+    "baseline_kind": "chance (1 / number of classes)",
+    "exceeds_baseline": true
+  },
+  "probe_modality.accuracy__enc_image__logistic": {
+    "step": "probe_modality",
+    "tool": "probe",
+    "value": 0.9615
+  },
+  "probe_modality.macro_f1__enc_caption__knn": {
+    "step": "probe_modality",
+    "tool": "probe",
+    "value": 0.9376,
+    "baseline": 0.1658,
+    "baseline_kind": "frequency-matched random guessing",
+    "majority_class_baseline": 0.0917,
+    "n_splits": 1,
+    "sd_bootstrap_test": 0.0143,
+    "exceeds_baseline": true
+  },
+  "probe_modality.balanced_accuracy__enc_caption__knn": {
+    "step": "probe_modality",
+    "tool": "probe",
+    "value": 0.9508,
+    "baseline": 0.1667,
+    "baseline_kind": "chance (1 / number of classes)",
+    "exceeds_baseline": true
+  },
+  "probe_modality.accuracy__enc_caption__knn": {
+    "step": "probe_modality",
+    "tool": "probe",
+    "value": 0.9377
+  },
+  "probe_modality.macro_f1__enc_caption__logistic": {
+    "step": "probe_modality",
+    "tool": "probe",
+    "value": 0.9115,
+    "baseline": 0.1658,
+    "baseline_kind": "frequency-matched random guessing",
+    "majority_class_baseline": 0.0917,
+    "n_splits": 1,
+    "sd_bootstrap_test": 0.0157,
+    "exceeds_baseline": true
+  },
+  "probe_modality.balanced_accuracy__enc_caption__logistic": {
+    "step": "probe_modality",
+    "tool": "probe",
+    "value": 0.9431,
+    "baseline": 0.1667,
+    "baseline_kind": "chance (1 / number of classes)",
+    "exceeds_baseline": true
+  },
+  "probe_modality.accuracy__enc_caption__logistic": {
+    "step": "probe_modality",
+    "tool": "probe",
+    "value": 0.9231
+  },
+  "probe_modality.macro_f1__enc_image+enc_caption__knn": {
+    "step": "probe_modality",
+    "tool": "probe",
+    "value": 0.9612,
+    "baseline": 0.1658,
+    "baseline_kind": "frequency-matched random guessing",
+    "majority_class_baseline": 0.0917,
+    "n_splits": 1,
+    "sd_bootstrap_test": 0.0138,
+    "exceeds_baseline": true
+  },
+  "probe_modality.balanced_accuracy__enc_image+enc_caption__knn": {
+    "step": "probe_modality",
+    "tool": "probe",
+    "value": 0.9816,
+    "baseline": 0.1667,
+    "baseline_kind": "chance (1 / number of classes)",
+    "exceeds_baseline": true
+  },
+  "probe_modality.accuracy__enc_image+enc_caption__knn": {
+    "step": "probe_modality",
+    "tool": "probe",
+    "value": 0.9719
+  },
+  "probe_modality.macro_f1__enc_image+enc_caption__logistic": {
+    "step": "probe_modality",
+    "tool": "probe",
+    "value": 0.9222,
+    "baseline": 0.1658,
+    "baseline_kind": "frequency-matched random guessing",
+    "majority_class_baseline": 0.0917,
+    "n_splits": 1,
+    "sd_bootstrap_test": 0.0226,
+    "exceeds_baseline": true
+  },
+  "probe_modality.balanced_accuracy__enc_image+enc_caption__logistic": {
+    "step": "probe_modality",
+    "tool": "probe",
+    "value": 0.9605,
+    "baseline": 0.1667,
+    "baseline_kind": "chance (1 / number of classes)",
+    "exceeds_baseline": true
+  },
+  "probe_modality.accuracy__enc_image+enc_caption__logistic": {
+    "step": "probe_modality",
+    "tool": "probe",
+    "value": 0.9487
+  },
+  "probe_region.macro_f1__enc_image__knn": {
+    "step": "probe_region",
+    "tool": "probe",
+    "value": 0.8113,
+    "baseline": 0.141,
+    "baseline_kind": "frequency-matched random guessing",
+    "majority_class_baseline": 0.0799,
+    "n_splits": 1,
+    "sd_bootstrap_test": 0.024,
+    "exceeds_baseline": true
+  },
+  "probe_region.balanced_accuracy__enc_image__knn": {
+    "step": "probe_region",
+    "tool": "probe",
+    "value": 0.8155,
+    "baseline": 0.1429,
+    "baseline_kind": "chance (1 / number of classes)",
+    "exceeds_baseline": true
+  },
+  "probe_region.accuracy__enc_image__knn": {
+    "step": "probe_region",
+    "tool": "probe",
+    "value": 0.8722
+  },
+  "probe_region.macro_f1__enc_image__logistic": {
+    "step": "probe_region",
+    "tool": "probe",
+    "value": 0.7984,
+    "baseline": 0.141,
+    "baseline_kind": "frequency-matched random guessing",
+    "majority_class_baseline": 0.0799,
+    "n_splits": 1,
+    "sd_bootstrap_test": 0.0229,
+    "exceeds_baseline": true
+  },
+  "probe_region.balanced_accuracy__enc_image__logistic": {
+    "step": "probe_region",
+    "tool": "probe",
+    "value": 0.8282,
+    "baseline": 0.1429,
+    "baseline_kind": "chance (1 / number of classes)",
+    "exceeds_baseline": true
+  },
+  "probe_region.accuracy__enc_image__logistic": {
+    "step": "probe_region",
+    "tool": "probe",
+    "value": 0.8546
+  },
+  "probe_region.macro_f1__enc_caption__knn": {
+    "step": "probe_region",
+    "tool": "probe",
+    "value": 0.8135,
+    "baseline": 0.141,
+    "baseline_kind": "frequency-matched random guessing",
+    "majority_class_baseline": 0.0799,
+    "n_splits": 1,
+    "sd_bootstrap_test": 0.0243,
+    "exceeds_baseline": true
+  },
+  "probe_region.balanced_accuracy__enc_caption__knn": {
+    "step": "probe_region",
+    "tool": "probe",
+    "value": 0.8104,
+    "baseline": 0.1429,
+    "baseline_kind": "chance (1 / number of classes)",
+    "exceeds_baseline": true
+  },
+  "probe_region.accuracy__enc_caption__knn": {
+    "step": "probe_region",
+    "tool": "probe",
+    "value": 0.8596
+  },
+  "probe_region.macro_f1__enc_caption__logistic": {
+    "step": "probe_region",
+    "tool": "probe",
+    "value": 0.7215,
+    "baseline": 0.141,
+    "baseline_kind": "frequency-matched random guessing",
+    "majority_class_baseline": 0.0799,
+    "n_splits": 1,
+    "sd_bootstrap_test": 0.0262,
+    "exceeds_baseline": true
+  },
+  "probe_region.balanced_accuracy__enc_caption__logistic": {
+    "step": "probe_region",
+    "tool": "probe",
+    "value": 0.7593,
+    "baseline": 0.1429,
+    "baseline_kind": "chance (1 / number of classes)",
+    "exceeds_baseline": true
+  },
+  "probe_region.accuracy__enc_caption__logistic": {
+    "step": "probe_region",
+    "tool": "probe",
+    "value": 0.782
+  },
+  "xmod.recall@1__a_to_b": {
+    "step": "xmod",
+    "tool": "crossmodal",
+    "value": 0.5202,
+    "baseline": 0.0006,
+    "baseline_kind": "chance (k / candidates)",
+    "n_candidates": 1655,
+    "exceeds_baseline": true
+  },
+  "xmod.recall@10__a_to_b": {
+    "step": "xmod",
+    "tool": "crossmodal",
+    "value": 0.8858,
+    "baseline": 0.006,
+    "baseline_kind": "chance (k / candidates)",
+    "n_candidates": 1655,
+    "exceeds_baseline": true
+  },
+  "xmod.median_rank__a_to_b": {
+    "step": "xmod",
+    "tool": "crossmodal",
+    "value": 1.0,
+    "baseline": 828.0,
+    "baseline_kind": "chance (middle rank)",
+    "exceeds_baseline": false
+  },
+  "xmod.recall@1__b_to_a": {
+    "step": "xmod",
+    "tool": "crossmodal",
+    "value": 0.5293,
+    "baseline": 0.0006,
+    "baseline_kind": "chance (k / candidates)",
+    "n_candidates": 1655,
+    "exceeds_baseline": true
+  },
+  "xmod.recall@10__b_to_a": {
+    "step": "xmod",
+    "tool": "crossmodal",
+    "value": 0.8912,
+    "baseline": 0.006,
+    "baseline_kind": "chance (k / candidates)",
+    "n_candidates": 1655,
+    "exceeds_baseline": true
+  },
+  "xmod.median_rank__b_to_a": {
+    "step": "xmod",
+    "tool": "crossmodal",
+    "value": 1.0,
+    "baseline": 828.0,
+    "baseline_kind": "chance (middle rank)",
+    "exceeds_baseline": false
+  },
+  "xmod.label_agreement@10__label:modality": {
+    "step": "xmod",
+    "tool": "crossmodal",
+    "value": 0.9264,
+    "baseline": 0.2631,
+    "baseline_kind": "chance (sum of squared label frequencies)",
+    "n": 1638,
+    "exceeds_baseline": true
+  }
+}

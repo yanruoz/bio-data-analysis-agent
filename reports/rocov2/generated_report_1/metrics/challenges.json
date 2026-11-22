@@ -1,0 +1,210 @@
+{
+  "dataset": "rocov2",
+  "challenges": [
+    {
+      "id": "unstructured_modality",
+      "severity": "high",
+      "evidence": [
+        {
+          "path": [
+            "modalities",
+            "image",
+            "kind"
+          ],
+          "value": "image"
+        },
+        {
+          "path": [
+            "modalities",
+            "caption",
+            "kind"
+          ],
+          "value": "text"
+        }
+      ],
+      "why_it_matters": "Images and captions cannot be analyzed numerically until a pretrained encoder turns them into vectors; every later result depends on that encoder."
+    },
+    {
+      "id": "heterogeneous_inputs",
+      "severity": "medium",
+      "evidence": [
+        {
+          "path": [
+            "modalities",
+            "image",
+            "size_heterogeneous"
+          ],
+          "value": true
+        },
+        {
+          "path": [
+            "modalities",
+            "image",
+            "color_modes"
+          ],
+          "value": {
+            "L": 0.383,
+            "RGB": 0.617
+          }
+        }
+      ],
+      "why_it_matters": "Images range from 250 to 896 pixels wide and mix grayscale and RGB, so the encoder's resizing must absorb these differences or they become a nuisance signal."
+    },
+    {
+      "id": "label_input_leakage",
+      "severity": "high",
+      "evidence": [
+        {
+          "path": [
+            "modalities",
+            "caption",
+            "label_mentions",
+            "label:modality",
+            "fraction_text_contains_own_label"
+          ],
+          "value": 0.4516,
+          "threshold": 0.2,
+          "comparison": ">="
+        },
+        {
+          "path": [
+            "modalities",
+            "caption",
+            "label_mentions",
+            "label:body_region",
+            "fraction_text_contains_own_label"
+          ],
+          "value": 0.3295,
+          "threshold": 0.2,
+          "comparison": ">="
+        }
+      ],
+      "why_it_matters": "Captions name their own imaging modality in about 45% of cases and labels were partly extracted from captions, so a caption-based model would look better than an image model can be."
+    },
+    {
+      "id": "class_imbalance",
+      "severity": "high",
+      "evidence": [
+        {
+          "path": [
+            "groupings",
+            "label:modality",
+            "imbalance_ratio"
+          ],
+          "value": 70.25,
+          "threshold": 10,
+          "comparison": ">="
+        },
+        {
+          "path": [
+            "groupings",
+            "label:body_region",
+            "imbalance_ratio"
+          ],
+          "value": 79.31,
+          "threshold": 10,
+          "comparison": ">="
+        }
+      ],
+      "why_it_matters": "Body region ranges from over 1,000 chest images to 13 breast images, so accuracy would reward predicting the large classes; macro-F1 and per-class F1 are needed."
+    },
+    {
+      "id": "missing_values_or_labels",
+      "severity": "high",
+      "evidence": [
+        {
+          "path": [
+            "groupings",
+            "label:modality",
+            "missing_fraction"
+          ],
+          "value": 0.0083,
+          "threshold": 0,
+          "comparison": ">"
+        },
+        {
+          "path": [
+            "groupings",
+            "label:body_region",
+            "missing_fraction"
+          ],
+          "value": 0.7279,
+          "threshold": 0,
+          "comparison": ">"
+        }
+      ],
+      "why_it_matters": "Body region exists only for X-ray images, so its missingness is tied to modality; any body-region model learns X-ray images only and cannot be applied to other modalities."
+    },
+    {
+      "id": "small_groups",
+      "severity": "medium",
+      "evidence": [
+        {
+          "path": [
+            "groupings",
+            "label:body_region",
+            "n_small_groups"
+          ],
+          "value": 1,
+          "threshold": 0,
+          "comparison": ">"
+        },
+        {
+          "path": [
+            "groupings",
+            "label:body_region",
+            "small_groups"
+          ],
+          "value": [
+            "breast"
+          ]
+        }
+      ],
+      "why_it_matters": "Some body-region classes have fewer than 30 images, so their per-class scores are unstable and may need to be excluded or reported with caution."
+    },
+    {
+      "id": "multimodal_paired",
+      "severity": "high",
+      "evidence": [
+        {
+          "path": [
+            "multimodal",
+            "n_modalities"
+          ],
+          "value": 2,
+          "threshold": 2,
+          "comparison": ">="
+        },
+        {
+          "path": [
+            "multimodal",
+            "kinds"
+          ],
+          "value": {
+            "image": "image",
+            "caption": "text"
+          }
+        }
+      ],
+      "why_it_matters": "Every image has a caption, so agreement between the two modalities can be measured and used to judge whether captions are trustworthy descriptions of the images."
+    },
+    {
+      "id": "pretraining_overlap",
+      "severity": "medium",
+      "evidence": [
+        {
+          "path": [
+            "caveat_flags",
+            "pretraining_overlap"
+          ],
+          "value": [
+            "Pretrained biomedical image-text models were trained on PubMed Central figure-caption pairs.",
+            "Some of these images may have been in their training data, which can inflate zero-shot results."
+          ]
+        }
+      ],
+      "why_it_matters": "The frozen encoder was trained on PubMed Central figures, which may include these images, so its scores may be optimistic for truly new images."
+    }
+  ],
+  "dismissed": []
+}

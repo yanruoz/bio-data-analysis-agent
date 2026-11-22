@@ -1,0 +1,61 @@
+{
+  "status": "ok",
+  "step_id": "pca_image",
+  "tool": "pca",
+  "summary": "PCA 30 components capture 0.749 of variance (permuted-feature baseline 0.121)",
+  "metrics": {
+    "variance_explained": {
+      "value": 0.749,
+      "baseline": 0.1211,
+      "baseline_kind": "independently permuted features"
+    },
+    "pc1_variance": {
+      "value": 0.0872,
+      "baseline": 0.0056,
+      "baseline_kind": "independently permuted features"
+    },
+    "components_for_90pct": {
+      "value": 57.0,
+      "lower_bound": false
+    }
+  },
+  "figures": [
+    "figures/pca_image__scree.png"
+  ],
+  "rep": "pca_image",
+  "details": {
+    "explained_variance_ratio": [
+      0.0872,
+      0.067,
+      0.0573,
+      0.0506,
+      0.0393,
+      0.0311,
+      0.03,
+      0.0273,
+      0.0269,
+      0.0254,
+      0.0233,
+      0.0229,
+      0.0217,
+      0.0209,
+      0.0194,
+      0.0182,
+      0.0176,
+      0.0169,
+      0.0158,
+      0.0149,
+      0.0143,
+      0.014,
+      0.0126,
+      0.0123,
+      0.0114,
+      0.0112,
+      0.0108,
+      0.0098,
+      0.0096,
+      0.0091
+    ]
+  },
+  "runtime_s": 1.1
+}

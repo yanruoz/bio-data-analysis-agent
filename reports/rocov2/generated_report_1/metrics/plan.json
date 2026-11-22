@@ -1,0 +1,278 @@
+{
+  "seed": 0,
+  "steps": [
+    {
+      "id": "enc_image",
+      "tool": "encode",
+      "inputs": {
+        "modality": "image"
+      },
+      "params": {
+        "encoder": "biomedclip_frozen"
+      },
+      "addresses": [
+        "unstructured_modality",
+        "heterogeneous_inputs",
+        "pretraining_overlap"
+      ],
+      "answers": [],
+      "evidence": [
+        {
+          "path": [
+            "modalities",
+            "image",
+            "cached_encoders"
+          ],
+          "value": [
+            "biomedclip_frozen",
+            "dinov2_vitb14_frozen"
+          ]
+        }
+      ],
+      "reason": "Images need a pretrained encoder; the biomedical CLIP encoder is cached and shares a space with the caption encoder, which the cross-modal check needs."
+    },
+    {
+      "id": "enc_caption",
+      "tool": "encode",
+      "inputs": {
+        "modality": "caption"
+      },
+      "params": {
+        "encoder": "biomedclip_frozen"
+      },
+      "addresses": [
+        "unstructured_modality",
+        "multimodal_paired"
+      ],
+      "answers": [],
+      "evidence": [
+        {
+          "path": [
+            "modalities",
+            "caption",
+            "cached_encoders"
+          ],
+          "value": [
+            "biomedclip_frozen"
+          ]
+        }
+      ],
+      "reason": "Captions are encoded with the same model as the images so image-caption agreement can be measured without fitting a mapping."
+    },
+    {
+      "id": "pca_image",
+      "tool": "pca",
+      "inputs": {
+        "rep": "step:enc_image"
+      },
+      "params": {
+        "n_components": 30
+      },
+      "addresses": [],
+      "answers": [
+        "q1"
+      ],
+      "evidence": [
+        {
+          "path": [
+            "modalities",
+            "image",
+            "diagnostic_space",
+            "explained_variance_total"
+          ],
+          "value": 0.7414
+        }
+      ],
+      "reason": "Thirty components keep most image-embedding variance (the profile's 30-component fit keeps the share cited) while making variance attribution per component stable."
+    },
+    {
+      "id": "var_image",
+      "tool": "variation",
+      "inputs": {
+        "rep": "step:pca_image"
+      },
+      "params": {
+        "groupings": [
+          "label:modality",
+          "label:body_region",
+          "split"
+        ]
+      },
+      "addresses": [
+        "missing_values_or_labels"
+      ],
+      "answers": [
+        "q1",
+        "q3"
+      ],
+      "evidence": [
+        {
+          "path": [
+            "modalities",
+            "image",
+            "group_structure",
+            "split",
+            "variance_explained_by_group"
+          ],
+          "value": 0.0015
+        }
+      ],
+      "reason": "Ranks modality, body region and the train/test split as sources of image variation with permutation baselines; a split effect would mean a naive model is evaluated on shifted data."
+    },
+    {
+      "id": "umap_image",
+      "tool": "umap",
+      "inputs": {
+        "rep": "step:pca_image"
+      },
+      "params": {
+        "color_by": [
+          "label:modality",
+          "label:body_region"
+        ]
+      },
+      "addresses": [
+        "class_imbalance"
+      ],
+      "answers": [
+        "q1"
+      ],
+      "evidence": [
+        {
+          "path": [
+            "groupings",
+            "label:modality",
+            "imbalance_ratio"
+          ],
+          "value": 70.25
+        }
+      ],
+      "reason": "A picture of how the imaging modalities and body regions separate; it shows where small classes sit, but the numbers come from the variation and probe steps."
+    },
+    {
+      "id": "probe_modality",
+      "tool": "probe",
+      "inputs": {
+        "reps": [
+          "step:enc_image",
+          "step:enc_caption"
+        ],
+        "label": "label:modality"
+      },
+      "params": {
+        "models": [
+          "knn",
+          "logistic"
+        ],
+        "concat": true
+      },
+      "addresses": [
+        "label_input_leakage",
+        "class_imbalance"
+      ],
+      "answers": [
+        "q2",
+        "q3"
+      ],
+      "evidence": [
+        {
+          "path": [
+            "modalities",
+            "caption",
+            "label_mentions",
+            "label:modality",
+            "fraction_text_contains_own_label"
+          ],
+          "value": 0.4516
+        }
+      ],
+      "reason": "Compares image-only and caption-only prediction of modality with macro-F1; if captions win clearly that is the leakage a naive model would exploit."
+    },
+    {
+      "id": "probe_region",
+      "tool": "probe",
+      "inputs": {
+        "reps": [
+          "step:enc_image",
+          "step:enc_caption"
+        ],
+        "label": "label:body_region"
+      },
+      "params": {
+        "models": [
+          "knn",
+          "logistic"
+        ],
+        "concat": false,
+        "min_class_train": 10
+      },
+      "addresses": [
+        "small_groups",
+        "missing_values_or_labels"
+      ],
+      "answers": [
+        "q2",
+        "q3"
+      ],
+      "evidence": [
+        {
+          "path": [
+            "groupings",
+            "label:body_region",
+            "n_small_groups"
+          ],
+          "value": 1
+        },
+        {
+          "path": [
+            "groupings",
+            "label:body_region",
+            "missing_fraction"
+          ],
+          "value": 0.7279
+        }
+      ],
+      "reason": "Body region exists only for X-ray images and has small classes; per-class F1 shows which regions are learnable from images and which are too rare."
+    },
+    {
+      "id": "xmod",
+      "tool": "crossmodal",
+      "inputs": {
+        "reps": [
+          "step:enc_image",
+          "step:enc_caption"
+        ]
+      },
+      "params": {
+        "labels": [
+          "label:modality"
+        ]
+      },
+      "addresses": [
+        "multimodal_paired"
+      ],
+      "answers": [
+        "q3"
+      ],
+      "evidence": [
+        {
+          "path": [
+            "multimodal",
+            "agreement",
+            "image~caption",
+            "knn_overlap"
+          ],
+          "value": 0.1749
+        }
+      ],
+      "reason": "Measures whether captions match their own images; low agreement would mean caption-derived labels are unreliable descriptions of the images."
+    }
+  ],
+  "deferred": [],
+  "not_used": [
+    {
+      "tool": "cluster",
+      "reason": "The declared labels already give the structure to audit; clusters would add a second unlabeled partition without answering a question here."
+    }
+  ]
+}

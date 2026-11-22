@@ -1,0 +1,59 @@
+{
+  "status": "ok",
+  "step_id": "xmod",
+  "tool": "crossmodal",
+  "summary": "step:enc_image vs step:enc_caption: recall@10 0.8858 (chance 0.006) via shared encoder space (cosine)",
+  "metrics": {
+    "recall@1__a_to_b": {
+      "value": 0.5202,
+      "baseline": 0.0006,
+      "baseline_kind": "chance (k / candidates)",
+      "n_candidates": 1655
+    },
+    "recall@10__a_to_b": {
+      "value": 0.8858,
+      "baseline": 0.006,
+      "baseline_kind": "chance (k / candidates)",
+      "n_candidates": 1655
+    },
+    "median_rank__a_to_b": {
+      "value": 1.0,
+      "baseline": 828.0,
+      "baseline_kind": "chance (middle rank)"
+    },
+    "recall@1__b_to_a": {
+      "value": 0.5293,
+      "baseline": 0.0006,
+      "baseline_kind": "chance (k / candidates)",
+      "n_candidates": 1655
+    },
+    "recall@10__b_to_a": {
+      "value": 0.8912,
+      "baseline": 0.006,
+      "baseline_kind": "chance (k / candidates)",
+      "n_candidates": 1655
+    },
+    "median_rank__b_to_a": {
+      "value": 1.0,
+      "baseline": 828.0,
+      "baseline_kind": "chance (middle rank)"
+    },
+    "label_agreement@10__label:modality": {
+      "value": 0.9264,
+      "baseline": 0.2631,
+      "baseline_kind": "chance (sum of squared label frequencies)",
+      "n": 1638
+    }
+  },
+  "figures": [
+    "figures/xmod__retrieval.png"
+  ],
+  "details": {
+    "a": "step:enc_image",
+    "b": "step:enc_caption",
+    "comparison": "shared encoder space (cosine)",
+    "split": "official",
+    "n_test": 1655
+  },
+  "runtime_s": 0.3
+}
