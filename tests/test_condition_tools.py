@@ -46,7 +46,13 @@ def make_screen(root):
     d = root / NAME
     d.mkdir()
     ad.AnnData(sp.csr_matrix(X), obs=obs, var=pd.DataFrame(index=[f"g{j}" for j in range(p)])).write_h5ad(d / "rna.h5ad")
+    # 4-feature panel: only P0 drops (to a third) in HIT; P1-P3 are unchanged
+    pm = np.array([300.0, 100.0, 100.0, 100.0]) * np.ones((n, 4))
+    pm[hit, 0] /= 3
+    P = rng.poisson(pm * np.exp(rng.normal(0, 0.2, (n, 1)))).astype(np.float32)
+    ad.AnnData(sp.csr_matrix(P), obs=obs, var=pd.DataFrame(index=[f"P{j}" for j in range(4)])).write_h5ad(d / "prot.h5ad")
     (d / "DATA_DESCRIPTION.md").write_text("# s\n\n## Loading\n- modality.rna: file=rna.h5ad | kind=counts\n"
+                                           "- modality.prot: file=prot.h5ad | kind=counts\n"
                                            "- design.condition: column=cond | control=ctrl\n- batch.replicate: column=rep\n")
 
 
@@ -76,6 +82,16 @@ class TestConditionTools(unittest.TestCase):
         self.assertEqual(pc["HIT"]["n_replicates"], 3)
         top = {t["feature"] for t in pc["HIT"]["top_features"]}
         self.assertTrue(top <= {f"g{j}" for j in range(200, 230)})
+
+    def test_small_panel_normalization(self):
+        def lfc(norm):
+            res = de.run(common.Context(NAME, "de_p_" + norm), {"modality": "prot", "condition": "design:condition"},
+                         {"control": "ctrl", "replicate": "batch:replicate", "normalization": norm})
+            return res["details"]["per_condition"]["HIT"]["log2fc_all"]
+        lib, mean = lfc("library_size"), lfc("per_cell_mean")
+        self.assertLess(mean["P0"], -1.2)
+        self.assertTrue(all(abs(mean[f"P{j}"]) < 0.15 for j in (1, 2, 3)))
+        self.assertTrue(all(lib[f"P{j}"] > 0.4 for j in (1, 2, 3)))  # the compositional artifact
 
     def test_per_cell_mode_is_exploratory(self):
         res = de.run(common.Context(NAME, "de_cell"), {"modality": "rna", "condition": "design:condition"},

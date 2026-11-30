@@ -101,6 +101,9 @@ def run(ctx, inputs, params):
         levels = [c for c in levels if c in params["conditions"]]
     min_cells = int(params.get("min_cells", 20))  # per condition x replicate; smaller pseudobulks are too noisy
     rep_ref = params.get("replicate")
+    norm = params.get("normalization", "library_size")
+    if norm not in ("library_size", "per_cell_mean"):
+        raise ValueError("params.normalization must be 'library_size' or 'per_cell_mean'")
     figs, per_cond, metrics = [], {}, {}
     if rep_ref:
         rep = np.asarray(ctx.grouping(rep_ref), dtype=object)
@@ -113,8 +116,11 @@ def run(ctx, inputs, params):
             m = (cond == c) & (rep == r)
             v = np.asarray(X[m].sum(axis=0)).ravel()
             return v, int(m.sum())
-        ref_pb = {r: pb(ref, r)[0] for r in reps_ok}
-        def logcpm(v):
+        ref_pb = {r: pb(ref, r) for r in reps_ok}
+        def logcpm(vn):
+            v, n = vn
+            if norm == "per_cell_mean":  # no division by the panel total: avoids compositional coupling in small panels
+                return np.log2(v / max(n, 1) + 1)
             return np.log2(v / max(v.sum(), 1) * 1e6 + 1)
         # feature filter: expressed in the reference pseudobulks
         ref_cpm = np.vstack([logcpm(ref_pb[r]) for r in reps_ok])
@@ -125,7 +131,7 @@ def run(ctx, inputs, params):
             if len(rs) < 2:
                 per_cond[c] = {"status": "too few replicates with enough cells", "n_replicates": len(rs)}
                 continue
-            D = np.vstack([logcpm(pb(c, r)[0])[keep] - logcpm(ref_pb[r])[keep] for r in rs])
+            D = np.vstack([logcpm(pb(c, r))[keep] - logcpm(ref_pb[r])[keep] for r in rs])
             t, p, lfc, dft = paired_test(D, moderate)
             q = bh(p)
             n_de = int((q < FDR).sum())
@@ -148,12 +154,12 @@ def run(ctx, inputs, params):
                 entry["q_all"] = {str(n): common.rnd(v, 6) for n, v in zip(names[keep], q)}
             per_cond[c] = entry
         mode = "pseudobulk paired " + ("moderated t (empirical Bayes)" if moderate else "t-test")
-        details_extra = {"replicates_used": [str(r) for r in reps_ok], "n_features_tested": int(keep.sum())}
+        details_extra = {"replicates_used": [str(r) for r in reps_ok], "n_features_tested": int(keep.sum()), "normalization": norm}
     else:
         mode = "per-cell Wilcoxon rank-sum (EXPLORATORY: cells treated as independent)"
         Xd = X
         lib_ = np.asarray(Xd.sum(axis=1)).ravel(); lib_[lib_ == 0] = 1
-        Xn = sp.diags(1e4 / lib_) @ Xd; Xn.data = np.log1p(Xn.data); Xn = Xn.tocsc()
+        Xn = (sp.csr_matrix(Xd, dtype=float, copy=True) if norm == "per_cell_mean" else sp.diags(1e4 / lib_) @ Xd); Xn.data = np.log1p(Xn.data); Xn = Xn.tocsc()
         refm = cond == ref
         det = np.asarray((Xn[refm] > 0).mean(axis=0)).ravel()
         keep = det >= 0.05

@@ -105,3 +105,13 @@
   scratch cache) reproduces the cached biomedclip embeddings (min cosine 1.0, image
   and caption). All tests pass.
 - tool_menu: crossmodal source relabelled "new" (it never called P3).
+
+## Sun Nov 29: de normalization for small panels (critic finding 1 of report 2)
+- `de` gains `normalization: library_size | per_cell_mean`; the planning skill says to
+  use per_cell_mean for a targeted panel. New synthetic test: one of 4 features drops;
+  per_cell_mean calls only it, library_size shows the false rises.
+- Real papalexi protein, per_cell_mean vs library_size: CD86/CD366 rises in the IFN-gamma
+  pathway knockouts disappear; PDL1 log2FC JAK2 -1.306 (was -0.604); PDL2 also falls
+  (about -0.5); the BRD4 protein effect disappears (it was the artifact).
+- Rerunning report 2 with this tool; rerunning report 1 after (it predates the
+  em-dash/italics fixes).

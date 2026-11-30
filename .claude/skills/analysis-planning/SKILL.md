@@ -22,7 +22,7 @@ Work from `challenges.json` and `objective.json`, not from the menu:
 |---|---|
 | Image or text modality | `encode` with a cached encoder for that modality; if two modalities share one multi-modal encoder, use it for both so agreement can be measured in one space |
 | Sparse counts, many features | `preprocess` (normalize, log1p, `n_top_features` 1000-3000, standardize), then `pca` |
-| A targeted panel (few features) | `preprocess` with `n_top_features: null`; skip `pca` unless needed as input; test features directly |
+| A targeted panel (few features) | `preprocess` with `n_top_features: null`; skip `pca` unless needed as input; test features directly; in `de`, set `normalization: per_cell_mean`, because dividing by the total of a few features makes one feature's drop look like rises in the others |
 | Batch, replicate or split structure to measure | `variation` on the PCA representation with the batch and the label/condition groupings together, so their sizes can be compared |
 | Labels whose learnability is the question | `probe` from each modality separately (and `concat` if fusion matters); macro-F1 is the headline under imbalance |
 | A label possibly leaked through one input | `probe` from each input separately; the gap between the leaking input and the others is the measurement |
