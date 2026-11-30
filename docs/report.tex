@@ -123,6 +123,112 @@ contrastive PCA & new & directions varying in perturbed cells but not in control
 \label{tab:menu}
 \end{table}
 
-%%RESULTS%%
+\textbf{The same agent decides differently on different data.} Table~\ref{tab:three} shows the decisions on the two
+submitted datasets and on a third dataset used only as a robustness check (10x Multiome PBMCs, RNA and ATAC, one donor;
+steps 1--4 only). Three choices show the planning logic:
+\begin{itemize}
+\item \emph{Contrastive PCA on papalexi.} Replicate (R$^2$ 0.0517) and cell cycle (0.0604) were each nearly as large as
+  the perturbation effect (0.07), and the median perturbation shifted cells only 0.122 control spreads (null 0.0747).
+  The agent's reason: the 2,386 control cells ``carry the same replicate and cycle variation as perturbed cells, so they
+  are a large background''; contrastive PCA tests whether perturbation structure survives once that shared variation is
+  removed.
+\item \emph{Pseudobulk because replicates exist.} The agent summed counts per perturbation and replicate and tested
+  across the three usable replicates, dropping a replicate with 4 control cells; the validator would have rejected a
+  per-cell test. For the 4-protein panel it chose per-cell-mean normalization, so that a PD-L1 drop would not appear as
+  rises in the other three proteins.
+\item \emph{No contrastive PCA where there are no controls.} On ROCOv2 and PBMC the agent left contrastive PCA out
+  (``needs a background (control) condition; no condition grouping exists''), and on PBMC it dismissed the fired
+  cell-cycle rule as a judgment call: cycle scores explain 0.0469 of RNA variance against 0.7281 for cell type, and
+  regressing them from RNA only would distort the RNA-versus-ATAC comparison.
+\end{itemize}
+
+\begin{table}[h]
+\centering\footnotesize
+\begin{tabularx}{\textwidth}{@{}l X X X@{}}
+\toprule
+ & ROCOv2 (image + caption) & papalexi (RNA + 4 proteins, CRISPR) & PBMC (RNA + ATAC), plan only \\
+\midrule
+High-severity challenges & unstructured inputs, label leakage (0.452 of captions name their modality), imbalance (79.3-fold), missing labels (0.728), paired modalities
+ & weak signal, replicate effect, cell cycle, paired modalities
+ & labels built from the inputs, imbalance (212.83-fold), paired modalities \\
+Chosen & two frozen image encoders (biomedical and general), variance decomposition, label probes per input, cross-modal agreement, clustering
+ & cell-cycle scores, variance decomposition with and without cycle regression, pseudobulk tests (RNA, protein), energy distance, contrastive PCA, cross-modal agreement
+ & per-modality preprocessing and PCA, clustering per modality, label probes, cross-modal agreement \\
+Not used (reason) & count tools, contrastive PCA (no control group)
+ & probe, clustering (identity prediction not asked)
+ & contrastive PCA, DE, energy distance (no condition), cell cycle (dismissed) \\
+Run & 10 steps, 7.2 min, critic: 8 findings & 14 steps, about 8 min, critic: 10 findings & 10 steps planned, 2.0 min \\
+\bottomrule
+\end{tabularx}
+\caption{Decisions on three datasets. Numbers are from the final runs.}
+\label{tab:three}
+\end{table}
+
+\section{How the agent is kept honest}
+
+\begin{itemize}
+\item \textbf{Validators} block each stage until its JSON passes (Sections 2 and 3).
+\item \textbf{Critic.} A separate subagent sees only the profile, plan, metrics, results and figures, never the
+  builder's reasoning or text, and checks eight things: whether each question has a metric with a baseline, challenge
+  coverage, pseudoreplication, gaps within the spread, confounding, leakage, small groups, and unjustified reasons. The
+  agent must answer every finding in \code{critique_response.json} (what changed, effect on the final result); it may
+  make one bounded fix when a finding shows a step was wrong.
+\item \textbf{Traced numbers.} \code{report.py} refuses to build if any decimal in the text matches no artifact value,
+  has more than 3 significant figures, if plan step ids appear in prose, if a reason or limitation is repeated, or if
+  the report exceeds 15 pages.
+\item \textbf{Generic instructions.} A test fails if a skill or \code{AGENT.md} contains a dataset, gene or file name,
+  so the decisions above come from each dataset's profile rather than from instructions written for it.
+\end{itemize}
+
+\section{Results}
+
+\textbf{papalexi (ECCITE-seq, 25 CRISPR targets).} In replicate-level pseudobulk tests, JAK2 (2369 genes at FDR below
+0.05), IFNGR2 (2253), IFNGR1 (1707), SMAD4 (1016) and STAT1 (886) change the transcriptome, IRF1 passes with 3 genes,
+and the other 18 tested perturbations have none (sign-flip null median 0). On protein, 8 of 24 perturbations change at
+least one protein; STAT1, JAK2 and IFNGR2 lower PD-L1 by a log2 fold change of about $-1.07$ to $-1.31$ and also lower
+PD-L2 and CD86. This matches the known biology of the screen: losing the interferon-gamma receptor or its JAK--STAT
+signaling removes interferon-induced PD-L1. Perturbation, cell cycle and replicate explain similar shares of RNA
+variance (0.0686, 0.0627, 0.0513; permutation at most 0.0035); after cycle regression the perturbation share is 0.0656.
+Contrastive PCA cut replicate R$^2$ from 0.0668 to 0.0094 and cycle R$^2$ from 0.0692 to 0.0097, and raised held-out
+perturbation separation (kNN macro-F1) from 0.106 to 0.136 (chance 0.0417); Figure~\ref{fig:cpca}.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.62\textwidth]{../reports/papalexi_eccite/generated_report_2/figures/cpca_rna__cpca.png}
+\caption{papalexi, from generated report 2. Left: PCA of perturbed cells. Right: contrastive PCA with control cells as
+background; STAT1, JAK2 and IFNGR2 cells split into a separated group and a group that overlaps controls, consistent
+with guides that did not produce a knockout.}
+\label{fig:cpca}
+\end{figure}
+
+\textbf{ROCOv2 (radiology figures and captions), audit before training a classifier.} The labels, not the split,
+drive image variation: modality explains R$^2$ 0.163 of image-embedding variance and body region 0.217 within X-rays,
+against 0.0012 for the train/test split. Both labels are learnable from images: a logistic probe on the general-domain
+DINOv2 encoder reaches macro-F1 0.92 (bootstrap SD 0.0151) for modality and 0.785 (SD 0.0269) for body region, against
+majority baselines of 0.0917 and 0.0694. The agent quoted DINOv2 as the headline because the biomedical encoder was
+pretrained on figures from the same source. It flagged what would mislead a naive model: 79.3-fold imbalance, body
+region existing only for X-rays (0.728 unlabelled), and captions that name their own label (0.452), which it could not
+measure with a model and reported as unmeasured rather than absent.
+
+\section{Strengths and limitations}
+
+\textbf{Strengths.} Decisions are visible and checkable: each challenge cites profile values, each step names the
+challenges it addresses, and every report number traces to a file. The agent adapts to the data (Table~\ref{tab:three})
+from generic instructions. The critic changed conclusions in both runs: on papalexi, cell-level energy-distance hits
+without replicate support were downgraded to candidates; on ROCOv2, ``captions are safe'' became ``leakage unmeasured''.
+
+\textbf{Limitations.} (1) The pseudobulk differential test has no cell-cycle covariate, so replicate-level DE counts
+are not cycle-adjusted; cycle effects were checked only through variance decomposition and cycle-regressed effect
+sizes. (2) Protein normalization across only 4 proteins is unstable: dividing by the panel total created false rises in
+the first run, and the per-cell-mean option used in the final run still leaves per-cell antibody-tag depth differences
+in the data. (3) With three usable replicates, large protein effects (for example IFNGR1 on PD-L1) miss significance.
+(4) The tool menu is fixed; when a needed test is missing (a caption keyword baseline on ROCOv2, a perturbation-level
+RNA--protein agreement statistic on papalexi), the agent can only report the question as unanswered. (5) Thresholds in
+the challenge rules were set by hand while developing on these three datasets, so they are untested elsewhere.
+
+\textbf{Implications for biomedical research.} The useful part of an analysis agent is less the methods it runs than
+the checks around them: the replicate as the unit of inference, a baseline for every metric, an independent critic,
+and numbers that trace to files. These make an automated analysis something a scientist can audit, which matters more
+than speed when results guide experiments.
 
 \end{document}
