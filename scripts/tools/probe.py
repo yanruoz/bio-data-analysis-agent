@@ -115,10 +115,10 @@ def run(ctx, inputs, params):
     width = 0.8 / len(keys)
     for i, k in enumerate(keys):
         ax.bar(np.arange(len(classes)) + i * width, [pcm[k][c] for c in classes], width=width * 0.92,
-               color=common.SERIES[i % 8], label=k.rsplit("__", 1)[0])
+               color=common.SERIES[i % 8], label=" + ".join(common.readable_ref(ctx, "step:" + n) for n in k.rsplit("__", 1)[0].split("+")))
     ax.set_xticks(np.arange(len(classes)) + width * (len(keys) - 1) / 2, classes, rotation=30, ha="right")
     ax.set_ylabel("F1 (test)"); ax.set_ylim(0, 1)
-    ax.set_title(f"Per-class F1 for {label} (logistic probe)")
+    ax.set_title(f"Per-class F1 for {common.readable_ref(ctx, label)} (logistic probe)")
     ax.legend(fontsize=7, loc="upper left", bbox_to_anchor=(1.01, 1.0))
     fig.tight_layout(); fig.savefig(ctx.fig_path("per_class_f1")); plt.close(fig)
     best = max((k for k in out if k.startswith("macro_f1__")), key=lambda k: out[k]["value"])

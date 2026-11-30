@@ -47,7 +47,7 @@ def run(ctx, inputs, params):
         im = ax.imshow(frac.values, cmap=LinearSegmentedColormap.from_list("s", common.SEQ), vmin=0, vmax=1, aspect="auto")
         ax.set_xticks(range(frac.shape[1]), frac.columns, rotation=45, ha="right")
         ax.set_yticks(range(frac.shape[0]), [f"c{c} (n={tab.sum(1)[c]})" for c in frac.index])
-        ax.set_title(f"Cluster composition by {g}")
+        ax.set_title(f"Cluster composition by {common.readable_ref(ctx, g)}")
         fig.colorbar(im, ax=ax, shrink=0.8, label="fraction of cluster")
         fig.tight_layout(); fig.savefig(ctx.fig_path("composition")); plt.close(fig)
         figs.append(ctx.rel(ctx.fig_path("composition")))

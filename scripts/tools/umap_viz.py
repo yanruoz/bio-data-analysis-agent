@@ -36,9 +36,9 @@ def run(ctx, inputs, params):
             v = np.asarray(vals, dtype=float)
             sc = ax.scatter(U[:, 0], U[:, 1], s=2, c=v, cmap=_seq_cmap(), linewidths=0, rasterized=True)
             fig.colorbar(sc, ax=ax, shrink=0.7)
-            ax.set_title(g); ax.set_xticks([]); ax.set_yticks([])
+            ax.set_title(common.readable_ref(ctx, g)); ax.set_xticks([]); ax.set_yticks([])
         else:
-            common.scatter_by_group(ax, U, vals, g or "all samples")
+            common.scatter_by_group(ax, U, vals, common.readable_ref(ctx, g) if g else "all samples")
     fig.suptitle(f"UMAP of {inputs['rep'].split(':', 1)[1]} (visualization only)", fontsize=10)
     fig.tight_layout(); fig.savefig(ctx.fig_path("umap")); plt.close(fig)
     return {"summary": f"UMAP of {len(rows)} samples; trustworthiness {tw_u:.3f} vs {tw_p:.3f} for the first two PCs",

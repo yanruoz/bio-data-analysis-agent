@@ -146,3 +146,13 @@
   tool table); results, strengths/limitations and slides not written yet.
 - Next: if the pbmc plan needs a skill change, rerun both reports from empty outputs; then
   rebuild deliverables (report.py), fill report.tex from final numbers only, slides outline.
+
+## Mon Nov 30 early: pbmc check result, final runs
+- pbmc --until-plan: cpca NOT chosen (not_used: "Needs a background (control) population;
+  this sample has no control condition"), nor de/effect_size. No skill change needed. The
+  run ended on an API error before fixing one validator error ("usual" in a reason).
+- rocov2 rerun died at 4.6 min (usage limit). 
+- Readable labels now in probe, cluster and UMAP figures too; labels carry the encoder
+  name so two encoders on one modality are distinguishable.
+- Final runs from empty outputs, all at the same commit: rocov2, papalexi (rerun so its
+  figures use the readable labels), pbmc --until-plan.

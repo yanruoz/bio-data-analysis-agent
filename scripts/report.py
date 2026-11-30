@@ -373,7 +373,8 @@ def step_modality(plan, step, depth=0):
     steps = {st["id"]: st for st in plan.get("steps", [])}
     ins = step.get("inputs", {})
     if "modality" in ins:
-        return str(ins["modality"])
+        enc = (step.get("params") or {}).get("encoder")
+        return f"{ins['modality']}, {enc}" if enc else str(ins["modality"])
     refs = [ins.get("rep")] + list(ins.get("reps", []) or [])
     mods = []
     for r in refs:

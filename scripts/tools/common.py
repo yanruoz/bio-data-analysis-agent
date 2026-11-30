@@ -48,7 +48,8 @@ def readable_ref(ctx, ref):
         for _ in range(10):
             ins = cur.get("inputs", {})
             if "modality" in ins:
-                mod = ins["modality"]; break
+                enc = (cur.get("params") or {}).get("encoder")
+                mod = f"{ins['modality']}, {enc}" if enc else ins["modality"]; break
             r = ins.get("rep")
             if not (isinstance(r, str) and r.startswith("step:") and r[5:] in steps):
                 break
