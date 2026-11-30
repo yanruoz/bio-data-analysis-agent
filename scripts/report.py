@@ -410,7 +410,7 @@ def challenge_rows(challenges, plan):
 
 
 def plan_rows(plan):
-    return [[st["id"], f"{readable_step(plan, st)}; {st['tool']} ({MENU.get(st['tool'], {}).get('source', '')})",
+    return [[st["id"], f"{readable_step(plan, st)} [{MENU.get(st['tool'], {}).get('source', '')}]",
              ", ".join(a.replace("_", " ") for a in st.get("addresses", [])) or "-",
              ", ".join(st.get("answers", [])) or "-"] for st in plan.get("steps", [])]
 

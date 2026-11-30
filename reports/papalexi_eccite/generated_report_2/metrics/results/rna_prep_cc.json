@@ -1,11 +1,11 @@
 {
   "status": "ok",
-  "step_id": "rna_pre_ccreg",
+  "step_id": "rna_prep_cc",
   "tool": "preprocess",
   "summary": "rna: normalize_total_1e4+log1p -> top_variance_2000 -> regress_out:step:cc_scores -> standardize; 20729 x 2000",
   "metrics": {},
   "figures": [],
-  "rep": "rna_pre_ccreg",
+  "rep": "rna_prep_cc",
   "details": {
     "steps": [
       "normalize_total_1e4+log1p",

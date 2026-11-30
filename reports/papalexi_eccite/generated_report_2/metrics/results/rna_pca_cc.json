@@ -1,6 +1,6 @@
 {
   "status": "ok",
-  "step_id": "rna_pca_ccreg",
+  "step_id": "rna_pca_cc",
   "tool": "pca",
   "summary": "PCA 30 components capture 0.229 of variance (permuted-feature baseline 0.046)",
   "metrics": {
@@ -20,9 +20,9 @@
     }
   },
   "figures": [
-    "figures/rna_pca_ccreg__scree.png"
+    "figures/rna_pca_cc__scree.png"
   ],
-  "rep": "rna_pca_ccreg",
+  "rep": "rna_pca_cc",
   "details": {
     "explained_variance_ratio": [
       0.0388,

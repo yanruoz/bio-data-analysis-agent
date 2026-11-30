@@ -9,10 +9,9 @@
         {"path": ["modalities", "rna", "group_structure", "batch:replicate", "knn_enrichment"], "value": 1.79},
         {"path": ["modalities", "protein", "group_structure", "batch:replicate", "variance_explained_by_group"], "value": 0.0683},
         {"path": ["modalities", "protein", "group_structure", "batch:replicate", "knn_enrichment"], "value": 1.588},
-        {"path": ["modalities", "rna", "group_structure", "design:condition", "variance_explained_by_group"], "value": 0.07},
-        {"path": ["design", "batch_confounding_cramers_v", "batch:replicate"], "value": 0.073}
+        {"path": ["modalities", "rna", "group_structure", "design:condition", "variance_explained_by_group"], "value": 0.07}
       ],
-      "why_it_matters": "Replicate explains 0.0517 of RNA variance and 0.0683 of protein variance, close to the 0.07 (RNA) explained by perturbation, and replicate neighborhoods are 1.79-fold enriched in RNA. Cell-level tests would count replicate noise as perturbation signal and inflate p-values; replicate must be the unit of inference (pseudobulk) and corrected for in embeddings. Low confounding (Cramer's V 0.073) means correction will not remove perturbation signal. Replicates rep2-tx (73 cells) and rep2-ctrl (4 cells) are too small to be pseudobulk units, so effectively 3 replicates remain."
+      "why_it_matters": "Replicate explains R2 0.0517 of RNA and 0.0683 of protein variation, close to the 0.07 explained by all 25 perturbations together, and replicate cells co-locate (kNN enrichment 1.79). A per-cell comparison would treat thousands of correlated cells from three replicates as independent, inflating significance; effects must be tested with replicate as the unit (pseudobulk) and with replicate as a covariate."
     },
     {
       "id": "cell_cycle_variation",
@@ -22,7 +21,7 @@
         {"path": ["modalities", "rna", "cell_cycle", "pc1_r2"], "value": 0.1674},
         {"path": ["modalities", "rna", "group_structure", "design:condition", "pc1_r2"], "value": 0.164}
       ],
-      "why_it_matters": "Cell-cycle scores explain 0.0604 of RNA variance and 0.1674 of PC1, about as much as perturbation explains of PC1 (0.164). Perturbations that change proliferation (for example MYC or BRD4 knockouts) would shift cycle-phase composition, so a raw shift could reflect phase differences rather than direct transcriptional effects; cycle effects must be measured and regressed out in a sensitivity comparison. Whether PC1 is shared by cycle and perturbation is not settled by the profile."
+      "why_it_matters": "Cell-cycle scores explain 0.0604 of RNA variance and R2 0.1674 of PC1, about the same as perturbation identity on PC1 (0.164). Perturbations that change proliferation (e.g. those with fewer cells) could appear to change the transcriptome only through phase composition, so the ranking must be checked after regressing out cycle scores."
     },
     {
       "id": "weak_condition_signal",
@@ -32,10 +31,9 @@
         {"path": ["modalities", "rna", "condition_signal", "null_shift_q95"], "value": 0.0747},
         {"path": ["modalities", "rna", "condition_signal", "n_conditions_above_null"], "value": 21},
         {"path": ["modalities", "protein", "condition_signal", "median_shift"], "value": 0.1277},
-        {"path": ["modalities", "protein", "condition_signal", "null_shift_q95"], "value": 0.1039},
-        {"path": ["modalities", "protein", "condition_signal", "n_conditions_above_null"], "value": 18}
+        {"path": ["modalities", "protein", "condition_signal", "null_shift_q95"], "value": 0.1039}
       ],
-      "why_it_matters": "21 of 25 perturbations exceed the RNA null (q95 0.0747) but the median shift is only 0.122 of control spread, and the top effects (STAT1 0.805) are far larger than most. Plain PCA/UMAP will not separate most perturbations, so effects must be judged by per-perturbation DE and shift statistics against a null, not by visual clustering. The description notes that unedited cells carrying a targeting guide dilute average effects, so small shifts may underestimate true knockout effects."
+      "why_it_matters": "Twenty-one of 25 perturbations shift RNA beyond the control-subset null (q95 0.0747), but the median shift is only 0.122 of control spread, and guide-carrying cells without a functional knockout dilute effects. Unsupervised embeddings will not separate most perturbations from controls; the analysis needs a direct per-perturbation contrast to controls with a null baseline, not clustering."
     },
     {
       "id": "multimodal_paired",
@@ -44,7 +42,7 @@
         {"path": ["multimodal", "n_modalities"], "value": 2},
         {"path": ["multimodal", "paired"], "value": true}
       ],
-      "why_it_matters": "RNA and protein are measured in the same cells, and the objective asks about both. They must be analyzed per modality with the same contrasts so the perturbation calls can be compared; integrating 18,649 genes with 4 proteins into one embedding would let RNA dominate and hide protein-only effects."
+      "why_it_matters": "The objective asks about both transcriptome and surface proteins measured in the same cells. Analyzing only one modality would miss perturbations that act post-transcriptionally on PD-L1 or CD86; each modality needs its own contrast to controls, and the two rankings must be compared."
     },
     {
       "id": "targeted_panel",
@@ -52,27 +50,7 @@
       "evidence": [
         {"path": ["modalities", "protein", "n_features"], "value": 4}
       ],
-      "why_it_matters": "Only 4 proteins are measured, so dimension reduction or clustering of the protein modality is meaningless; protein effects must be per-protein effect sizes and replicate-level tests against controls."
-    },
-    {
-      "id": "low_modality_agreement",
-      "severity": "medium",
-      "evidence": [
-        {"path": ["multimodal", "agreement", "rna~protein", "knn_overlap"], "value": 0.0074},
-        {"path": ["multimodal", "agreement", "rna~protein", "chance"], "value": 0.0025}
-      ],
-      "why_it_matters": "Cell-level neighborhoods overlap only 0.0074 against chance 0.0025, expected given the 4-protein panel. Agreement should therefore be judged at the perturbation level (do the same perturbations shift both modalities), not cell neighborhoods; low cell-level overlap is not evidence that the modalities disagree on perturbation effects."
-    },
-    {
-      "id": "class_imbalance",
-      "severity": "medium",
-      "evidence": [
-        {"path": ["groupings", "design:condition", "imbalance_ratio"], "value": 49.71},
-        {"path": ["groupings", "design:condition", "min_group_size"], "value": 48},
-        {"path": ["groupings", "design:condition", "counts", "SPI1"], "value": 48},
-        {"path": ["groupings", "design:condition", "counts", "MYC"], "value": 109}
-      ],
-      "why_it_matters": "Perturbation sizes range from 1,341 cells (IFNGR1) to 48 (SPI1). Per-perturbation DE power depends on cell count, so a perturbation with few DE genes may be underpowered rather than inert; rankings must report group size and use effect sizes, and SPI1 split over 3 replicates gives about 16 cells per pseudobulk sample."
+      "why_it_matters": "With only 4 proteins, dimension reduction or integration of the protein modality has nothing to compress; per-protein tests against controls are the direct answer to which perturbations move each protein, and a small-panel normalization must avoid compositional artifacts across 4 features."
     },
     {
       "id": "sparse_counts",
@@ -81,7 +59,7 @@
         {"path": ["modalities", "rna", "sparsity"], "value": 0.8201},
         {"path": ["modalities", "rna", "is_nonneg_integer"], "value": true}
       ],
-      "why_it_matters": "82% zeros in raw integer UMI counts: embeddings need depth normalization and log transform, and DE should run on summed counts per replicate (pseudobulk) with a count model rather than Gaussian tests on raw values."
+      "why_it_matters": "82% zeros in integer UMI counts: cell-level Gaussian tests on raw values are invalid. Summing counts per replicate x perturbation into pseudobulk and using a count model handles this directly."
     },
     {
       "id": "high_dimensional",
@@ -89,7 +67,35 @@
       "evidence": [
         {"path": ["modalities", "rna", "n_features"], "value": 18649}
       ],
-      "why_it_matters": "18,649 genes: shift and embedding computations need highly variable gene selection and PCA; DE across all genes needs multiple-testing correction per perturbation."
+      "why_it_matters": "18,649 genes means any per-gene ranking needs multiple-testing control, and distance-based shift metrics need a reduced space (top variable genes, PCs) so that noise genes do not swamp the signal."
+    },
+    {
+      "id": "class_imbalance",
+      "severity": "medium",
+      "evidence": [
+        {"path": ["groupings", "design:condition", "imbalance_ratio"], "value": 49.71},
+        {"path": ["groupings", "design:condition", "min_group_size"], "value": 48}
+      ],
+      "why_it_matters": "Perturbation groups range from 2386 controls to 48 SPI1 cells. Counts of significant genes scale with group size, so a raw DE count would rank large groups higher for power alone; effect sizes relative to a size-matched null are needed, and the smallest groups (SPI1, MYC) may have too few cells per replicate for pseudobulk."
+    },
+    {
+      "id": "low_modality_agreement",
+      "severity": "medium",
+      "evidence": [
+        {"path": ["multimodal", "agreement", "rna~protein", "knn_overlap"], "value": 0.0074},
+        {"path": ["multimodal", "agreement", "rna~protein", "chance"], "value": 0.0025}
+      ],
+      "why_it_matters": "Cell-level neighbourhoods agree only 0.0074 vs 0.0025 chance, which is expected from a 4-protein space and does not imply the modalities disagree on perturbation effects. Agreement for this objective must be measured at the perturbation level (do both modalities rank the same genes as strong), not by integrating cells."
+    },
+    {
+      "id": "other:tiny_replicate_groups",
+      "severity": "medium",
+      "evidence": [
+        {"path": ["groupings", "batch:replicate", "counts", "rep2-tx"], "value": 73},
+        {"path": ["groupings", "batch:replicate", "counts", "rep2-ctrl"], "value": 4},
+        {"path": ["groupings", "batch:replicate", "small_groups"], "value": ["rep2-ctrl"]}
+      ],
+      "why_it_matters": "rep2 has 77 cells in total, too few to form a pseudobulk sample per perturbation. Treating it as a replicate would create near-empty pseudobulk samples; effectively there are three usable replicates, which limits replicate-level power and must be stated."
     }
   ],
   "dismissed": []

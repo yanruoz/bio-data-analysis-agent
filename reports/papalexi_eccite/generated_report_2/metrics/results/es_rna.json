@@ -366,5 +366,5 @@
     "stratified_by": "batch:replicate",
     "unit": "cells (effect-size ranking; replicate-level inference comes from pseudobulk tests)"
   },
-  "runtime_s": 7.2
+  "runtime_s": 7.1
 }

@@ -2,6 +2,7 @@
 # Single-command entry point for the biomedical data analysis agent.
 #
 #   ./run.sh <dataset> "<objective>" [--report-number N] [--budget-min M] [--use-api-key]
+#   ./run.sh <dataset> "<objective>" --until-plan   # AGENT.md steps 1-4 only (robustness check of the decisions)
 #   ./run.sh <dataset> --smoke        # setup + a trivial headless call, checks no permission is denied
 #
 # Steps: check prerequisites -> load .env -> make venv/ if missing -> fetch the dataset's
@@ -17,20 +18,21 @@ if [[ -z "${BIOAGENT_CAFFEINATED:-}" ]] && command -v caffeinate >/dev/null; the
 fi
 
 usage() {
-  echo "usage: ./run.sh <dataset> \"<objective>\" [--report-number N] [--budget-min M] [--use-api-key]" >&2
+  echo "usage: ./run.sh <dataset> \"<objective>\" [--report-number N] [--budget-min M] [--use-api-key] [--until-plan]" >&2
   echo "       ./run.sh <dataset> --smoke" >&2
   exit 2
 }
 
 [[ $# -ge 2 ]] || usage
 DATASET="$1"; shift
-SMOKE=0; OBJECTIVE=""; REPORT_NUMBER=""; BUDGET_MIN=30; USE_API_KEY=0
+SMOKE=0; OBJECTIVE=""; REPORT_NUMBER=""; BUDGET_MIN=30; USE_API_KEY=0; UNTIL_PLAN=0
 if [[ "$1" == "--smoke" ]]; then SMOKE=1; shift; else OBJECTIVE="$1"; shift; fi
 while [[ $# -gt 0 ]]; do
   case "$1" in
     --report-number) REPORT_NUMBER="$2"; shift 2 ;;
     --budget-min)    BUDGET_MIN="$2"; shift 2 ;;
     --use-api-key)   USE_API_KEY=1; shift ;;
+    --until-plan)    UNTIL_PLAN=1; shift ;;
     *) usage ;;
   esac
 done
@@ -82,6 +84,10 @@ dataset: $DATASET
 objective: $OBJECTIVE
 report number: $REPORT_NUMBER
 compute budget (minutes, all tools combined): $BUDGET_MIN"
+  if [[ $UNTIL_PLAN -eq 1 ]]; then
+    PROMPT="$PROMPT
+Robustness check: do only steps 1-4 of the required sequence (profile, objective, challenges, plan, each until its validator passes). Do not run the plan, the critic or the report. Then give a short final response: the challenges found and the tools chosen and not used, with their reasons."
+  fi
 fi
 
 echo "[agent] claude -p (dataset=$DATASET${OBJECTIVE:+, objective=\"$OBJECTIVE\"})"
@@ -113,6 +119,12 @@ if [[ $SMOKE -eq 1 ]]; then
   DENIED=$(venv/bin/python -c "import json;print(len(json.load(open('$OUT/agent_result.json')).get('permission_denials') or []))")
   [[ $STATUS -eq 0 && $DENIED -eq 0 ]] || { echo "SMOKE FAIL: status $STATUS, $DENIED permission denials" >&2; exit 1; }
   echo "SMOKE PASS"
+  exit 0
+fi
+if [[ $UNTIL_PLAN -eq 1 ]]; then
+  [[ $STATUS -eq 0 ]] && venv/bin/python scripts/validate_plan.py --dataset "$DATASET" >/dev/null \
+    || { echo "FAIL: plan missing or invalid (status $STATUS)" >&2; exit 1; }
+  echo "DONE (until plan): $OUT/plan.json"
   exit 0
 fi
 PDF="reports/$DATASET/generated_report_$REPORT_NUMBER/report.pdf"

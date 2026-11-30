@@ -33,6 +33,34 @@ INK2 = "#52514e"
 GRID = "#e4e3de"
 
 
+def readable_ref(ctx, ref):
+    """Plot label for a grouping or step reference: 'design:condition' -> 'condition',
+    'step:<id>' -> the step's tool label and modality from plan.json (ids stay out of figures)."""
+    ref = str(ref)
+    if not ref.startswith("step:"):
+        return ref.split(":", 1)[-1].replace("_", " ")
+    try:
+        from tool_menu import MENU
+        steps = {st["id"]: st for st in json.loads((ctx.out / "plan.json").read_text()).get("steps", [])}
+        st = steps[ref[5:]]
+        lab = MENU.get(st["tool"], {}).get("label", st["tool"])
+        cur, mod = st, None
+        for _ in range(10):
+            ins = cur.get("inputs", {})
+            if "modality" in ins:
+                mod = ins["modality"]; break
+            r = ins.get("rep")
+            if not (isinstance(r, str) and r.startswith("step:") and r[5:] in steps):
+                break
+            cur = steps[r[5:]]
+        extra = " after regression" if (st.get("params") or {}).get("regress_out") else ""
+        if st["tool"] == "pca" and cur is not st and (cur.get("params") or {}).get("regress_out"):
+            extra = " after regression"
+        return f"{lab} ({mod}){extra}" if mod else lab + extra
+    except Exception:
+        return ref[5:].replace("_", " ")
+
+
 def rnd(x, k=4):
     if x is None:
         return None

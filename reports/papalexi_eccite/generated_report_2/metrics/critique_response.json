@@ -1,0 +1,50 @@
+[
+  {
+    "finding_title": "q4 has no perturbation-level agreement metric",
+    "severity": "high",
+    "change": "Nothing re-run: no menu tool compares per-perturbation results across modalities against a null. The two rankings and DE lists are now compared side by side in Results.",
+    "effect_on_final": "Agreement is reported descriptively (top four shared, divergence below); stated in Limitations."
+  },
+  {
+    "finding_title": "Effect-size counts are cell-level and disagree with pseudobulk",
+    "severity": "high",
+    "change": "Report rewritten: which-perturbation claims come only from the replicate-level pseudobulk tests; energy distances are an exploratory ranking, and the discordant conditions are named.",
+    "effect_on_final": "Headline answer is 6 of 24 (RNA) from pseudobulk, not 11 of 25; STAT2, CUL3, BRD4, MYC called exploratory only."
+  },
+  {
+    "finding_title": "Protein effect sizes used panel-total normalization",
+    "severity": "high",
+    "change": "Fixed: protein representation rebuilt without per-cell total normalization (log1p and standardize), then variance decomposition, protein energy distance and cross-modal agreement re-run.",
+    "effect_on_final": "Protein perturbation R² is now 0.0529 (replicate 0.05); 10 of 25 protein energy distances pass; the top four are unchanged."
+  },
+  {
+    "finding_title": "SPI1 RNA effect not supported at replicate level",
+    "severity": "medium",
+    "change": "Not re-run; SPI1 is no longer reported as an effect.",
+    "effect_on_final": "Stated in Limitations."
+  },
+  {
+    "finding_title": "Cell-cycle correction not applied to the pseudobulk test",
+    "severity": "medium",
+    "change": "Not re-run: the differential test has no covariate option. Cycle effects were checked with cycle-corrected effect sizes and with CPCA using cycle scores as background.",
+    "effect_on_final": "Stated in Limitations; recommendation to add a cycle covariate before reading individual SMAD4 genes."
+  },
+  {
+    "finding_title": "On-target flags inverted and weak count null",
+    "severity": "medium",
+    "change": "On-target changes are reported from fold change and q directly, not the flag; protein calls of 1 to 3 features are described as weak.",
+    "effect_on_final": "Stated in Limitations."
+  },
+  {
+    "finding_title": "Protein and RNA energy distances are not on the same scale",
+    "severity": "low",
+    "change": "Plan reason rewritten to compare ranks only; the report compares rankings, never magnitudes.",
+    "effect_on_final": "No change to conclusions."
+  },
+  {
+    "finding_title": "SPI1 silently excluded; MYC underpowered",
+    "severity": "low",
+    "change": "SPI1 exclusion and MYC power are now stated explicitly.",
+    "effect_on_final": "Stated in Limitations."
+  }
+]

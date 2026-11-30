@@ -1,19 +1,19 @@
 {
-  "started": "2026-11-29 21:36:12",
+  "started": "2026-11-29 21:52:23",
   "steps": [
     {
       "id": "cc_scores",
       "tool": "cell_cycle",
       "status": "ok",
-      "runtime_s": 4.0,
+      "runtime_s": 3.5,
       "summary": "cell-cycle scores for 20729 samples; phase fractions {np.str_('G1'): 0.8089, np.str_('G2M'): 0.1271, np.str_('S'): 0.064}",
       "error": null
     },
     {
-      "id": "rna_pre",
+      "id": "rna_prep",
       "tool": "preprocess",
       "status": "ok",
-      "runtime_s": 4.4,
+      "runtime_s": 4.3,
       "summary": "rna: normalize_total_1e4+log1p -> top_variance_2000 -> standardize; 20729 x 2000",
       "error": null
     },
@@ -26,15 +26,15 @@
       "error": null
     },
     {
-      "id": "rna_pre_ccreg",
+      "id": "rna_prep_cc",
       "tool": "preprocess",
       "status": "ok",
-      "runtime_s": 4.4,
+      "runtime_s": 4.3,
       "summary": "rna: normalize_total_1e4+log1p -> top_variance_2000 -> regress_out:step:cc_scores -> standardize; 20729 x 2000",
       "error": null
     },
     {
-      "id": "rna_pca_ccreg",
+      "id": "rna_pca_cc",
       "tool": "pca",
       "status": "ok",
       "runtime_s": 2.0,
@@ -42,10 +42,10 @@
       "error": null
     },
     {
-      "id": "prot_pre",
+      "id": "prot_prep",
       "tool": "preprocess",
       "status": "ok",
-      "runtime_s": 1.9,
+      "runtime_s": 1.8,
       "summary": "protein: log1p -> standardize; 20729 x 4",
       "error": null
     },
@@ -55,14 +55,6 @@
       "status": "ok",
       "runtime_s": 3.3,
       "summary": "largest source of variation: design:condition (n=8000) (R2 0.069, permutation 95th pct 0.004)",
-      "error": null
-    },
-    {
-      "id": "var_rna_ccreg",
-      "tool": "variation",
-      "status": "ok",
-      "runtime_s": 3.3,
-      "summary": "largest source of variation: design:condition (n=8000) (R2 0.066, permutation 95th pct 0.003)",
       "error": null
     },
     {
@@ -77,7 +69,7 @@
       "id": "de_rna",
       "tool": "de",
       "status": "ok",
-      "runtime_s": 3.5,
+      "runtime_s": 3.3,
       "summary": "pseudobulk paired moderated t (empirical Bayes): 6/24 conditions with more differential features than the null",
       "error": null
     },
@@ -85,20 +77,20 @@
       "id": "de_prot",
       "tool": "de",
       "status": "ok",
-      "runtime_s": 2.4,
-      "summary": "pseudobulk paired t-test: 5/24 conditions with more differential features than the null",
+      "runtime_s": 2.7,
+      "summary": "pseudobulk paired t-test: 8/24 conditions with more differential features than the null",
       "error": null
     },
     {
       "id": "es_rna",
       "tool": "effect_size",
       "status": "ok",
-      "runtime_s": 7.6,
+      "runtime_s": 7.4,
       "summary": "11/25 conditions differ from control (permutation q < 0.05)",
       "error": null
     },
     {
-      "id": "es_rna_ccreg",
+      "id": "es_rna_cc",
       "tool": "effect_size",
       "status": "ok",
       "runtime_s": 7.2,
@@ -117,26 +109,26 @@
       "id": "cpca_rna",
       "tool": "cpca",
       "status": "ok",
-      "runtime_s": 4.6,
+      "runtime_s": 4.7,
       "summary": "cPCA alpha=2: held-out condition kNN macro-F1 0.136 vs 0.106 at alpha=0 (chance 0.042)",
+      "error": null
+    },
+    {
+      "id": "xmodal",
+      "tool": "crossmodal",
+      "status": "ok",
+      "runtime_s": 3.1,
+      "summary": "step:rna_pca vs step:prot_prep: recall@10 0.0121 (chance 0.0024) via CCA (4 components) fitted on train",
       "error": null
     },
     {
       "id": "umap_rna",
       "tool": "umap",
       "status": "ok",
-      "runtime_s": 20.2,
+      "runtime_s": 20.3,
       "summary": "UMAP of 15000 samples; trustworthiness 0.896 vs 0.788 for the first two PCs",
-      "error": null
-    },
-    {
-      "id": "xmod",
-      "tool": "crossmodal",
-      "status": "ok",
-      "runtime_s": 3.1,
-      "summary": "step:rna_pca vs step:prot_pre: recall@10 0.0121 (chance 0.0024) via CCA (4 components) fitted on train",
       "error": null
     }
   ],
-  "finished": "2026-11-29 21:36:24"
+  "finished": "2026-11-29 21:52:35"
 }

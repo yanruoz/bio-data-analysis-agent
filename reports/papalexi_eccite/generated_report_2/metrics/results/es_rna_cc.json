@@ -1,6 +1,6 @@
 {
   "status": "ok",
-  "step_id": "es_rna_ccreg",
+  "step_id": "es_rna_cc",
   "tool": "effect_size",
   "summary": "11/25 conditions differ from control (permutation q < 0.05)",
   "metrics": {
@@ -181,7 +181,7 @@
     }
   },
   "figures": [
-    "figures/es_rna_ccreg__edist.png"
+    "figures/es_rna_cc__edist.png"
   ],
   "details": {
     "per_condition": {
@@ -366,5 +366,5 @@
     "stratified_by": "batch:replicate",
     "unit": "cells (effect-size ranking; replicate-level inference comes from pseudobulk tests)"
   },
-  "runtime_s": 6.9
+  "runtime_s": 7.0
 }

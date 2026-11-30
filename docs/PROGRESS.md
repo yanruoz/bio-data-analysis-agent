@@ -128,3 +128,21 @@
 - Reporting skill and AGENT.md updated to match; 5 new report tests.
 - rocov2 report 1 used the audit objective but predates these rules and the em-dash
   fix, so both reports are rerun.
+
+## Sun Nov 29 late: clean reruns, display fixes (stopped by usage limit)
+- Clean reruns started from empty outputs (old ones moved to the session scratchpad).
+  papalexi report 2: 8.6 min, 16 steps, cpca and per_cell_mean protein DE chosen,
+  critique_response.json written, 7 pages, both critic weaknesses in Limitations.
+  run.sh was edited during that run (added --until-plan), so its final success check
+  printed "line 109: ions.: command not found"; the agent part had already finished.
+  Do not edit run.sh during a run.
+- rocov2 report 1 rerun and pbmc --until-plan check were running when the limit hit;
+  check outputs/rocov2, outputs/pbmc_multiome/plan.json (cpca must not be chosen).
+- Display fixes (no decision changes): variation figure uses readable labels
+  (common.readable_ref) with the legend below; plan table tool column is
+  "label (modality) [source]". Not done: same labels for cluster/umap/probe figures.
+- run.sh: --until-plan (steps 1-4 only).
+- docs/report.tex: design sections drafted (architecture figure, challenges, strategies,
+  tool table); results, strengths/limitations and slides not written yet.
+- Next: if the pbmc plan needs a skill change, rerun both reports from empty outputs; then
+  rebuild deliverables (report.py), fill report.tex from final numbers only, slides outline.

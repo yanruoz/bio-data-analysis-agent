@@ -77,7 +77,7 @@ def run(ctx, inputs, params):
                                             n=int(ok.sum()), n_groups=int(len(cnt)))
         metrics[f"knn_enrichment__{g}"] = common.metric(same / expected, np.quantile(null_enr, 0.95),
                                                         "95th percentile over 20 label permutations")
-        rows_out.append((f"{g} (n={int(ok.sum())})", r2, float(np.quantile(null_r2, 0.95))))
+        rows_out.append((f"{common.readable_ref(ctx, g)} (n={int(ok.sum())})", r2, float(np.quantile(null_r2, 0.95))))
     for c in params.get("covariates", []):
         if c.startswith("step:"):
             C, _ = ctx.load_rep(c)
@@ -88,7 +88,7 @@ def run(ctx, inputs, params):
         r2 = _r2_cov(Z[ok], C[ok], w)
         null = [_r2_cov(Z[ok], C[ok][rng.permutation(ok.sum())], w) for _ in range(N_PERM)]
         metrics[f"r2__{c}"] = common.metric(r2, np.quantile(null, 0.95), "95th percentile over 20 permutations", n=int(ok.sum()))
-        rows_out.append((f"{c} (n={int(ok.sum())})", r2, float(np.quantile(null, 0.95))))
+        rows_out.append((f"{common.readable_ref(ctx, c)} (n={int(ok.sum())})", r2, float(np.quantile(null, 0.95))))
     if not rows_out:
         raise ValueError("no grouping or covariate could be scored")
     rows_out.sort(key=lambda t: t[1])
@@ -99,8 +99,9 @@ def run(ctx, inputs, params):
     ax.scatter([r[2] for r in rows_out], ypos, marker="|", s=200, color=common.INK, label="permutation 95th pct.")
     ax.set_yticks(ypos, [r[0] for r in rows_out])
     ax.set_xlabel("fraction of variance explained (R²)")
-    ax.set_title(f"Sources of variation in {inputs['rep'].split(':', 1)[1]}")
-    ax.legend(loc="lower right")
+    ax.set_title(f"Sources of variation in {common.readable_ref(ctx, inputs['rep'])}")
+    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.32 if len(rows_out) <= 3 else -0.18), frameon=False, fontsize=8)
+    ax.set_xlim(0, max(max(r[1], r[2]) for r in rows_out) * 1.18)
     for yv, r in zip(ypos, rows_out):
         ax.text(r[1], yv, f" {r[1]:.3f}", va="center", fontsize=7, color=common.INK2)
     fig.tight_layout(); fig.savefig(ctx.fig_path("variation")); plt.close(fig)

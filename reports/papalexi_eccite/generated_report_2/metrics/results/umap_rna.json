@@ -17,9 +17,9 @@
   "details": {
     "n_points": 15000,
     "color_by": [
-      "design:condition",
-      "batch:replicate"
+      "batch:replicate",
+      "design:condition"
     ]
   },
-  "runtime_s": 19.6
+  "runtime_s": 19.8
 }

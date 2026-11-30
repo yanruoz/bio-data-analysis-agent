@@ -36,24 +36,24 @@
     "value": 120.0,
     "lower_bound": true
   },
-  "rna_pca_ccreg.variance_explained": {
-    "step": "rna_pca_ccreg",
+  "rna_pca_cc.variance_explained": {
+    "step": "rna_pca_cc",
     "tool": "pca",
     "value": 0.2292,
     "baseline": 0.0465,
     "baseline_kind": "independently permuted features",
     "exceeds_baseline": true
   },
-  "rna_pca_ccreg.pc1_variance": {
-    "step": "rna_pca_ccreg",
+  "rna_pca_cc.pc1_variance": {
+    "step": "rna_pca_cc",
     "tool": "pca",
     "value": 0.0388,
     "baseline": 0.0016,
     "baseline_kind": "independently permuted features",
     "exceeds_baseline": true
   },
-  "rna_pca_ccreg.components_for_90pct": {
-    "step": "rna_pca_ccreg",
+  "rna_pca_cc.components_for_90pct": {
+    "step": "rna_pca_cc",
     "tool": "pca",
     "value": 120.0,
     "lower_bound": true
@@ -102,51 +102,6 @@
     "baseline_kind": "95th percentile over 20 permutations",
     "n": 8000,
     "exceeds_baseline": true
-  },
-  "var_rna_ccreg.r2__design:condition": {
-    "step": "var_rna_ccreg",
-    "tool": "variation",
-    "value": 0.0656,
-    "baseline": 0.0034,
-    "baseline_kind": "95th percentile over 20 label permutations",
-    "n": 8000,
-    "n_groups": 26,
-    "exceeds_baseline": true
-  },
-  "var_rna_ccreg.knn_enrichment__design:condition": {
-    "step": "var_rna_ccreg",
-    "tool": "variation",
-    "value": 2.0309,
-    "baseline": 1.0162,
-    "baseline_kind": "95th percentile over 20 label permutations",
-    "exceeds_baseline": true
-  },
-  "var_rna_ccreg.r2__batch:replicate": {
-    "step": "var_rna_ccreg",
-    "tool": "variation",
-    "value": 0.054,
-    "baseline": 0.0005,
-    "baseline_kind": "95th percentile over 20 label permutations",
-    "n": 8000,
-    "n_groups": 4,
-    "exceeds_baseline": true
-  },
-  "var_rna_ccreg.knn_enrichment__batch:replicate": {
-    "step": "var_rna_ccreg",
-    "tool": "variation",
-    "value": 1.8109,
-    "baseline": 1.0056,
-    "baseline_kind": "95th percentile over 20 label permutations",
-    "exceeds_baseline": true
-  },
-  "var_rna_ccreg.r2__step:cc_scores": {
-    "step": "var_rna_ccreg",
-    "tool": "variation",
-    "value": 0.0002,
-    "baseline": 0.0003,
-    "baseline_kind": "95th percentile over 20 permutations",
-    "n": 8000,
-    "exceeds_baseline": false
   },
   "var_prot.r2__design:condition": {
     "step": "var_prot",
@@ -664,10 +619,10 @@
   "de_prot.on_target_log2fc__CD86": {
     "step": "de_prot",
     "tool": "de",
-    "value": -0.693,
+    "value": -0.836,
     "baseline": 0.0,
     "baseline_kind": "no change",
-    "q": 0.1153,
+    "q": 0.1277,
     "exceeds_baseline": false
   },
   "de_prot.n_de__IRF7": {
@@ -700,7 +655,7 @@
   "de_prot.n_de__JAK2": {
     "step": "de_prot",
     "tool": "de",
-    "value": 4.0,
+    "value": 3.0,
     "baseline": 0.0,
     "baseline_kind": "median over within-replicate sign flips",
     "exploratory": false,
@@ -718,11 +673,11 @@
   "de_prot.n_de__SMAD4": {
     "step": "de_prot",
     "tool": "de",
-    "value": 0.0,
+    "value": 1.0,
     "baseline": 0.0,
     "baseline_kind": "median over within-replicate sign flips",
     "exploratory": false,
-    "exceeds_baseline": false
+    "exceeds_baseline": true
   },
   "de_prot.n_de__STAT5A": {
     "step": "de_prot",
@@ -745,11 +700,11 @@
   "de_prot.n_de__IFNGR1": {
     "step": "de_prot",
     "tool": "de",
-    "value": 4.0,
+    "value": 0.0,
     "baseline": 0.0,
     "baseline_kind": "median over within-replicate sign flips",
     "exploratory": false,
-    "exceeds_baseline": true
+    "exceeds_baseline": false
   },
   "de_prot.n_de__UBE2L6": {
     "step": "de_prot",
@@ -763,11 +718,11 @@
   "de_prot.n_de__PDCD1LG2": {
     "step": "de_prot",
     "tool": "de",
-    "value": 0.0,
+    "value": 1.0,
     "baseline": 0.0,
     "baseline_kind": "median over within-replicate sign flips",
     "exploratory": false,
-    "exceeds_baseline": false
+    "exceeds_baseline": true
   },
   "de_prot.n_de__CUL3": {
     "step": "de_prot",
@@ -781,29 +736,29 @@
   "de_prot.n_de__BRD4": {
     "step": "de_prot",
     "tool": "de",
-    "value": 3.0,
+    "value": 0.0,
+    "baseline": 0.0,
+    "baseline_kind": "median over within-replicate sign flips",
+    "exploratory": false,
+    "exceeds_baseline": false
+  },
+  "de_prot.n_de__MARCH8": {
+    "step": "de_prot",
+    "tool": "de",
+    "value": 1.0,
     "baseline": 0.0,
     "baseline_kind": "median over within-replicate sign flips",
     "exploratory": false,
     "exceeds_baseline": true
   },
-  "de_prot.n_de__MARCH8": {
-    "step": "de_prot",
-    "tool": "de",
-    "value": 0.0,
-    "baseline": 0.0,
-    "baseline_kind": "median over within-replicate sign flips",
-    "exploratory": false,
-    "exceeds_baseline": false
-  },
   "de_prot.n_de__IRF1": {
     "step": "de_prot",
     "tool": "de",
-    "value": 0.0,
+    "value": 2.0,
     "baseline": 0.0,
     "baseline_kind": "median over within-replicate sign flips",
     "exploratory": false,
-    "exceeds_baseline": false
+    "exceeds_baseline": true
   },
   "de_prot.n_de__POU2F2": {
     "step": "de_prot",
@@ -817,16 +772,16 @@
   "de_prot.n_de__ETV7": {
     "step": "de_prot",
     "tool": "de",
-    "value": 0.0,
+    "value": 1.0,
     "baseline": 0.0,
     "baseline_kind": "median over within-replicate sign flips",
     "exploratory": false,
-    "exceeds_baseline": false
+    "exceeds_baseline": true
   },
   "de_prot.n_de__IFNGR2": {
     "step": "de_prot",
     "tool": "de",
-    "value": 4.0,
+    "value": 3.0,
     "baseline": 0.0,
     "baseline_kind": "median over within-replicate sign flips",
     "exploratory": false,
@@ -1100,8 +1055,8 @@
     "n_cells": 109,
     "exceeds_baseline": true
   },
-  "es_rna_ccreg.e_distance__STAT2": {
-    "step": "es_rna_ccreg",
+  "es_rna_cc.e_distance__STAT2": {
+    "step": "es_rna_cc",
     "tool": "effect_size",
     "value": 0.9394,
     "baseline": 0.1779,
@@ -1110,8 +1065,8 @@
     "n_cells": 661,
     "exceeds_baseline": true
   },
-  "es_rna_ccreg.e_distance__CAV1": {
-    "step": "es_rna_ccreg",
+  "es_rna_cc.e_distance__CAV1": {
+    "step": "es_rna_cc",
     "tool": "effect_size",
     "value": 0.1231,
     "baseline": 0.1716,
@@ -1120,8 +1075,8 @@
     "n_cells": 882,
     "exceeds_baseline": false
   },
-  "es_rna_ccreg.e_distance__STAT1": {
-    "step": "es_rna_ccreg",
+  "es_rna_cc.e_distance__STAT1": {
+    "step": "es_rna_cc",
     "tool": "effect_size",
     "value": 7.6656,
     "baseline": 0.147,
@@ -1130,8 +1085,8 @@
     "n_cells": 444,
     "exceeds_baseline": true
   },
-  "es_rna_ccreg.e_distance__CD86": {
-    "step": "es_rna_ccreg",
+  "es_rna_cc.e_distance__CD86": {
+    "step": "es_rna_cc",
     "tool": "effect_size",
     "value": 0.2134,
     "baseline": 0.142,
@@ -1140,8 +1095,8 @@
     "n_cells": 1197,
     "exceeds_baseline": true
   },
-  "es_rna_ccreg.e_distance__IRF7": {
-    "step": "es_rna_ccreg",
+  "es_rna_cc.e_distance__IRF7": {
+    "step": "es_rna_cc",
     "tool": "effect_size",
     "value": 0.3316,
     "baseline": 0.2361,
@@ -1150,8 +1105,8 @@
     "n_cells": 614,
     "exceeds_baseline": true
   },
-  "es_rna_ccreg.e_distance__ATF2": {
-    "step": "es_rna_ccreg",
+  "es_rna_cc.e_distance__ATF2": {
+    "step": "es_rna_cc",
     "tool": "effect_size",
     "value": 0.1205,
     "baseline": 0.258,
@@ -1160,8 +1115,8 @@
     "n_cells": 1102,
     "exceeds_baseline": false
   },
-  "es_rna_ccreg.e_distance__STAT3": {
-    "step": "es_rna_ccreg",
+  "es_rna_cc.e_distance__STAT3": {
+    "step": "es_rna_cc",
     "tool": "effect_size",
     "value": 0.1984,
     "baseline": 0.1542,
@@ -1170,8 +1125,8 @@
     "n_cells": 493,
     "exceeds_baseline": true
   },
-  "es_rna_ccreg.e_distance__JAK2": {
-    "step": "es_rna_ccreg",
+  "es_rna_cc.e_distance__JAK2": {
+    "step": "es_rna_cc",
     "tool": "effect_size",
     "value": 5.7464,
     "baseline": 0.2039,
@@ -1180,8 +1135,8 @@
     "n_cells": 1024,
     "exceeds_baseline": true
   },
-  "es_rna_ccreg.e_distance__NFKBIA": {
-    "step": "es_rna_ccreg",
+  "es_rna_cc.e_distance__NFKBIA": {
+    "step": "es_rna_cc",
     "tool": "effect_size",
     "value": 0.294,
     "baseline": 0.178,
@@ -1190,8 +1145,8 @@
     "n_cells": 787,
     "exceeds_baseline": true
   },
-  "es_rna_ccreg.e_distance__SMAD4": {
-    "step": "es_rna_ccreg",
+  "es_rna_cc.e_distance__SMAD4": {
+    "step": "es_rna_cc",
     "tool": "effect_size",
     "value": 2.721,
     "baseline": 0.1435,
@@ -1200,8 +1155,8 @@
     "n_cells": 659,
     "exceeds_baseline": true
   },
-  "es_rna_ccreg.e_distance__STAT5A": {
-    "step": "es_rna_ccreg",
+  "es_rna_cc.e_distance__STAT5A": {
+    "step": "es_rna_cc",
     "tool": "effect_size",
     "value": 0.2079,
     "baseline": 0.214,
@@ -1210,8 +1165,8 @@
     "n_cells": 659,
     "exceeds_baseline": false
   },
-  "es_rna_ccreg.e_distance__CMTM6": {
-    "step": "es_rna_ccreg",
+  "es_rna_cc.e_distance__CMTM6": {
+    "step": "es_rna_cc",
     "tool": "effect_size",
     "value": 0.1591,
     "baseline": 0.1466,
@@ -1220,8 +1175,8 @@
     "n_cells": 817,
     "exceeds_baseline": true
   },
-  "es_rna_ccreg.e_distance__IFNGR1": {
-    "step": "es_rna_ccreg",
+  "es_rna_cc.e_distance__IFNGR1": {
+    "step": "es_rna_cc",
     "tool": "effect_size",
     "value": 5.0732,
     "baseline": 0.1746,
@@ -1230,8 +1185,8 @@
     "n_cells": 1341,
     "exceeds_baseline": true
   },
-  "es_rna_ccreg.e_distance__UBE2L6": {
-    "step": "es_rna_ccreg",
+  "es_rna_cc.e_distance__UBE2L6": {
+    "step": "es_rna_cc",
     "tool": "effect_size",
     "value": 0.2107,
     "baseline": 0.1843,
@@ -1240,8 +1195,8 @@
     "n_cells": 518,
     "exceeds_baseline": true
   },
-  "es_rna_ccreg.e_distance__PDCD1LG2": {
-    "step": "es_rna_ccreg",
+  "es_rna_cc.e_distance__PDCD1LG2": {
+    "step": "es_rna_cc",
     "tool": "effect_size",
     "value": 0.248,
     "baseline": 0.1943,
@@ -1250,8 +1205,8 @@
     "n_cells": 617,
     "exceeds_baseline": true
   },
-  "es_rna_ccreg.e_distance__CUL3": {
-    "step": "es_rna_ccreg",
+  "es_rna_cc.e_distance__CUL3": {
+    "step": "es_rna_cc",
     "tool": "effect_size",
     "value": 1.3449,
     "baseline": 0.2679,
@@ -1260,8 +1215,8 @@
     "n_cells": 274,
     "exceeds_baseline": true
   },
-  "es_rna_ccreg.e_distance__BRD4": {
-    "step": "es_rna_ccreg",
+  "es_rna_cc.e_distance__BRD4": {
+    "step": "es_rna_cc",
     "tool": "effect_size",
     "value": 1.0934,
     "baseline": 0.1664,
@@ -1270,8 +1225,8 @@
     "n_cells": 341,
     "exceeds_baseline": true
   },
-  "es_rna_ccreg.e_distance__MARCH8": {
-    "step": "es_rna_ccreg",
+  "es_rna_cc.e_distance__MARCH8": {
+    "step": "es_rna_cc",
     "tool": "effect_size",
     "value": 0.3129,
     "baseline": 0.2227,
@@ -1280,8 +1235,8 @@
     "n_cells": 1003,
     "exceeds_baseline": true
   },
-  "es_rna_ccreg.e_distance__IRF1": {
-    "step": "es_rna_ccreg",
+  "es_rna_cc.e_distance__IRF1": {
+    "step": "es_rna_cc",
     "tool": "effect_size",
     "value": 1.2893,
     "baseline": 0.1911,
@@ -1290,8 +1245,8 @@
     "n_cells": 1073,
     "exceeds_baseline": true
   },
-  "es_rna_ccreg.e_distance__POU2F2": {
-    "step": "es_rna_ccreg",
+  "es_rna_cc.e_distance__POU2F2": {
+    "step": "es_rna_cc",
     "tool": "effect_size",
     "value": 0.3157,
     "baseline": 0.1711,
@@ -1300,8 +1255,8 @@
     "n_cells": 662,
     "exceeds_baseline": true
   },
-  "es_rna_ccreg.e_distance__ETV7": {
-    "step": "es_rna_ccreg",
+  "es_rna_cc.e_distance__ETV7": {
+    "step": "es_rna_cc",
     "tool": "effect_size",
     "value": 0.2604,
     "baseline": 0.2715,
@@ -1310,8 +1265,8 @@
     "n_cells": 841,
     "exceeds_baseline": false
   },
-  "es_rna_ccreg.e_distance__IFNGR2": {
-    "step": "es_rna_ccreg",
+  "es_rna_cc.e_distance__IFNGR2": {
+    "step": "es_rna_cc",
     "tool": "effect_size",
     "value": 5.7369,
     "baseline": 0.1745,
@@ -1320,8 +1275,8 @@
     "n_cells": 1213,
     "exceeds_baseline": true
   },
-  "es_rna_ccreg.e_distance__TNFRSF14": {
-    "step": "es_rna_ccreg",
+  "es_rna_cc.e_distance__TNFRSF14": {
+    "step": "es_rna_cc",
     "tool": "effect_size",
     "value": 0.2314,
     "baseline": 0.1807,
@@ -1330,8 +1285,8 @@
     "n_cells": 964,
     "exceeds_baseline": true
   },
-  "es_rna_ccreg.e_distance__SPI1": {
-    "step": "es_rna_ccreg",
+  "es_rna_cc.e_distance__SPI1": {
+    "step": "es_rna_cc",
     "tool": "effect_size",
     "value": 1.5865,
     "baseline": 0.7766,
@@ -1340,8 +1295,8 @@
     "n_cells": 48,
     "exceeds_baseline": true
   },
-  "es_rna_ccreg.e_distance__MYC": {
-    "step": "es_rna_ccreg",
+  "es_rna_cc.e_distance__MYC": {
+    "step": "es_rna_cc",
     "tool": "effect_size",
     "value": 1.6204,
     "baseline": 0.3836,
@@ -1627,17 +1582,8 @@
     "baseline_kind": "same grouping in PCA of the foreground (alpha = 0)",
     "exceeds_baseline": false
   },
-  "umap_rna.trustworthiness": {
-    "step": "umap_rna",
-    "tool": "umap",
-    "value": 0.896,
-    "baseline": 0.7877,
-    "baseline_kind": "first two principal components",
-    "n_scored": 5000,
-    "exceeds_baseline": true
-  },
-  "xmod.recall@1__a_to_b": {
-    "step": "xmod",
+  "xmodal.recall@1__a_to_b": {
+    "step": "xmodal",
     "tool": "crossmodal",
     "value": 0.0012,
     "baseline": 0.0002,
@@ -1645,8 +1591,8 @@
     "n_candidates": 4146,
     "exceeds_baseline": true
   },
-  "xmod.recall@10__a_to_b": {
-    "step": "xmod",
+  "xmodal.recall@10__a_to_b": {
+    "step": "xmodal",
     "tool": "crossmodal",
     "value": 0.0121,
     "baseline": 0.0024,
@@ -1654,16 +1600,16 @@
     "n_candidates": 4146,
     "exceeds_baseline": true
   },
-  "xmod.median_rank__a_to_b": {
-    "step": "xmod",
+  "xmodal.median_rank__a_to_b": {
+    "step": "xmodal",
     "tool": "crossmodal",
     "value": 605.5,
     "baseline": 2073.5,
     "baseline_kind": "chance (middle rank)",
     "exceeds_baseline": false
   },
-  "xmod.recall@1__b_to_a": {
-    "step": "xmod",
+  "xmodal.recall@1__b_to_a": {
+    "step": "xmodal",
     "tool": "crossmodal",
     "value": 0.0012,
     "baseline": 0.0002,
@@ -1671,8 +1617,8 @@
     "n_candidates": 4146,
     "exceeds_baseline": true
   },
-  "xmod.recall@10__b_to_a": {
-    "step": "xmod",
+  "xmodal.recall@10__b_to_a": {
+    "step": "xmodal",
     "tool": "crossmodal",
     "value": 0.0128,
     "baseline": 0.0024,
@@ -1680,21 +1626,30 @@
     "n_candidates": 4146,
     "exceeds_baseline": true
   },
-  "xmod.median_rank__b_to_a": {
-    "step": "xmod",
+  "xmodal.median_rank__b_to_a": {
+    "step": "xmodal",
     "tool": "crossmodal",
     "value": 645.0,
     "baseline": 2073.5,
     "baseline_kind": "chance (middle rank)",
     "exceeds_baseline": false
   },
-  "xmod.label_agreement@10__design:condition": {
-    "step": "xmod",
+  "xmodal.label_agreement@10__design:condition": {
+    "step": "xmodal",
     "tool": "crossmodal",
     "value": 0.0752,
     "baseline": 0.0507,
     "baseline_kind": "chance (sum of squared label frequencies)",
     "n": 4146,
+    "exceeds_baseline": true
+  },
+  "umap_rna.trustworthiness": {
+    "step": "umap_rna",
+    "tool": "umap",
+    "value": 0.896,
+    "baseline": 0.7877,
+    "baseline_kind": "first two principal components",
+    "n_scored": 5000,
     "exceeds_baseline": true
   }
 }

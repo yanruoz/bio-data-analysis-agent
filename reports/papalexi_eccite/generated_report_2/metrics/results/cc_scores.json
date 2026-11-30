@@ -26,5 +26,5 @@
     },
     "phase_grouping": "step:cc_scores_phase"
   },
-  "runtime_s": 3.5
+  "runtime_s": 3.2
 }

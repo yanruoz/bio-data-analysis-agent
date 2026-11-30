@@ -7,77 +7,73 @@
       "inputs": {"modality": "rna"},
       "params": {},
       "addresses": ["cell_cycle_variation"],
-      "answers": ["q1"],
+      "answers": ["q3"],
       "evidence": [
         {"path": ["modalities", "rna", "cell_cycle", "variance_explained_by_scores"], "value": 0.0604},
-        {"path": ["modalities", "rna", "cell_cycle", "genes", "s_found"], "value": 40},
         {"path": ["modalities", "rna", "cell_cycle", "genes", "g2m_found"], "value": 54}
       ],
-      "reason": "Cycle scores explain 0.0604 of RNA variance and 40/43 S and 54/54 G2M genes are present, so per-cell S and G2M scores can be computed reliably; they are needed as covariates to measure cycle variation and to regress it out in a sensitivity representation."
+      "reason": "Cycle scores explain 0.0604 of RNA variance and all 54 G2M and 40 of 43 S genes are present, so per-cell S and G2M scores can be computed reliably and reused as a covariate to measure and remove cycle variation."
     },
     {
-      "id": "rna_pre",
+      "id": "rna_prep",
       "tool": "preprocess",
       "inputs": {"modality": "rna"},
       "params": {"normalize": true, "log1p": true, "n_top_features": 2000, "standardize": true},
       "addresses": ["sparse_counts", "high_dimensional"],
-      "answers": ["q1", "q2"],
+      "answers": ["q1", "q3"],
       "evidence": [
         {"path": ["modalities", "rna", "sparsity"], "value": 0.8201},
         {"path": ["modalities", "rna", "n_features"], "value": 18649}
       ],
-      "reason": "Raw UMI counts with 82% zeros and 18,649 genes need depth normalization and log1p; 2,000 top-variance genes matches the profile's diagnostic space (n_features_used 2000), so results are comparable with the profile's condition-shift and replicate statistics."
+      "reason": "Integer UMI counts with 82% zeros need depth normalization and log1p; 2000 top-variance genes match the profiler's diagnostic space, in which 21 of 25 perturbations already exceeded the null, so the shift results stay comparable to the profile. No cycle regression here so the uncorrected ranking can be compared with the corrected one."
     },
     {
       "id": "rna_pca",
       "tool": "pca",
-      "inputs": {"rep": "step:rna_pre"},
+      "inputs": {"rep": "step:rna_prep"},
       "params": {"n_components": 30},
       "addresses": ["high_dimensional"],
-      "answers": ["q1", "q2"],
+      "answers": ["q1", "q3"],
       "evidence": [
-        {"path": ["modalities", "rna", "diagnostic_space", "n_pcs"], "value": 30},
         {"path": ["modalities", "rna", "diagnostic_space", "explained_variance_total"], "value": 0.243}
       ],
-      "reason": "30 components, as in the profile diagnostic space (24.3% variance), give the space where replicate, cycle and perturbation R2 are compared and where energy distances are computed."
+      "reason": "30 components captured 0.243 of variance in the profiler's space, with the top components carrying the replicate (max PC R2 0.3332) and condition (PC1 R2 0.164) structure; 30 leaves room for effect_size's 20 dimensions."
     },
     {
-      "id": "rna_pre_ccreg",
+      "id": "rna_prep_cc",
       "tool": "preprocess",
       "inputs": {"modality": "rna"},
       "params": {"normalize": true, "log1p": true, "n_top_features": 2000, "standardize": true, "regress_out": ["step:cc_scores"]},
-      "addresses": ["cell_cycle_variation"],
-      "answers": ["q1", "q2"],
+      "addresses": ["cell_cycle_variation", "sparse_counts", "high_dimensional"],
+      "answers": ["q3"],
       "evidence": [
-        {"path": ["modalities", "rna", "cell_cycle", "pc1_r2"], "value": 0.1674},
-        {"path": ["modalities", "rna", "group_structure", "design:condition", "pc1_r2"], "value": 0.164}
+        {"path": ["modalities", "rna", "cell_cycle", "pc1_r2"], "value": 0.1674}
       ],
-      "reason": "Cycle scores explain 0.1674 of PC1, as much as perturbation (0.164); a representation with cycle scores regressed out lets us check whether perturbation effects survive once cycle variation is removed (q1 sensitivity). Judgment call: regressing out could also remove real perturbation effects on proliferation, so this is a comparison, not a replacement of the uncorrected analysis."
+      "reason": "Cycle scores explain R2 0.1674 of PC1; regressing them out of the same 2000-gene space gives a cycle-corrected representation, so the effect-size ranking can be compared before and after correction (the q3 test of whether cycle drives any perturbation's apparent effect)."
     },
     {
-      "id": "rna_pca_ccreg",
+      "id": "rna_pca_cc",
       "tool": "pca",
-      "inputs": {"rep": "step:rna_pre_ccreg"},
+      "inputs": {"rep": "step:rna_prep_cc"},
       "params": {"n_components": 30},
-      "addresses": ["cell_cycle_variation"],
-      "answers": ["q1", "q2"],
+      "addresses": ["high_dimensional", "cell_cycle_variation"],
+      "answers": ["q3"],
       "evidence": [
         {"path": ["modalities", "rna", "diagnostic_space", "n_pcs"], "value": 30}
       ],
-      "reason": "Same 30 components as rna_pca so effect sizes before and after cycle regression are computed in equally sized spaces."
+      "reason": "Same 30 components as the uncorrected PCA so the two effect-size runs differ only in cycle correction."
     },
     {
-      "id": "prot_pre",
+      "id": "prot_prep",
       "tool": "preprocess",
       "inputs": {"modality": "protein"},
       "params": {"normalize": false, "log1p": true, "n_top_features": null, "standardize": true},
       "addresses": ["targeted_panel"],
-      "answers": ["q1", "q3", "q4"],
+      "answers": ["q2", "q3"],
       "evidence": [
-        {"path": ["modalities", "protein", "n_features"], "value": 4},
-        {"path": ["modalities", "protein", "sparsity"], "value": 0.0001}
+        {"path": ["modalities", "protein", "n_features"], "value": 4}
       ],
-      "reason": "Only 4 proteins with almost no zeros: keep all of them (no feature selection, no PCA). Revised after the critic: total-count scaling over only 4 proteins makes them compositional (a PDL1 drop shows up as rises in the other three), so raw ADT counts are log1p-transformed and standardized without per-cell total scaling. Judgment call: this leaves per-cell antibody capture differences in the data; the alternative (CLR or RNA-depth scaling) is not offered by the tool."
+      "reason": "Only 4 proteins: keep all of them (no feature selection, no PCA) so the per-protein space is used directly for variation and effect sizes. No per-cell total normalization: dividing by the 4-protein total would turn a PD-L1 drop into apparent rises of the other three (the same reason the protein differential test uses per-cell means), so raw ADT counts are only log1p-transformed and standardized. Judgment call: residual per-cell ADT depth differences stay in this space; the alternative, a centered log-ratio, is also compositional across 4 features."
     },
     {
       "id": "var_rna",
@@ -85,63 +81,52 @@
       "inputs": {"rep": "step:rna_pca"},
       "params": {"groupings": ["design:condition", "batch:replicate"], "covariates": ["step:cc_scores"]},
       "addresses": ["batch_effect", "cell_cycle_variation"],
-      "answers": ["q1"],
+      "answers": ["q3"],
       "evidence": [
         {"path": ["modalities", "rna", "group_structure", "batch:replicate", "variance_explained_by_group"], "value": 0.0517},
         {"path": ["modalities", "rna", "group_structure", "design:condition", "variance_explained_by_group"], "value": 0.07}
       ],
-      "reason": "Puts perturbation (profile R2 0.07), replicate (0.0517) and cycle scores side by side in the same RNA space with permutation baselines, which is the q1 measurement."
-    },
-    {
-      "id": "var_rna_ccreg",
-      "tool": "variation",
-      "inputs": {"rep": "step:rna_pca_ccreg"},
-      "params": {"groupings": ["design:condition", "batch:replicate"], "covariates": ["step:cc_scores"]},
-      "addresses": ["cell_cycle_variation"],
-      "answers": ["q1"],
-      "evidence": [
-        {"path": ["modalities", "rna", "cell_cycle", "variance_explained_by_scores"], "value": 0.0604}
-      ],
-      "reason": "Checks that regression removed cycle variance (cycle R2 should fall) and whether perturbation R2 is kept, which tells us whether cycle and perturbation share variation."
+      "reason": "Replicate (R2 0.0517) and perturbation (0.07) explain similar shares of RNA variation in the profile; decomposing both together with the cycle scores against permutation baselines gives the size of each source for q3."
     },
     {
       "id": "var_prot",
       "tool": "variation",
-      "inputs": {"rep": "step:prot_pre"},
+      "inputs": {"rep": "step:prot_prep"},
       "params": {"groupings": ["design:condition", "batch:replicate"], "covariates": ["step:cc_scores"]},
-      "addresses": ["batch_effect", "cell_cycle_variation"],
-      "answers": ["q1"],
+      "addresses": ["batch_effect"],
+      "answers": ["q3"],
       "evidence": [
         {"path": ["modalities", "protein", "group_structure", "batch:replicate", "variance_explained_by_group"], "value": 0.0683},
         {"path": ["modalities", "protein", "group_structure", "design:condition", "variance_explained_by_group"], "value": 0.1133}
       ],
-      "reason": "Protein replicate R2 (0.0683) is closer to perturbation R2 (0.1133) than in RNA; measuring both plus RNA-derived cycle scores in protein space shows whether cycle also moves surface protein levels."
+      "reason": "In protein, replicate explains 0.0683 against 0.1133 for perturbation; measuring both with permutation baselines (plus RNA-derived cycle scores) shows whether replicate is a comparable nuisance in the protein readout."
     },
     {
       "id": "de_rna",
       "tool": "de",
       "inputs": {"modality": "rna", "condition": "design:condition"},
       "params": {"control": "control", "replicate": "batch:replicate", "min_cells": 20},
-      "addresses": ["weak_condition_signal", "batch_effect", "sparse_counts"],
-      "answers": ["q2", "q4"],
+      "addresses": ["weak_condition_signal", "batch_effect", "sparse_counts", "other:tiny_replicate_groups"],
+      "answers": ["q1", "q4"],
       "evidence": [
-        {"path": ["groupings", "batch:replicate", "counts"], "value": {"rep1-tx": 9351, "rep3-tx": 5992, "rep4-tx": 5309, "rep2-tx": 73, "rep2-ctrl": 4}},
-        {"path": ["modalities", "rna", "condition_signal", "n_conditions_above_null"], "value": 21}
+        {"path": ["groupings", "batch:replicate", "counts", "rep1-tx"], "value": 9351},
+        {"path": ["groupings", "batch:replicate", "counts", "rep2-tx"], "value": 73},
+        {"path": ["design", "batch_confounding_cramers_v", "batch:replicate"], "value": 0.073}
       ],
-      "reason": "Pseudobulk DE (counts summed per perturbation x replicate, tested across replicates) makes replicate the inference unit, as required with replicate R2 0.0517. min_cells 20 drops rep2 pseudobulks (73 and 4 cells spread over 26 groups) and SPI1 (48 cells over 3 replicates) may fall below it in some replicates; that is reported rather than lowering the threshold, because pseudobulks of a handful of cells are noisy."
+      "reason": "Replicates exist and are not confounded with perturbation (Cramer's V 0.073), so each perturbation can be tested against controls across replicates by pseudobulk; min_cells 20 per perturbation x replicate drops rep2 (73 and 4 cells spread over 26 groups) automatically, leaving three usable replicates, and library-size log-CPM fits the 18,649-gene counts."
     },
     {
       "id": "de_prot",
       "tool": "de",
       "inputs": {"modality": "protein", "condition": "design:condition"},
-      "params": {"control": "control", "replicate": "batch:replicate", "min_cells": 20},
+      "params": {"control": "control", "replicate": "batch:replicate", "min_cells": 20, "normalization": "per_cell_mean"},
       "addresses": ["targeted_panel", "weak_condition_signal", "batch_effect"],
-      "answers": ["q3", "q4"],
+      "answers": ["q2", "q4"],
       "evidence": [
         {"path": ["modalities", "protein", "n_features"], "value": 4},
         {"path": ["modalities", "protein", "condition_signal", "n_conditions_above_null"], "value": 18}
       ],
-      "reason": "With 4 proteins, per-protein replicate-level tests are the direct readout of surface protein change; same contrasts and replicate handling as de_rna so the two modalities' calls can be compared for q4."
+      "reason": "With 4 proteins, dividing by the panel total would turn a PD-L1 drop into apparent rises of the other three, so per_cell_mean normalization is used; pseudobulk across replicates gives a replicate-level test and direction per protein for the 18 perturbations the profile already shows above null."
     },
     {
       "id": "es_rna",
@@ -149,37 +134,36 @@
       "inputs": {"rep": "step:rna_pca", "condition": "design:condition"},
       "params": {"control": "control", "replicate": "batch:replicate", "n_dims": 20, "n_perm": 200, "min_cells": 30},
       "addresses": ["weak_condition_signal", "class_imbalance"],
-      "answers": ["q2", "q4"],
+      "answers": ["q1", "q4"],
       "evidence": [
         {"path": ["modalities", "rna", "condition_signal", "median_shift"], "value": 0.122},
         {"path": ["groupings", "design:condition", "min_group_size"], "value": 48}
       ],
-      "reason": "Energy distance per perturbation vs control with replicate-stratified permutations gives a multivariate effect size and a null that does not mix replicates; it complements DE counts, which depend on group size (48 to 1,341 cells). min_cells 30 keeps SPI1 (48)."
+      "reason": "Median shift 0.122 is small and group sizes range 48 to 2386, so a whole-transcriptome energy distance per perturbation with a replicate-stratified permutation null gives a size-aware effect measure that does not depend on per-gene power; min_cells 30 keeps SPI1 (48 cells) in."
     },
     {
-      "id": "es_rna_ccreg",
+      "id": "es_rna_cc",
       "tool": "effect_size",
-      "inputs": {"rep": "step:rna_pca_ccreg", "condition": "design:condition"},
+      "inputs": {"rep": "step:rna_pca_cc", "condition": "design:condition"},
       "params": {"control": "control", "replicate": "batch:replicate", "n_dims": 20, "n_perm": 200, "min_cells": 30},
-      "addresses": ["cell_cycle_variation"],
-      "answers": ["q1", "q2"],
+      "addresses": ["cell_cycle_variation", "weak_condition_signal"],
+      "answers": ["q3"],
       "evidence": [
-        {"path": ["modalities", "rna", "cell_cycle", "pc1_r2"], "value": 0.1674}
+        {"path": ["modalities", "rna", "cell_cycle", "phase_fractions", "G2M"], "value": 0.125}
       ],
-      "reason": "Same test after cycle regression: perturbations whose effect drops sharply are those whose raw shift is partly a cycle-composition shift."
+      "reason": "Identical settings on the cycle-corrected PCA: a perturbation whose energy distance drops after correction (12.5% of cells are in G2M) was partly a cycle effect; the comparison answers q3 directly."
     },
     {
       "id": "es_prot",
       "tool": "effect_size",
-      "inputs": {"rep": "step:prot_pre", "condition": "design:condition"},
+      "inputs": {"rep": "step:prot_prep", "condition": "design:condition"},
       "params": {"control": "control", "replicate": "batch:replicate", "n_dims": 4, "n_perm": 200, "min_cells": 30},
       "addresses": ["weak_condition_signal", "targeted_panel"],
-      "answers": ["q3", "q4"],
+      "answers": ["q2", "q4"],
       "evidence": [
-        {"path": ["modalities", "protein", "n_features"], "value": 4},
         {"path": ["modalities", "protein", "condition_signal", "median_shift"], "value": 0.1277}
       ],
-      "reason": "Joint 4-protein energy distance per perturbation with the same permutation scheme as es_rna, so RNA and protein effect calls are on a comparable footing for q4; n_dims 4 because there are only 4 proteins."
+      "reason": "A joint 4-protein energy distance per perturbation gives one protein-level effect score whose ranking (not magnitude, since the spaces differ) can be set beside the RNA ranking for q4; n_dims 4 because there are only 4 proteins."
     },
     {
       "id": "cpca_rna",
@@ -187,44 +171,42 @@
       "inputs": {"rep": "step:rna_pca", "condition": "design:condition"},
       "params": {"control": "control", "n_components": 10, "background_covariates": ["step:cc_scores"], "nuisance_groupings": ["batch:replicate"], "min_cells": 50},
       "addresses": ["weak_condition_signal", "batch_effect", "cell_cycle_variation"],
-      "answers": ["q1", "q2"],
+      "answers": ["q3", "q1"],
       "evidence": [
-        {"path": ["modalities", "rna", "condition_signal", "null_shift_q95"], "value": 0.0747},
-        {"path": ["modalities", "rna", "group_structure", "batch:replicate", "knn_enrichment"], "value": 1.79}
+        {"path": ["modalities", "rna", "group_structure", "batch:replicate", "max_pc_r2"], "value": 0.3332}
       ],
-      "reason": "Removes directions of variance shared with controls (which carry replicate and cycle variation) and reports whether replicate R2 falls and held-out perturbation separation rises compared with PCA, a direct test of separating perturbation from nuisance. min_cells 50 excludes SPI1 (48) from the foreground; that is stated as a limitation."
+      "reason": "Replicate reaches R2 0.3332 on one PC; contrastive PCA with controls plus cycle scores as background tests whether perturbation structure survives once variation shared with controls is removed, and reports replicate R2 and held-out perturbation separation with and without it."
     },
     {
-      "id": "umap_rna",
-      "tool": "umap",
-      "inputs": {"rep": "step:rna_pca"},
-      "params": {"color_by": ["design:condition", "batch:replicate"]},
-      "addresses": ["batch_effect"],
-      "answers": ["q1"],
-      "evidence": [
-        {"path": ["modalities", "rna", "group_structure", "batch:replicate", "knn_enrichment"], "value": 1.79}
-      ],
-      "reason": "One picture of RNA structure colored by perturbation and replicate, to illustrate the variation measured by var_rna; visualization only."
-    },
-    {
-      "id": "xmod",
+      "id": "xmodal",
       "tool": "crossmodal",
-      "inputs": {"reps": ["step:rna_pca", "step:prot_pre"]},
+      "inputs": {"reps": ["step:rna_pca", "step:prot_prep"]},
       "params": {"labels": ["design:condition"], "cca_components": 4},
       "addresses": ["multimodal_paired", "low_modality_agreement"],
       "answers": ["q4"],
       "evidence": [
         {"path": ["multimodal", "agreement", "rna~protein", "knn_overlap"], "value": 0.0074},
-        {"path": ["multimodal", "agreement", "rna~protein", "chance"], "value": 0.0025},
-        {"path": ["multimodal", "paired"], "value": true}
+        {"path": ["multimodal", "agreement", "rna~protein", "chance"], "value": 0.0025}
       ],
-      "reason": "Paired RNA and protein in the same cells: measures cell-level retrieval and perturbation-label agreement between modalities against chance. cca_components 4 because protein has only 4 features. Cell-level agreement is expected to be low (profile kNN overlap 0.0074); the perturbation-level answer to q4 comes from comparing the de/effect_size calls, this step only checks the cell-level picture."
+      "reason": "Cell-level kNN overlap is 0.0074 vs 0.0025 chance; retrieval and perturbation-label agreement between RNA and the 4-protein space against chance quantify how far the modalities share structure; cca_components 4 is the protein dimension."
+    },
+    {
+      "id": "umap_rna",
+      "tool": "umap",
+      "inputs": {"rep": "step:rna_pca"},
+      "params": {"color_by": ["batch:replicate", "design:condition"]},
+      "addresses": ["batch_effect"],
+      "answers": ["q3"],
+      "evidence": [
+        {"path": ["modalities", "rna", "group_structure", "batch:replicate", "knn_enrichment"], "value": 1.79}
+      ],
+      "reason": "Replicate neighbourhood enrichment is 1.79; a picture coloured by replicate and perturbation illustrates what the variation metrics quantify. Visualization only."
     }
   ],
   "deferred": [],
   "not_used": [
-    {"tool": "probe", "reason": "The objective asks which perturbations differ from control, not whether guide identity is predictable; a classifier over 26 imbalanced groups would mostly reflect the few strong perturbations."},
-    {"tool": "cluster", "reason": "Perturbation silhouette is negative (-0.0777 in RNA) so unsupervised clusters would not correspond to perturbations; effects are tested directly against controls."},
-    {"tool": "encode", "reason": "No image or text modality; both modalities are count matrices."}
+    {"tool": "probe", "reason": "The objective asks which perturbations differ from controls, not whether perturbation identity can be predicted per cell; with knockout dilution and 26 classes a classifier score would mostly measure guide-escape rate."},
+    {"tool": "cluster", "reason": "THP-1 is a single cell line and condition silhouette is -0.0777, so clusters would not correspond to perturbations; direct contrasts to controls answer the question."},
+    {"tool": "encode", "reason": "Both modalities are structured count matrices; no image or text inputs."}
   ]
 }

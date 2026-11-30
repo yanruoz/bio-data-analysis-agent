@@ -1,0 +1,128 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.75in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{parskip}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit}
+\usepackage[hidelinks]{hyperref}
+
+\titleformat{\section}{\normalfont\large\bfseries}{\thesection.}{0.6em}{}
+\titlespacing*{\section}{0pt}{0.7em}{0.3em}
+\setlength{\parskip}{0.4em}
+\setlength{\parindent}{0pt}
+\setlist{nosep,leftmargin=1.2em}
+
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\pagenumbering{gobble}
+
+\begin{document}
+
+{\LARGE\bfseries Report: An AI Agent That Decides How to Analyze Biomedical Data}
+
+\vspace{0.2em}
+\noindent Source code: \url{https://github.com/yanruoz/bio-data-analysis-agent}\quad BIOS 774, Project 4
+
+\section{Problem and system architecture}
+
+Given a dataset and a free-text objective, the agent must decide on its own how the data should be analyzed: find the
+analytical challenges in this dataset, choose methods that address them, run them, judge the results against
+baselines, and explain what was found. It runs with one command, \code{./run.sh <dataset> "<objective>"}, which makes an
+isolated Python environment, verifies the data files against their checksums, and starts Claude Code headless
+(\code{claude -p}) with the agent's instructions (\code{AGENT.md}) as a system prompt. The run loads no user or project
+settings. A permission file lets the agent run only \code{venv/bin/python scripts/*.py} and write only under
+\code{outputs/}; the development notes and this report are unreadable to it.
+
+The design separates \emph{deciding} from \emph{computing} (Figure~\ref{fig:arch}). The language model reads the data
+profile and five skill files (Markdown decision rules for objective interpretation, challenge identification, analysis
+planning, evaluation and reporting) and writes each decision as JSON. Every number and figure comes from deterministic,
+seeded scripts. Each decision file is checked by a validator that returns errors the agent must fix before it can go
+on, and a separate critic reviews the results before the report is written.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw, rounded corners=2pt, align=center, font=\footnotesize, minimum height=2.1em, inner sep=3pt},
+  llm/.style={box, fill=blue!8}, det/.style={box, fill=gray!12}, val/.style={box, fill=orange!15, font=\scriptsize},
+  arr/.style={-{Stealth[length=4pt]}, thick}]
+  \node[det] (prof) {1 Profile\\\code{profiler.py}};
+  \node[det, right=0.35cm of prof] (rules) {Challenge rules\\(17 types, fixed\\thresholds)};
+  \node[llm, right=0.35cm of rules] (obj) {2 Objective\\\code{objective.json}};
+  \node[llm, right=0.35cm of obj] (ch) {3 Challenges\\\code{challenges.json}};
+  \node[llm, right=0.35cm of ch] (plan) {4 Plan\\\code{plan.json}};
+  \node[det, below=0.75cm of plan] (run) {5 Run tools\\\code{run_plan.py}};
+  \node[llm, left=0.35cm of run] (look) {6 Read results\\and figures};
+  \node[llm, left=0.35cm of look, fill=red!8] (crit) {7 Critic\\(separate agent)};
+  \node[llm, left=0.35cm of crit] (rep) {8 Findings and\\critic responses};
+  \node[det, left=0.35cm of rep] (pdf) {\code{report.py}\\report folder};
+  \node[val, above=0.12cm of obj] {validator};
+  \node[val, above=0.12cm of ch] {validator};
+  \node[val, above=0.12cm of plan] {validator};
+  \node[val, below=0.12cm of pdf] {refuses untraced numbers,\\step ids, repeats, $>$15 pages};
+  \draw[arr] (prof) -- (rules); \draw[arr] (rules) -- (obj); \draw[arr] (obj) -- (ch); \draw[arr] (ch) -- (plan);
+  \draw[arr] (plan) -- (run); \draw[arr] (run) -- (look); \draw[arr] (look) -- (crit); \draw[arr] (crit) -- (rep);
+  \draw[arr] (rep) -- (pdf);
+\end{tikzpicture}
+\caption{Pipeline. Blue: language-model decisions written as JSON. Gray: deterministic scripts. Orange: checks that
+block the next step until they pass. The critic sees only the files, never the builder's reasoning.}
+\label{fig:arch}
+\end{figure}
+
+\section{How the agent identifies analytical challenges}
+
+\textbf{Profile.} \code{profiler.py} loads every modality declared in the dataset's description and measures what the
+decisions need: size, sparsity and whether values are counts; groupings (labels, condition and control, replicates,
+splits, and batch-like columns it detects); how much variance each grouping explains in a principal component space
+(R$^2$) and how enriched its nearest neighbours are; the shift of each condition from controls against a
+control-versus-control null; cell-cycle score variance; agreement between paired modalities; and caveats such as
+captions that name their own label.
+
+\textbf{Rules, then judgment.} \code{challenge_rules.py} applies 17 rules with fixed thresholds (for example, batch
+effect when a replicate explains R$^2\geq0.02$, high severity at $0.05$ or at half the condition R$^2$; weak condition
+signal when the median shift is under three times the null 95th percentile). Each rule that fires records the profile
+values and the threshold. The agent then writes \code{challenges.json}: for each challenge, the evidence, the severity
+and why it matters for \emph{this} objective. It may lower a severity by at most one level, may dismiss a fired rule
+only with a reason, and may add challenges of its own. \code{validate_challenges.py} rejects a fired rule that is
+neither listed nor dismissed, evidence that does not match the profile, and reasons that would read the same on any
+dataset (``default'', ``standard'', ``commonly used'').
+
+\section{How the agent chooses analysis strategies}
+
+The planning skill maps situations to tools (Table~\ref{tab:menu}) but does not fix a pipeline. Each step in
+\code{plan.json} names the challenges it addresses, the questions it answers, the profile values it relies on, and a
+reason specific to the data; tools left out go in \code{not_used} with a reason. \code{validate_plan.py} then enforces
+rules that the language model could otherwise skip: every high-severity challenge is addressed or explicitly deferred;
+every question has a quantitative step (a UMAP picture alone does not count); representation inputs come from earlier
+steps; a condition-versus-control tool has a real control level; and when the data has replicates, differential tests
+must be pseudobulk across replicates, because per-cell p-values treat thousands of cells as independent. The
+evaluation skill gives each metric its baseline (permutation null, chance, majority class, or control versus control).
+
+\begin{table}[h]
+\centering\footnotesize
+\begin{tabularx}{\textwidth}{@{}l l X l@{}}
+\toprule
+Tool & Source & What it measures, and the challenge it is for & Baseline \\
+\midrule
+preprocessing, PCA, UMAP, clustering & P1 & normalization and reduction for sparse, high-dimensional counts; UMAP is picture only & permutation (clusters) \\
+frozen encoder embeddings & P3 (pinned) & image and text encoders for unstructured inputs; a second, non-medical encoder for pretraining overlap & -- \\
+variance decomposition & new & R$^2$ and neighbour enrichment of batch, replicate, label and covariates (batch effect, cell cycle) & permutation \\
+label probe & new & macro-F1 of a label from each input separately (imbalance, label leakage) & majority, random \\
+cross-modal agreement & new & retrieval recall@k and label agreement between paired modalities & chance \\
+cell-cycle scoring & new & S and G2/M scores, usable as covariate or regressed out & -- \\
+pseudobulk differential test & new & paired moderated t across replicate pseudobulks; small-panel normalization option & sign-flip null \\
+energy-distance effect size & new & distance of each condition from control, for ranking & permutation within replicate \\
+contrastive PCA & new & directions varying in perturbed cells but not in controls (weak signal under shared variation) & PCA ($\alpha=0$), chance \\
+\bottomrule
+\end{tabularx}
+\caption{Tool menu. P1 and P3 are earlier course projects; P3 is copied at a pinned commit and called through a JSON adapter.}
+\label{tab:menu}
+\end{table}
+
+%%RESULTS%%
+
+\end{document}

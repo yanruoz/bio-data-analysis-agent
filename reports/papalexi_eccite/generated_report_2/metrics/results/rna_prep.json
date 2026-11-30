@@ -1,11 +1,11 @@
 {
   "status": "ok",
-  "step_id": "rna_pre",
+  "step_id": "rna_prep",
   "tool": "preprocess",
   "summary": "rna: normalize_total_1e4+log1p -> top_variance_2000 -> standardize; 20729 x 2000",
   "metrics": {},
   "figures": [],
-  "rep": "rna_pre",
+  "rep": "rna_prep",
   "details": {
     "steps": [
       "normalize_total_1e4+log1p",
@@ -17,5 +17,5 @@
       2000
     ]
   },
-  "runtime_s": 4.1
+  "runtime_s": 4.0
 }

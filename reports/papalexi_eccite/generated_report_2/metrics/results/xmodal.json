@@ -1,8 +1,8 @@
 {
   "status": "ok",
-  "step_id": "xmod",
+  "step_id": "xmodal",
   "tool": "crossmodal",
-  "summary": "step:rna_pca vs step:prot_pre: recall@10 0.0121 (chance 0.0024) via CCA (4 components) fitted on train",
+  "summary": "step:rna_pca vs step:prot_prep: recall@10 0.0121 (chance 0.0024) via CCA (4 components) fitted on train",
   "metrics": {
     "recall@1__a_to_b": {
       "value": 0.0012,
@@ -46,11 +46,11 @@
     }
   },
   "figures": [
-    "figures/xmod__retrieval.png"
+    "figures/xmodal__retrieval.png"
   ],
   "details": {
     "a": "step:rna_pca",
-    "b": "step:prot_pre",
+    "b": "step:prot_prep",
     "comparison": "CCA (4 components) fitted on train",
     "split": "random 80/20",
     "n_test": 4146

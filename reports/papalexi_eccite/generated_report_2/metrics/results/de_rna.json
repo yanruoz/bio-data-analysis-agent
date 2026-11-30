@@ -1799,7 +1799,8 @@
       "rep3-tx",
       "rep4-tx"
     ],
-    "n_features_tested": 12796
+    "n_features_tested": 12796,
+    "normalization": "library_size"
   },
-  "runtime_s": 3.2
+  "runtime_s": 3.0
 }
