@@ -24,8 +24,9 @@ for r in "${REPORTS[@]}"; do
 done
 
 if [[ -f docs/report.tex ]]; then
-  (cd docs && tectonic -X compile report.tex >/dev/null)
-  pages=$(venv/bin/python -c "import re,sys;print(len(re.findall(rb'/Type\s*/Page[^s]', open('docs/report.pdf','rb').read())))")
+  # fixed timestamp, so an unchanged .tex gives a byte-identical PDF
+  (cd docs && SOURCE_DATE_EPOCH=1796000000 tectonic -X compile report.tex >/dev/null)
+  pages=$(pdfinfo docs/report.pdf | awk '/^Pages:/{print $2}')
   [[ $pages -le 4 ]] || { echo "ERROR: docs/report.pdf has $pages pages (max 4)" >&2; exit 1; }
   echo "docs/report.pdf: $pages pages"
 fi

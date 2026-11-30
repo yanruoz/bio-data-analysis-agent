@@ -342,7 +342,7 @@ class Doc:
         for old in png_dir.glob("page_*.png"):
             old.unlink()
         n = len(self.pages)
-        with PdfPages(pdf_path) as pdf:
+        with PdfPages(pdf_path, metadata={"CreationDate": None}) as pdf:  # no timestamp: same inputs, same bytes
             for i, fig in enumerate(self.pages, 1):
                 fig.text(0.5, 0.35 / PAGE_H, f"{i} / {n}", ha="center", fontsize=7.5, color=common.INK2)
                 pdf.savefig(fig)
