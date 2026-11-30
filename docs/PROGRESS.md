@@ -179,3 +179,11 @@
   compiles docs/report.pdf with a fixed SOURCE_DATE_EPOCH, checks pages, zips HEAD to
   dist/bio-data-analysis-agent.zip (202 files; no data/outputs/venv/cache).
 - Not done: fresh-clone check of run.sh (PLAN §9); the slide deck itself (outline only).
+
+## Mon Nov 30: slide outline rewritten for a repo-only slide builder (user request)
+- docs/slides_outline.md: header (speaker, course, grading quote, presentation.pdf 16:9),
+  claim titles, at most 3 numbers on screen, one committed figure per content slide, Facts
+  table with sources. Title slide has no figure.
+- New docs/figures/: architecture.png (from report.tex TikZ), cpca_schematic.png
+  (synthetic illustration), make_figures.py. No pipeline code, outputs or reports changed.
+- dist/ zip predates this commit.
