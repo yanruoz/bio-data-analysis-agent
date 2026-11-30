@@ -451,6 +451,27 @@ def methods_md(plan, out):
     return "\n".join(L)
 
 
+def evaluation_csv(summary, plan):
+    """summary.json as one row per metric: readable tool, value and baseline at 3 significant figures."""
+    import csv
+    import io
+    steps = {st["id"]: st for st in plan.get("steps", [])}
+    extra = sorted({k for m in summary.values() if isinstance(m, dict) for k in m}
+                   - {"step", "tool", "value", "baseline", "baseline_kind", "exceeds_baseline"})
+    buf = io.StringIO()
+    w = csv.writer(buf)
+    w.writerow(["step", "tool", "metric", "value", "baseline", "baseline_kind", "exceeds_baseline"] + extra)
+    sig = lambda v: f"{v:.3g}" if isinstance(v, float) else ("" if v is None else v)
+    for key, m in summary.items():
+        if not isinstance(m, dict):
+            continue
+        st = steps.get(m.get("step"))
+        w.writerow([m.get("step", ""), readable_step(plan, st) if st else m.get("tool", ""), key.split(".", 1)[-1],
+                    sig(m.get("value")), sig(m.get("baseline")), m.get("baseline_kind", ""), m.get("exceeds_baseline", "")]
+                   + [sig(m.get(k)) if not isinstance(m.get(k), (dict, list)) else json.dumps(m.get(k)) for k in extra])
+    return buf.getvalue()
+
+
 def index_md(dataset, number, objective, figs):
     """Where each of the five required outputs is in this folder."""
     fig_lines = [f"  - `{f}`: {t.strip()}" for f, t in figs]
@@ -460,7 +481,8 @@ def index_md(dataset, number, objective, figs):
         "| Required output | File(s) in this folder |", "|---|---|",
         "| Analysis plan | `analysis_plan.md` (questions, challenges, every step with its reason, tools not used); "
         "`metrics/plan.json`, `metrics/challenges.json` |",
-        "| Quantitative evaluation | `metrics/summary.json` (every metric with its baseline); `metrics/results/<step>.json` |",
+        "| Quantitative evaluation | `evaluation.csv` (every metric with its baseline, 3 significant figures); "
+        "`metrics/summary.json` (full precision); `metrics/results/<step>.json` |",
         "| Visualizations | `figures/` (all figures; the report uses the ones listed below) |",
         "| Methods summary | `methods_summary.md` (tool, source, inputs, parameters and outcome per step) |",
         "| Report | `report.pdf` (built from `findings.md`); critic review in `metrics/critique.json` and "
@@ -537,6 +559,8 @@ def build(dataset, number, allow_untraced=False):
     (dest / "analysis_plan.md").write_text(analysis_plan_md(objective, challenges, plan))
     (dest / "methods_summary.md").write_text(methods_md(plan, out))
     (dest / "INDEX.md").write_text(index_md(dataset, number, objective, figs))
+    if (out / "metrics" / "summary.json").exists():
+        (dest / "evaluation.csv").write_text(evaluation_csv(json.loads((out / "metrics" / "summary.json").read_text()), plan))
 
     doc = Doc(f"Analysis report: {dataset}",
               f"generated_report_{number}. Objective: {objective.get('objective_text', '')}")
