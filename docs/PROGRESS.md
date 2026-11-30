@@ -95,3 +95,13 @@
   held-out kNN macro-F1 0.1057 -> 0.1363 (chance 0.0417).
 - Tool limits the critic exposed (not agent errors): `de` total-count normalizes a
   4-protein panel (compositional artifacts); `de` has no covariate option.
+
+## Sun Nov 29: M5 P3 sync
+- P3 unchanged since Nov 22 (HEAD 7fad256, clean). `scripts/sync_p3.sh 7fad256` ->
+  tools/p3/ (31 files, P3_COMMIT recorded). Added open_clip_torch, transformers,
+  huggingface_hub to requirements.txt (P3 needs them to extract embeddings; cache/
+  is gitignored, so a fresh clone uses this path).
+- Live path checked: P3 extract_embeddings.py (run from tools/p3/, 64 rocov2 samples,
+  scratch cache) reproduces the cached biomedclip embeddings (min cosine 1.0, image
+  and caption). All tests pass.
+- tool_menu: crossmodal source relabelled "new" (it never called P3).

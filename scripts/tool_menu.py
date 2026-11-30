@@ -67,7 +67,7 @@ MENU = {
         "purpose": "How predictable a label is from each representation (macro-F1 vs random and majority baselines, per-class F1).",
     },
     "crossmodal": {
-        "source": "new (P3 when synced)", "role": "analysis", "available": True,
+        "source": "new", "role": "analysis", "available": True,
         "inputs": {"reps": "reps"}, "params": {"labels": "list of groupings", "cca_components": "int"},
         "min_reps": 2,
         "addresses": ["multimodal_paired", "low_modality_agreement", "label_input_leakage"],
