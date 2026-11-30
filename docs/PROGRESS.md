@@ -115,3 +115,16 @@
   (about -0.5); the BRD4 protein effect disappears (it was the artifact).
 - Rerunning report 2 with this tool; rerunning report 1 after (it predates the
   em-dash/italics fixes).
+
+## Sun Nov 29: P3 report review applied to report.py (user request)
+- P3 diff 7fad256..167e0ae touches only scripts/report.py, validate_plan.py, visualize.py;
+  the adapter uses extract_embeddings.py and its imports, unchanged. No resync.
+- report.py now refuses: numbers with more than 3 significant figures; plan step ids in
+  prose; near-duplicate bullets (plan, limitations, recommendations, critic responses);
+  critic findings without a critique_response.json entry. Critic section renders a table
+  (finding | severity | what changed | effect). Tables no longer truncate ("..."). Tools
+  have readable labels (tool_menu `label`), used in the challenge table and methods.
+  Each deliverable folder gets INDEX.md mapping the five required outputs.
+- Reporting skill and AGENT.md updated to match; 5 new report tests.
+- rocov2 report 1 used the audit objective but predates these rules and the em-dash
+  fix, so both reports are rerun.

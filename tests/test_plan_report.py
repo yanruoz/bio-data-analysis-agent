@@ -113,7 +113,8 @@ class TestReportRefusals(unittest.TestCase):
         (self.out / "results").mkdir()
         (self.out / "metrics").mkdir()
         for n, d in (("objective", {"objective_text": "audit"}), ("challenges", {"challenges": []}),
-                     ("plan", {"steps": []}), ("profile", {"x": 0.4516})):
+                     ("plan", {"steps": [{"id": "de_prot", "tool": "de", "inputs": {"modality": "protein"}}]}),
+                     ("profile", {"x": 0.4516})):
             (self.out / f"{n}.json").write_text(json.dumps(d))
         (self.out / "metrics" / "summary.json").write_text(json.dumps({"a.m": {"value": 0.9593, "baseline": 0.1658}}))
         import matplotlib
@@ -125,10 +126,11 @@ class TestReportRefusals(unittest.TestCase):
         shutil.rmtree(self.out, ignore_errors=True)
         shutil.rmtree(REPO / "reports" / self.NAME, ignore_errors=True)
 
-    def findings(self, results="Result 0.9593 vs 0.1658.\nFIGURE: figures/f.png | Takeaway.", extra=""):
+    def findings(self, results="Result 0.959 vs 0.166.\nFIGURE: figures/f.png | Takeaway.", extra="", limitations="Text."):
         secs = {s: "Text." for s in report.SECTIONS}
         secs["Results"] = results
-        secs["Summary"] = "Summary with 0.4516." + extra
+        secs["Summary"] = "Summary with 0.452." + extra
+        secs["Limitations"] = limitations
         (self.out / "findings.md").write_text("\n\n".join(f"## {k}\n{v}" for k, v in secs.items()))
 
     def test_builds_small_report(self):
@@ -136,6 +138,45 @@ class TestReportRefusals(unittest.TestCase):
         n = report.build(self.NAME, 1)
         self.assertLessEqual(n, report.MAX_PAGES)
         self.assertTrue((REPO / "reports" / self.NAME / "generated_report_1" / "report.pdf").exists())
+
+    def test_index_and_readable_labels(self):
+        self.findings()
+        report.build(self.NAME, 1)
+        idx = (REPO / "reports" / self.NAME / "generated_report_1" / "INDEX.md").read_text()
+        for item in ("Analysis plan", "Quantitative evaluation", "Visualizations", "Methods summary", "Report"):
+            self.assertIn(item, idx)
+        plan = json.loads((self.out / "plan.json").read_text())
+        self.assertEqual(report.readable_step(plan, plan["steps"][0]), "pseudobulk differential test (protein)")
+        self.assertNotIn("...", report._fmt(["a" * 60, "b" * 60]))
+
+    def test_refuses_more_than_three_significant_figures(self):
+        self.findings(extra=" Exact 0.4516.")
+        with self.assertRaises(SystemExit) as cm:
+            report.build(self.NAME, 1)
+        self.assertIn("0.4516", str(cm.exception))
+
+    def test_refuses_step_ids_in_prose(self):
+        self.findings(extra=" The de_prot step found it.")
+        with self.assertRaises(SystemExit) as cm:
+            report.build(self.NAME, 1)
+        self.assertIn("de_prot", str(cm.exception))
+
+    def test_refuses_repeated_limitation(self):
+        b = "- Only three replicates are usable, so replicate-level power is low for small perturbations."
+        self.findings(limitations=b + "\n" + b.replace("Only", "Just"))
+        with self.assertRaises(SystemExit) as cm:
+            report.build(self.NAME, 1)
+        self.assertIn("stated twice", str(cm.exception))
+
+    def test_critique_needs_response_per_finding(self):
+        (self.out / "critique.json").write_text(json.dumps({"findings": [{"title": "t", "severity": "high"}]}))
+        self.findings()
+        with self.assertRaises(SystemExit) as cm:
+            report.build(self.NAME, 1)
+        self.assertIn("critique_response.json", str(cm.exception))
+        (self.out / "critique_response.json").write_text(json.dumps([{"finding_title": "t", "severity": "high",
+            "change": "No change: the step was right.", "effect_on_final": "None."}]))
+        report.build(self.NAME, 1)
 
     def test_refuses_untraced_number(self):
         self.findings(extra=" A made-up 0.777.")

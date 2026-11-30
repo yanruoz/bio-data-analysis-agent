@@ -2,7 +2,7 @@
 
 You are an autonomous analysis agent. `run.sh` started you headless with a prompt that names one **dataset**, one free-text **objective**, a **report number** and a **compute budget** in minutes. Run the whole pipeline below without stopping to ask anyone, and produce:
 
-1. `outputs/<dataset>/objective.json`, `challenges.json`, `plan.json` (each validated), `critique.json` (from the critic) and `findings.md`
+1. `outputs/<dataset>/objective.json`, `challenges.json`, `plan.json` (each validated), `critique.json` (from the critic), `critique_response.json` and `findings.md`
 2. `reports/<dataset>/generated_report_<N>/report.pdf` (built by `report.py`, which also writes the analysis plan, methods summary, metrics and figures next to it)
 
 **Do not stop until the PDF exists.** If the objective cannot be answered with this data, the report says so and why.
@@ -32,8 +32,8 @@ Your job is not to run a fixed pipeline. It is to decide **how this dataset shou
 4. **Plan.** Read `.claude/skills/analysis-planning/SKILL.md` and `.claude/skills/evaluation/SKILL.md`, and `venv/bin/python scripts/tool_menu.py` for the menu. Write `outputs/<dataset>/plan.json`, then `venv/bin/python scripts/validate_plan.py --dataset <dataset>` until it passes. Keep the total within the compute budget (see the planning skill for rough tool costs).
 5. **Execute.** `venv/bin/python scripts/run_plan.py --dataset <dataset>`. Read `run_log.json`. For a failed step, decide whether one fix is warranted (rule 10).
 6. **Look at the results** before judging them: `metrics/summary.json`, every `results/<step>.json`, and every PNG in `outputs/<dataset>/figures/`.
-7. **Critique.** Dispatch the critic with the Agent tool (`subagent_type: "bio-critic"`). Give it only these paths: `outputs/<dataset>/profile.json`, `objective.json`, `challenges.json`, `plan.json`, `metrics/summary.json`, `results/`, `run_log.json`, the figure paths, and `data/<dataset>/DATA_DESCRIPTION.md`. Never pass your own reasoning. It writes `outputs/<dataset>/critique.json`. Each finding is answered in the report's Critic section: what it means for the conclusions, and whether it is stated as a limitation. A finding that shows a step was wrong (not merely weaker than hoped) may get the one bounded fix from rule 10; nothing else is re-run. If the critic writes nothing, say so and continue.
-8. **Report.** Read `.claude/skills/reporting/SKILL.md`. Write `outputs/<dataset>/findings.md`, run `venv/bin/python scripts/report.py --dataset <dataset> --report-number <N>`, and look at the page images in `outputs/<dataset>/report_pages/`. Fix anything cut off, empty or unreadable and rebuild. If `report.py` refuses (untraced numbers, too many figures, page cap), fix `findings.md` and rebuild.
+7. **Critique.** Dispatch the critic with the Agent tool (`subagent_type: "bio-critic"`). Give it only these paths: `outputs/<dataset>/profile.json`, `objective.json`, `challenges.json`, `plan.json`, `metrics/summary.json`, `results/`, `run_log.json`, the figure paths, and `data/<dataset>/DATA_DESCRIPTION.md`. Never pass your own reasoning. It writes `outputs/<dataset>/critique.json`. Each finding is answered in `outputs/<dataset>/critique_response.json` (one entry per finding: what changed, or why nothing did, and the effect on the final result; see the reporting skill), which `report.py` renders as the Critic table. A finding that shows a step was wrong (not merely weaker than hoped) may get the one bounded fix from rule 10; nothing else is re-run. If the critic writes nothing, say so and continue.
+8. **Report.** Read `.claude/skills/reporting/SKILL.md`. Write `outputs/<dataset>/findings.md` and `critique_response.json`, run `venv/bin/python scripts/report.py --dataset <dataset> --report-number <N>`, and look at the page images in `outputs/<dataset>/report_pages/`. Fix anything cut off, empty or unreadable and rebuild. If `report.py` refuses (untraced or over-precise numbers, step ids in prose, a repeated point, a missing critic response, too many figures, page cap), fix `findings.md` or `critique_response.json` and rebuild.
 9. **Self-check** (below), then give the final response.
 
 ## Scripts
@@ -47,7 +47,7 @@ Your job is not to run a fixed pipeline. It is to decide **how this dataset shou
 | `tool_menu.py` | the tool menu (inputs, parameters, roles, challenges each addresses) |
 | `validate_plan.py --dataset d` | inputs and roles, coverage of high-severity challenges and questions, evidence, pseudobulk rule |
 | `run_plan.py --dataset d [--only step ...]` | runs every step, `results/<step>.json`, `metrics/summary.json`, `run_log.json`, figures |
-| `report.py --dataset d --report-number N` | the report folder and page images; refuses untraceable numbers, more than 4 figures, or more than 15 pages |
+| `report.py --dataset d --report-number N` | the report folder (with INDEX.md) and page images; refuses untraceable numbers or more than 3 significant figures, step ids in prose, repeated points, missing critic responses, more than 4 figures, or more than 15 pages |
 
 ## Self-check before the final response
 
@@ -58,6 +58,7 @@ Your job is not to run a fixed pipeline. It is to decide **how this dataset shou
 - [ ] No per-sample test is presented as replicate-level evidence.
 - [ ] Caveats from the data description (label construction, pretraining overlap, small groups) are in the limitations where they apply.
 - [ ] You looked at the figures and the rendered pages, not just exit codes.
+- [ ] Every critic finding has an entry in `critique_response.json`.
 - [ ] `reports/<dataset>/generated_report_<N>/report.pdf` exists.
 
 ## Final response

@@ -1,8 +1,9 @@
 """Build reports/<dataset>/generated_report_<N>/ from the run's JSON files and
 the agent-written outputs/<dataset>/findings.md.
 
-Folder contents: report.pdf, analysis_plan.md, methods_summary.md,
-metrics/ (summary.json + per-step results), figures/ (all figures).
+Folder contents: INDEX.md (maps the five required outputs), report.pdf,
+analysis_plan.md, methods_summary.md, metrics/ (summary.json + per-step
+results), figures/ (all figures).
 
 report.pdf structure (sections of findings.md, in this order; report.py adds
 the tables):
@@ -10,14 +11,18 @@ the tables):
   2 Challenges found        + table: challenge | evidence | severity | how it was handled
   3 Analysis plan and decisions + table: step | tool | addresses | answers
   4 Results                 at most 4 lines 'FIGURE: <figures/...png> | <one-sentence takeaway>'
-  5 Critic
+  5 Critic                  + table from critique_response.json: finding | severity | what changed | effect
   6 Limitations
   7 Recommendations
   Appendix: where the full results are (paths)
 
 Refuses to build when:
 - findings.md is missing a section or has more than 4 figures;
-- a decimal number in findings.md is not found in any artifact at that precision;
+- a decimal number in findings.md or critique_response.json is not found in any
+  artifact at that precision, or is written with more than 3 significant figures;
+- the critic wrote findings and critique_response.json does not answer each one;
+- a plan step id appears in the prose (ids belong in the plan table and files);
+- the same reason or limitation is stated twice;
 - the PDF would exceed 15 pages (target 10-12; a warning above 12).
 
 Page images are written to outputs/<dataset>/report_pages/ for visual checks.
@@ -107,6 +112,63 @@ def untraced(text, nums):
                    for n in nums):
             bad.append(s)
     return sorted(set(bad))
+
+
+def too_precise(text):
+    """Decimal numbers written with more than 3 significant figures."""
+    body = re.sub(r"FIGURE:\s*\S+", "", text)
+    bad = []
+    for m in re.finditer(r"(?<![\w.])-?(\d+\.\d+)(?!\w)(?!\.\d)", body):
+        if len(m.group(1).replace(".", "").lstrip("0")) > 3:
+            bad.append(m.group(0))
+    return sorted(set(bad))
+
+
+RESPONSE_FIELDS = ("finding_title", "severity", "change", "effect_on_final")
+
+
+def critique_response_problems(critique, response):
+    """Each critic finding needs an entry: what changed (or why nothing did) and the effect on the final result."""
+    if not critique or not critique.get("findings"):
+        return []
+    if not isinstance(response, list):
+        return ["outputs/<dataset>/critique_response.json is missing: one entry per critic finding with "
+                + ", ".join(RESPONSE_FIELDS)]
+    probs = []
+    if len(response) != len(critique["findings"]):
+        probs.append(f"critique_response.json has {len(response)} entries for {len(critique['findings'])} critic findings")
+    for i, e in enumerate(response):
+        for f in RESPONSE_FIELDS:
+            if not str(e.get(f, "")).strip():
+                probs.append(f"critique_response.json[{i}] needs '{f}' (for no change, say why in 'change')")
+    return probs
+
+
+def ids_in_prose(text, plan):
+    """Plan step ids written in the prose. Readers see tool names; ids stay in the plan table and the files."""
+    body = re.sub(r"^FIGURE:\s*\S+", "FIGURE:", text, flags=re.M)
+    ids = {st["id"] for st in plan.get("steps", [])}
+    return sorted(i for i in ids if re.search(rf"(?<![\w/.-]){re.escape(i)}(?![\w-])", body))
+
+
+def _words(x):
+    return set(re.findall(r"[a-z]{4,}", x.lower()))
+
+
+def repeated_items(items, threshold=0.7):
+    """Pairs of items (bullets, responses) that say the same thing: most content words of the shorter one appear in the other."""
+    out = []
+    for i in range(len(items)):
+        for j in range(i + 1, len(items)):
+            a, b = _words(items[i][1]), _words(items[j][1])
+            short = min(a, b, key=len)
+            if len(short) >= 6 and len(a & b) / len(short) >= threshold:
+                out.append(f"{items[i][0]} / {items[j][0]}")
+    return out
+
+
+def bullets(section_text):
+    return [ln.strip()[2:].strip() for ln in section_text.splitlines() if ln.strip().startswith("- ")]
 
 
 # ── layout engine (matplotlib pages) ──
@@ -300,19 +362,41 @@ def _fmt(v):
     if isinstance(v, float):
         return f"{v:.3g}"
     if isinstance(v, list):
-        s = "; ".join(str(x) for x in v)
-        return s[:90] + ("..." if len(s) > 90 else "")
+        return "; ".join(_fmt(x) for x in v)
     if isinstance(v, dict):
-        s = ", ".join(f"{k} {v_}" for k, v_ in v.items())
-        return s[:90] + ("..." if len(s) > 90 else "")
+        return ", ".join(f"{k} {_fmt(v_)}" for k, v_ in v.items())
     return str(v)
+
+
+def step_modality(plan, step, depth=0):
+    """The modality a step works on, following 'step:<id>' representation inputs back to the source."""
+    steps = {st["id"]: st for st in plan.get("steps", [])}
+    ins = step.get("inputs", {})
+    if "modality" in ins:
+        return str(ins["modality"])
+    refs = [ins.get("rep")] + list(ins.get("reps", []) or [])
+    mods = []
+    for r in refs:
+        if isinstance(r, str) and r.startswith("step:") and r[5:] in steps and depth < 10:
+            m = step_modality(plan, steps[r[5:]], depth + 1)
+            if m and m not in mods:
+                mods.append(m)
+    return " + ".join(mods)
+
+
+def readable_step(plan, step):
+    label = MENU.get(step["tool"], {}).get("label", step["tool"])
+    mod = step_modality(plan, step)
+    return f"{label} ({mod})" if mod else label
 
 
 def challenge_rows(challenges, plan):
     by = {}
     for st in plan.get("steps", []):
         for a in st.get("addresses", []):
-            by.setdefault(a, []).append(f"{st['id']} ({st['tool']})")
+            lab = readable_step(plan, st)
+            if lab not in by.setdefault(a, []):
+                by[a].append(lab)
     deferred = {d["challenge"]: d["reason"] for d in plan.get("deferred", [])}
     rows = []
     for c in challenges.get("challenges", []):
@@ -326,7 +410,7 @@ def challenge_rows(challenges, plan):
 
 
 def plan_rows(plan):
-    return [[st["id"], f"{st['tool']} ({MENU.get(st['tool'], {}).get('source', '')})",
+    return [[st["id"], f"{readable_step(plan, st)}; {st['tool']} ({MENU.get(st['tool'], {}).get('source', '')})",
              ", ".join(a.replace("_", " ") for a in st.get("addresses", [])) or "-",
              ", ".join(st.get("answers", [])) or "-"] for st in plan.get("steps", [])]
 
@@ -359,11 +443,28 @@ def methods_md(plan, out):
         m = MENU.get(st["tool"], {})
         rs = out / "results" / f"{st['id']}.json"
         res = json.loads(rs.read_text()) if rs.exists() else {}
-        L += [f"## {st['id']}: {st['tool']}", f"- Source: {m.get('source')}", f"- What it does: {m.get('purpose')}",
+        L += [f"## {st['id']}: {readable_step(plan, st)} (`{st['tool']}`)", f"- Source: {m.get('source')}", f"- What it does: {m.get('purpose')}",
               f"- Inputs: `{json.dumps(st.get('inputs', {}))}`; parameters: `{json.dumps(st.get('params', {}))}`",
               f"- Outcome ({res.get('status', 'not run')}): {res.get('summary') or res.get('error')}",
               f"- Full result: `metrics/results/{st['id']}.json`", ""]
     return "\n".join(L)
+
+
+def index_md(dataset, number, objective, figs):
+    """Where each of the five required outputs is in this folder."""
+    fig_lines = [f"  - `{f}`: {t.strip()}" for f, t in figs]
+    return "\n".join([
+        f"# generated_report_{number}: {dataset}", "",
+        f"Objective: {objective.get('objective_text', '')}", "",
+        "| Required output | File(s) in this folder |", "|---|---|",
+        "| Analysis plan | `analysis_plan.md` (questions, challenges, every step with its reason, tools not used); "
+        "`metrics/plan.json`, `metrics/challenges.json` |",
+        "| Quantitative evaluation | `metrics/summary.json` (every metric with its baseline); `metrics/results/<step>.json` |",
+        "| Visualizations | `figures/` (all figures; the report uses the ones listed below) |",
+        "| Methods summary | `methods_summary.md` (tool, source, inputs, parameters and outcome per step) |",
+        "| Report | `report.pdf` (built from `findings.md`); critic review in `metrics/critique.json` and "
+        "`metrics/critique_response.json` |",
+        "", "Figures in the report:", *fig_lines, ""])
 
 
 def build(dataset, number, allow_untraced=False):
@@ -384,10 +485,36 @@ def build(dataset, number, allow_untraced=False):
     for f, _ in figs:
         if not (out / f).exists():
             raise SystemExit(f"REFUSED: figure {f} does not exist under outputs/{dataset}/")
-    bad = untraced(text, artifact_numbers(out))
+    rpath = out / "critique_response.json"
+    try:
+        response = json.loads(rpath.read_text()) if rpath.exists() else None
+    except json.JSONDecodeError as e:
+        raise SystemExit(f"REFUSED: critique_response.json is not valid JSON: {e}")
+    rtext = "\n".join(f"{e.get('change', '')} {e.get('effect_on_final', '')}" for e in (response or []) if isinstance(e, dict))
+    problems = critique_response_problems(critique, response)
+    if problems:
+        raise SystemExit("REFUSED: " + "; ".join(problems))
+    bad = untraced(text + "\n" + rtext, artifact_numbers(out))
     if bad and not allow_untraced:
-        raise SystemExit(f"REFUSED: numbers in findings.md not found in any artifact: {bad}. Copy numbers from the "
-                         "JSON files at the precision you write; do not compute new ones.")
+        raise SystemExit(f"REFUSED: numbers in findings.md / critique_response.json not found in any artifact: {bad}. "
+                         "Copy numbers from the JSON files at the precision you write; do not compute new ones.")
+    precise = too_precise(text + "\n" + rtext)
+    if precise:
+        raise SystemExit(f"REFUSED: numbers with more than 3 significant figures: {precise}. Round to 3 significant "
+                         "figures (for example 0.0271, 9.10, 0.959), as the tables do.")
+    ids = ids_in_prose(text + "\n" + rtext, plan)
+    if ids:
+        raise SystemExit(f"REFUSED: plan step ids in the prose: {ids}. Name the tool and what it was run on instead "
+                         "(for example 'the pseudobulk differential test on protein'); ids belong in the plan table.")
+    items = [(f"Analysis plan bullet {i + 1}", b) for i, b in enumerate(bullets(secs["Analysis plan and decisions"]))]
+    items += [(f"Limitations bullet {i + 1}", b) for i, b in enumerate(bullets(secs["Limitations"]))]
+    items += [(f"Recommendations bullet {i + 1}", b) for i, b in enumerate(bullets(secs["Recommendations"]))]
+    items += [(f"critique_response[{i}]", f"{e.get('change', '')} {e.get('effect_on_final', '')}")
+              for i, e in enumerate(response or []) if isinstance(e, dict)]
+    rep = repeated_items(items)
+    if rep:
+        raise SystemExit(f"REFUSED: the same point is stated twice: {rep}. Say each reason and limitation once; the "
+                         "critic table can say 'stated in Limitations' instead of repeating it.")
 
     dest = REPO / "reports" / dataset / f"generated_report_{number}"
     if dest.exists():
@@ -401,12 +528,14 @@ def build(dataset, number, allow_untraced=False):
     for n in ("summary.json",):
         if (out / "metrics" / n).exists():
             shutil.copy2(out / "metrics" / n, dest / "metrics" / n)
-    for n in ("profile.json", "objective.json", "challenges.json", "plan.json", "critique.json", "run_log.json"):
+    for n in ("profile.json", "objective.json", "challenges.json", "plan.json", "critique.json", "critique_response.json",
+              "run_log.json"):
         if (out / n).exists():
             shutil.copy2(out / n, dest / "metrics" / n)
     shutil.copy2(fpath, dest / "findings.md")
     (dest / "analysis_plan.md").write_text(analysis_plan_md(objective, challenges, plan))
     (dest / "methods_summary.md").write_text(methods_md(plan, out))
+    (dest / "INDEX.md").write_text(index_md(dataset, number, objective, figs))
 
     doc = Doc(f"Analysis report: {dataset}",
               f"generated_report_{number}. Objective: {objective.get('objective_text', '')}")
@@ -422,6 +551,10 @@ def build(dataset, number, allow_untraced=False):
     for i, (f, take) in enumerate(figs, 1):
         doc.figure(out / f, f"Figure {i}. {take.strip()}")
     doc.heading("5. Critic"); doc.markdown(secs["Critic"])
+    if response:
+        doc.table(["Critic finding", "Severity", "What changed", "Effect on the final result"],
+                  [[e["finding_title"], e["severity"], e["change"], e["effect_on_final"]] for e in response],
+                  [0.3, 0.1, 0.3, 0.3])
     doc.heading("6. Limitations"); doc.markdown(secs["Limitations"])
     doc.heading("7. Recommendations"); doc.markdown(secs["Recommendations"])
     doc.heading("Appendix: where the full results are")
