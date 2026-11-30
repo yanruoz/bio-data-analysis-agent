@@ -81,3 +81,17 @@
   after the limit resets (outputs/papalexi_eccite/ holds the partial run).
 - Note: the agent's plan did not include cpca (check the plan before rerunning;
   the planning skill may need to make the weak-signal case for it clearer).
+
+## Sun Nov 29: papalexi report 2 built end to end
+- Planning skill: one clarifying sentence on what cpca measures that effect_size/de
+  do not (nuisance removed vs included). The Nov 22 plan had skipped cpca on the
+  premise that effect_size/de already answered its question.
+- `./run.sh papalexi_eccite "<objective>" --report-number 2`: 9.5 min, 73 turns,
+  17 steps (cpca included), all validators passed, 7-page report, critic not_ready
+  with 9 findings, all answered. 2 permission denials (python heredocs; harmless).
+- Headline: JAK2, IFNGR2, IFNGR1, SMAD4, STAT1 have 2369/2253/1707/1016/886 DE genes
+  at replicate level (sign-flip null 0); PDL1 protein falls in the 4 IFN-gamma
+  pathway knockouts; cpca cuts replicate R2 0.0668 -> 0.0094, cycle 0.0692 -> 0.0097,
+  held-out kNN macro-F1 0.1057 -> 0.1363 (chance 0.0417).
+- Tool limits the critic exposed (not agent errors): `de` total-count normalizes a
+  4-protein panel (compositional artifacts); `de` has no covariate option.

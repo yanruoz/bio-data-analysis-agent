@@ -1,0 +1,1805 @@
+{
+  "status": "ok",
+  "step_id": "de_rna",
+  "tool": "de",
+  "summary": "pseudobulk paired moderated t (empirical Bayes): 6/24 conditions with more differential features than the null",
+  "metrics": {
+    "n_de__STAT2": {
+      "value": 0.0,
+      "baseline": 0.0,
+      "baseline_kind": "median over within-replicate sign flips",
+      "exploratory": false
+    },
+    "on_target_log2fc__STAT2": {
+      "value": -0.863,
+      "baseline": 0.0,
+      "baseline_kind": "no change",
+      "q": 0.6263
+    },
+    "n_de__CAV1": {
+      "value": 0.0,
+      "baseline": 0.0,
+      "baseline_kind": "median over within-replicate sign flips",
+      "exploratory": false
+    },
+    "on_target_log2fc__CAV1": {
+      "value": -0.236,
+      "baseline": 0.0,
+      "baseline_kind": "no change",
+      "q": 0.9602
+    },
+    "n_de__STAT1": {
+      "value": 886.0,
+      "baseline": 0.0,
+      "baseline_kind": "median over within-replicate sign flips",
+      "exploratory": false
+    },
+    "on_target_log2fc__STAT1": {
+      "value": -2.276,
+      "baseline": 0.0,
+      "baseline_kind": "no change",
+      "q": 0.023
+    },
+    "n_de__CD86": {
+      "value": 0.0,
+      "baseline": 0.0,
+      "baseline_kind": "median over within-replicate sign flips",
+      "exploratory": false
+    },
+    "on_target_log2fc__CD86": {
+      "value": -0.112,
+      "baseline": 0.0,
+      "baseline_kind": "no change",
+      "q": 0.9948
+    },
+    "n_de__IRF7": {
+      "value": 0.0,
+      "baseline": 0.0,
+      "baseline_kind": "median over within-replicate sign flips",
+      "exploratory": false
+    },
+    "on_target_log2fc__IRF7": {
+      "value": -0.14,
+      "baseline": 0.0,
+      "baseline_kind": "no change",
+      "q": 0.9775
+    },
+    "n_de__ATF2": {
+      "value": 0.0,
+      "baseline": 0.0,
+      "baseline_kind": "median over within-replicate sign flips",
+      "exploratory": false
+    },
+    "on_target_log2fc__ATF2": {
+      "value": -0.118,
+      "baseline": 0.0,
+      "baseline_kind": "no change",
+      "q": 0.9928
+    },
+    "n_de__STAT3": {
+      "value": 0.0,
+      "baseline": 0.0,
+      "baseline_kind": "median over within-replicate sign flips",
+      "exploratory": false
+    },
+    "on_target_log2fc__STAT3": {
+      "value": -0.528,
+      "baseline": 0.0,
+      "baseline_kind": "no change",
+      "q": 0.8764
+    },
+    "n_de__JAK2": {
+      "value": 2369.0,
+      "baseline": 0.0,
+      "baseline_kind": "median over within-replicate sign flips",
+      "exploratory": false
+    },
+    "on_target_log2fc__JAK2": {
+      "value": -2.036,
+      "baseline": 0.0,
+      "baseline_kind": "no change",
+      "q": 0.0086
+    },
+    "n_de__NFKBIA": {
+      "value": 0.0,
+      "baseline": 0.0,
+      "baseline_kind": "median over within-replicate sign flips",
+      "exploratory": false
+    },
+    "on_target_log2fc__NFKBIA": {
+      "value": -0.651,
+      "baseline": 0.0,
+      "baseline_kind": "no change",
+      "q": 0.8974
+    },
+    "n_de__SMAD4": {
+      "value": 1016.0,
+      "baseline": 0.0,
+      "baseline_kind": "median over within-replicate sign flips",
+      "exploratory": false
+    },
+    "on_target_log2fc__SMAD4": {
+      "value": -0.718,
+      "baseline": 0.0,
+      "baseline_kind": "no change",
+      "q": 0.0443
+    },
+    "n_de__STAT5A": {
+      "value": 0.0,
+      "baseline": 0.0,
+      "baseline_kind": "median over within-replicate sign flips",
+      "exploratory": false
+    },
+    "on_target_log2fc__STAT5A": {
+      "value": -0.439,
+      "baseline": 0.0,
+      "baseline_kind": "no change",
+      "q": 0.9412
+    },
+    "n_de__CMTM6": {
+      "value": 0.0,
+      "baseline": 0.0,
+      "baseline_kind": "median over within-replicate sign flips",
+      "exploratory": false
+    },
+    "on_target_log2fc__CMTM6": {
+      "value": -0.608,
+      "baseline": 0.0,
+      "baseline_kind": "no change",
+      "q": 0.7926
+    },
+    "n_de__IFNGR1": {
+      "value": 1707.0,
+      "baseline": 0.0,
+      "baseline_kind": "median over within-replicate sign flips",
+      "exploratory": false
+    },
+    "on_target_log2fc__IFNGR1": {
+      "value": -0.015,
+      "baseline": 0.0,
+      "baseline_kind": "no change",
+      "q": 0.9301
+    },
+    "n_de__UBE2L6": {
+      "value": 0.0,
+      "baseline": 0.0,
+      "baseline_kind": "median over within-replicate sign flips",
+      "exploratory": false
+    },
+    "on_target_log2fc__UBE2L6": {
+      "value": -0.458,
+      "baseline": 0.0,
+      "baseline_kind": "no change",
+      "q": 0.9
+    },
+    "n_de__PDCD1LG2": {
+      "value": 0.0,
+      "baseline": 0.0,
+      "baseline_kind": "median over within-replicate sign flips",
+      "exploratory": false
+    },
+    "on_target_log2fc__PDCD1LG2": {
+      "value": -0.044,
+      "baseline": 0.0,
+      "baseline_kind": "no change",
+      "q": 0.9899
+    },
+    "n_de__CUL3": {
+      "value": 0.0,
+      "baseline": 0.0,
+      "baseline_kind": "median over within-replicate sign flips",
+      "exploratory": false
+    },
+    "on_target_log2fc__CUL3": {
+      "value": -0.667,
+      "baseline": 0.0,
+      "baseline_kind": "no change",
+      "q": 0.3316
+    },
+    "n_de__BRD4": {
+      "value": 0.0,
+      "baseline": 0.0,
+      "baseline_kind": "median over within-replicate sign flips",
+      "exploratory": false
+    },
+    "on_target_log2fc__BRD4": {
+      "value": -0.709,
+      "baseline": 0.0,
+      "baseline_kind": "no change",
+      "q": 0.3466
+    },
+    "n_de__MARCH8": {
+      "value": 0.0,
+      "baseline": 0.0,
+      "baseline_kind": "median over within-replicate sign flips",
+      "exploratory": false
+    },
+    "on_target_log2fc__MARCH8": {
+      "value": 0.335,
+      "baseline": 0.0,
+      "baseline_kind": "no change",
+      "q": 0.9658
+    },
+    "n_de__IRF1": {
+      "value": 3.0,
+      "baseline": 0.0,
+      "baseline_kind": "median over within-replicate sign flips",
+      "exploratory": false
+    },
+    "on_target_log2fc__IRF1": {
+      "value": -0.226,
+      "baseline": 0.0,
+      "baseline_kind": "no change",
+      "q": 0.2748
+    },
+    "n_de__POU2F2": {
+      "value": 0.0,
+      "baseline": 0.0,
+      "baseline_kind": "median over within-replicate sign flips",
+      "exploratory": false
+    },
+    "on_target_log2fc__POU2F2": {
+      "value": -0.221,
+      "baseline": 0.0,
+      "baseline_kind": "no change",
+      "q": 0.9729
+    },
+    "n_de__ETV7": {
+      "value": 0.0,
+      "baseline": 0.0,
+      "baseline_kind": "median over within-replicate sign flips",
+      "exploratory": false
+    },
+    "on_target_log2fc__ETV7": {
+      "value": -0.243,
+      "baseline": 0.0,
+      "baseline_kind": "no change",
+      "q": 0.835
+    },
+    "n_de__IFNGR2": {
+      "value": 2253.0,
+      "baseline": 0.0,
+      "baseline_kind": "median over within-replicate sign flips",
+      "exploratory": false
+    },
+    "on_target_log2fc__IFNGR2": {
+      "value": -0.607,
+      "baseline": 0.0,
+      "baseline_kind": "no change",
+      "q": 0.0242
+    },
+    "n_de__TNFRSF14": {
+      "value": 0.0,
+      "baseline": 0.0,
+      "baseline_kind": "median over within-replicate sign flips",
+      "exploratory": false
+    },
+    "on_target_log2fc__TNFRSF14": {
+      "value": -0.446,
+      "baseline": 0.0,
+      "baseline_kind": "no change",
+      "q": 0.882
+    },
+    "n_de__MYC": {
+      "value": 0.0,
+      "baseline": 0.0,
+      "baseline_kind": "median over within-replicate sign flips",
+      "exploratory": false
+    },
+    "on_target_log2fc__MYC": {
+      "value": 0.257,
+      "baseline": 0.0,
+      "baseline_kind": "no change",
+      "q": 0.8142
+    }
+  },
+  "figures": [
+    "figures/de_rna__n_de.png"
+  ],
+  "details": {
+    "mode": "pseudobulk paired moderated t (empirical Bayes)",
+    "reference": "control",
+    "fdr": 0.05,
+    "per_condition": {
+      "STAT2": {
+        "n_replicates": 3,
+        "n_cells": 661,
+        "n_de_fdr05": 0,
+        "null_n_de_median": 0.0,
+        "top_features": [
+          {
+            "feature": "IFIT1",
+            "log2fc": -2.193,
+            "q": 0.134359
+          },
+          {
+            "feature": "RSAD2",
+            "log2fc": -1.7,
+            "q": 0.134359
+          },
+          {
+            "feature": "IFI44L",
+            "log2fc": -2.166,
+            "q": 0.135551
+          },
+          {
+            "feature": "MX1",
+            "log2fc": -2.438,
+            "q": 0.167889
+          },
+          {
+            "feature": "IFITM1",
+            "log2fc": -1.444,
+            "q": 0.272669
+          },
+          {
+            "feature": "LY6E",
+            "log2fc": -1.38,
+            "q": 0.272669
+          },
+          {
+            "feature": "RP5-899B16.1",
+            "log2fc": -0.96,
+            "q": 0.34602
+          },
+          {
+            "feature": "STAP1",
+            "log2fc": -1.019,
+            "q": 0.34602
+          },
+          {
+            "feature": "ISG15",
+            "log2fc": -1.76,
+            "q": 0.465785
+          },
+          {
+            "feature": "IFI44",
+            "log2fc": -1.954,
+            "q": 0.465785
+          }
+        ],
+        "on_target": {
+          "log2fc": -0.863,
+          "q": 0.626331
+        }
+      },
+      "CAV1": {
+        "n_replicates": 3,
+        "n_cells": 882,
+        "n_de_fdr05": 0,
+        "null_n_de_median": 0.0,
+        "top_features": [
+          {
+            "feature": "CCL4",
+            "log2fc": 0.924,
+            "q": 0.834134
+          },
+          {
+            "feature": "KIF18B",
+            "log2fc": -0.702,
+            "q": 0.834134
+          },
+          {
+            "feature": "NEBL",
+            "log2fc": -0.634,
+            "q": 0.834134
+          },
+          {
+            "feature": "ITGA3",
+            "log2fc": -0.685,
+            "q": 0.834134
+          },
+          {
+            "feature": "GPR125",
+            "log2fc": -0.644,
+            "q": 0.834134
+          },
+          {
+            "feature": "ZNF442",
+            "log2fc": -0.668,
+            "q": 0.834134
+          },
+          {
+            "feature": "AMY2B",
+            "log2fc": -0.77,
+            "q": 0.834134
+          },
+          {
+            "feature": "PRKAG2-AS1",
+            "log2fc": 0.605,
+            "q": 0.834134
+          },
+          {
+            "feature": "GPSM1",
+            "log2fc": -0.621,
+            "q": 0.834134
+          },
+          {
+            "feature": "CTC-250I14.6",
+            "log2fc": -0.598,
+            "q": 0.834134
+          }
+        ],
+        "on_target": {
+          "log2fc": -0.236,
+          "q": 0.960153
+        }
+      },
+      "STAT1": {
+        "n_replicates": 3,
+        "n_cells": 444,
+        "n_de_fdr05": 886,
+        "null_n_de_median": 0.0,
+        "top_features": [
+          {
+            "feature": "BMX",
+            "log2fc": -2.284,
+            "q": 0.023029
+          },
+          {
+            "feature": "OSM",
+            "log2fc": 2.095,
+            "q": 0.023029
+          },
+          {
+            "feature": "CXCL10",
+            "log2fc": -2.083,
+            "q": 0.023029
+          },
+          {
+            "feature": "SECTM1",
+            "log2fc": -2.144,
+            "q": 0.023029
+          },
+          {
+            "feature": "TJP3",
+            "log2fc": -1.904,
+            "q": 0.023029
+          },
+          {
+            "feature": "MAP3K7CL",
+            "log2fc": -1.832,
+            "q": 0.023029
+          },
+          {
+            "feature": "FAM26E",
+            "log2fc": -1.824,
+            "q": 0.023029
+          },
+          {
+            "feature": "OAS2",
+            "log2fc": -1.744,
+            "q": 0.023029
+          },
+          {
+            "feature": "TMEM200A",
+            "log2fc": 2.255,
+            "q": 0.023029
+          },
+          {
+            "feature": "APOL1",
+            "log2fc": -1.836,
+            "q": 0.023029
+          }
+        ],
+        "on_target": {
+          "log2fc": -2.276,
+          "q": 0.023029
+        }
+      },
+      "CD86": {
+        "n_replicates": 3,
+        "n_cells": 1197,
+        "n_de_fdr05": 0,
+        "null_n_de_median": 0.0,
+        "top_features": [
+          {
+            "feature": "NOX5",
+            "log2fc": -0.831,
+            "q": 0.9219
+          },
+          {
+            "feature": "PCDHB10",
+            "log2fc": -0.623,
+            "q": 0.9219
+          },
+          {
+            "feature": "PHOSPHO1",
+            "log2fc": -0.591,
+            "q": 0.9219
+          },
+          {
+            "feature": "NYNRIN",
+            "log2fc": 0.684,
+            "q": 0.9219
+          },
+          {
+            "feature": "CDPF1",
+            "log2fc": -0.57,
+            "q": 0.9219
+          },
+          {
+            "feature": "LAMA3",
+            "log2fc": -0.601,
+            "q": 0.9219
+          },
+          {
+            "feature": "RMRP",
+            "log2fc": -0.656,
+            "q": 0.9219
+          },
+          {
+            "feature": "GTSE1",
+            "log2fc": -0.671,
+            "q": 0.9219
+          },
+          {
+            "feature": "GJA3",
+            "log2fc": -0.677,
+            "q": 0.9219
+          },
+          {
+            "feature": "SENP7",
+            "log2fc": -0.584,
+            "q": 0.9219
+          }
+        ],
+        "on_target": {
+          "log2fc": -0.112,
+          "q": 0.994831
+        }
+      },
+      "IRF7": {
+        "n_replicates": 3,
+        "n_cells": 614,
+        "n_de_fdr05": 0,
+        "null_n_de_median": 0.0,
+        "top_features": [
+          {
+            "feature": "GJB2",
+            "log2fc": -1.183,
+            "q": 0.825159
+          },
+          {
+            "feature": "PYROXD2",
+            "log2fc": -0.799,
+            "q": 0.825159
+          },
+          {
+            "feature": "RP11-690G19.3",
+            "log2fc": -0.94,
+            "q": 0.825159
+          },
+          {
+            "feature": "CRIPAK",
+            "log2fc": -0.875,
+            "q": 0.825159
+          },
+          {
+            "feature": "SYTL3",
+            "log2fc": -0.763,
+            "q": 0.825159
+          },
+          {
+            "feature": "MEIOB",
+            "log2fc": -0.686,
+            "q": 0.825159
+          },
+          {
+            "feature": "TMEM191C",
+            "log2fc": -0.694,
+            "q": 0.825159
+          },
+          {
+            "feature": "GPR153",
+            "log2fc": -0.856,
+            "q": 0.825159
+          },
+          {
+            "feature": "PLD2",
+            "log2fc": -0.665,
+            "q": 0.825159
+          },
+          {
+            "feature": "G0S2",
+            "log2fc": 0.706,
+            "q": 0.825159
+          }
+        ],
+        "on_target": {
+          "log2fc": -0.14,
+          "q": 0.97745
+        }
+      },
+      "ATF2": {
+        "n_replicates": 3,
+        "n_cells": 1102,
+        "n_de_fdr05": 0,
+        "null_n_de_median": 0.0,
+        "top_features": [
+          {
+            "feature": "LRRC37A2",
+            "log2fc": -0.742,
+            "q": 0.884049
+          },
+          {
+            "feature": "SYP",
+            "log2fc": -0.701,
+            "q": 0.884049
+          },
+          {
+            "feature": "LOX",
+            "log2fc": -0.944,
+            "q": 0.884049
+          },
+          {
+            "feature": "CCNO",
+            "log2fc": -0.57,
+            "q": 0.884049
+          },
+          {
+            "feature": "SMOX",
+            "log2fc": 0.597,
+            "q": 0.884049
+          },
+          {
+            "feature": "PSTK",
+            "log2fc": -0.622,
+            "q": 0.884049
+          },
+          {
+            "feature": "B3GNT7",
+            "log2fc": 0.716,
+            "q": 0.884049
+          },
+          {
+            "feature": "NBPF20",
+            "log2fc": 0.514,
+            "q": 0.884049
+          },
+          {
+            "feature": "ATP1B2",
+            "log2fc": 0.664,
+            "q": 0.884049
+          },
+          {
+            "feature": "NCAPH",
+            "log2fc": 0.598,
+            "q": 0.884049
+          }
+        ],
+        "on_target": {
+          "log2fc": -0.118,
+          "q": 0.992824
+        }
+      },
+      "STAT3": {
+        "n_replicates": 3,
+        "n_cells": 493,
+        "n_de_fdr05": 0,
+        "null_n_de_median": 0.0,
+        "top_features": [
+          {
+            "feature": "ZFP3",
+            "log2fc": -1.076,
+            "q": 0.876425
+          },
+          {
+            "feature": "ESPN",
+            "log2fc": -1.129,
+            "q": 0.876425
+          },
+          {
+            "feature": "CHAC1",
+            "log2fc": 0.837,
+            "q": 0.876425
+          },
+          {
+            "feature": "BEX2",
+            "log2fc": 1.076,
+            "q": 0.876425
+          },
+          {
+            "feature": "PCDH17",
+            "log2fc": -0.722,
+            "q": 0.876425
+          },
+          {
+            "feature": "CDCA7",
+            "log2fc": 0.953,
+            "q": 0.876425
+          },
+          {
+            "feature": "RP3-428L16.2",
+            "log2fc": -0.653,
+            "q": 0.876425
+          },
+          {
+            "feature": "CCDC147-AS1",
+            "log2fc": 0.716,
+            "q": 0.876425
+          },
+          {
+            "feature": "CCL18",
+            "log2fc": -1.193,
+            "q": 0.876425
+          },
+          {
+            "feature": "MLC1",
+            "log2fc": -0.861,
+            "q": 0.876425
+          }
+        ],
+        "on_target": {
+          "log2fc": -0.528,
+          "q": 0.876425
+        }
+      },
+      "JAK2": {
+        "n_replicates": 3,
+        "n_cells": 1024,
+        "n_de_fdr05": 2369,
+        "null_n_de_median": 0.0,
+        "top_features": [
+          {
+            "feature": "FAM20A",
+            "log2fc": -2.285,
+            "q": 0.008636
+          },
+          {
+            "feature": "IL18BP",
+            "log2fc": -2.335,
+            "q": 0.008636
+          },
+          {
+            "feature": "CA11",
+            "log2fc": -1.994,
+            "q": 0.008636
+          },
+          {
+            "feature": "GRIN3A",
+            "log2fc": -2.084,
+            "q": 0.008636
+          },
+          {
+            "feature": "SP140",
+            "log2fc": -1.627,
+            "q": 0.008636
+          },
+          {
+            "feature": "TBX21",
+            "log2fc": -2.537,
+            "q": 0.008636
+          },
+          {
+            "feature": "SERPING1",
+            "log2fc": -2.235,
+            "q": 0.008636
+          },
+          {
+            "feature": "C1orf228",
+            "log2fc": -1.718,
+            "q": 0.008636
+          },
+          {
+            "feature": "XKR6",
+            "log2fc": -1.798,
+            "q": 0.008636
+          },
+          {
+            "feature": "C1QC",
+            "log2fc": -3.234,
+            "q": 0.008636
+          }
+        ],
+        "on_target": {
+          "log2fc": -2.036,
+          "q": 0.008636
+        }
+      },
+      "NFKBIA": {
+        "n_replicates": 3,
+        "n_cells": 787,
+        "n_de_fdr05": 0,
+        "null_n_de_median": 0.0,
+        "top_features": [
+          {
+            "feature": "AC007228.11",
+            "log2fc": -0.837,
+            "q": 0.897393
+          },
+          {
+            "feature": "MMP9",
+            "log2fc": 1.288,
+            "q": 0.897393
+          },
+          {
+            "feature": "SCXA",
+            "log2fc": -0.799,
+            "q": 0.897393
+          },
+          {
+            "feature": "CRLF1",
+            "log2fc": -0.816,
+            "q": 0.897393
+          },
+          {
+            "feature": "IGFBP5",
+            "log2fc": -1.753,
+            "q": 0.897393
+          },
+          {
+            "feature": "CLEC10A",
+            "log2fc": 0.611,
+            "q": 0.897393
+          },
+          {
+            "feature": "ANKRD29",
+            "log2fc": -0.633,
+            "q": 0.897393
+          },
+          {
+            "feature": "NOX5",
+            "log2fc": -0.618,
+            "q": 0.897393
+          },
+          {
+            "feature": "C16orf86",
+            "log2fc": -0.59,
+            "q": 0.897393
+          },
+          {
+            "feature": "TSPAN6",
+            "log2fc": -0.692,
+            "q": 0.897393
+          }
+        ],
+        "on_target": {
+          "log2fc": -0.651,
+          "q": 0.897393
+        }
+      },
+      "SMAD4": {
+        "n_replicates": 3,
+        "n_cells": 659,
+        "n_de_fdr05": 1016,
+        "null_n_de_median": 0.0,
+        "top_features": [
+          {
+            "feature": "PHACTR3",
+            "log2fc": 2.394,
+            "q": 0.022287
+          },
+          {
+            "feature": "AQP9",
+            "log2fc": -2.29,
+            "q": 0.022287
+          },
+          {
+            "feature": "CALML3",
+            "log2fc": -1.979,
+            "q": 0.022287
+          },
+          {
+            "feature": "ID1",
+            "log2fc": -2.279,
+            "q": 0.022287
+          },
+          {
+            "feature": "FN1",
+            "log2fc": -2.853,
+            "q": 0.022287
+          },
+          {
+            "feature": "FAM198B",
+            "log2fc": -1.886,
+            "q": 0.022287
+          },
+          {
+            "feature": "TYMS",
+            "log2fc": 1.849,
+            "q": 0.022287
+          },
+          {
+            "feature": "PRSS8",
+            "log2fc": -2.261,
+            "q": 0.022287
+          },
+          {
+            "feature": "ELN",
+            "log2fc": -2.122,
+            "q": 0.022287
+          },
+          {
+            "feature": "RBP4",
+            "log2fc": -2.108,
+            "q": 0.022287
+          }
+        ],
+        "on_target": {
+          "log2fc": -0.718,
+          "q": 0.044259
+        }
+      },
+      "STAT5A": {
+        "n_replicates": 3,
+        "n_cells": 659,
+        "n_de_fdr05": 0,
+        "null_n_de_median": 0.0,
+        "top_features": [
+          {
+            "feature": "CCL18",
+            "log2fc": -1.272,
+            "q": 0.941172
+          },
+          {
+            "feature": "RSPO3",
+            "log2fc": -1.035,
+            "q": 0.941172
+          },
+          {
+            "feature": "TSKU",
+            "log2fc": 0.85,
+            "q": 0.941172
+          },
+          {
+            "feature": "TNFRSF9",
+            "log2fc": -1.331,
+            "q": 0.941172
+          },
+          {
+            "feature": "RP11-465L10.10",
+            "log2fc": -0.816,
+            "q": 0.941172
+          },
+          {
+            "feature": "TNFRSF11A",
+            "log2fc": 0.82,
+            "q": 0.941172
+          },
+          {
+            "feature": "RASSF8",
+            "log2fc": -0.748,
+            "q": 0.941172
+          },
+          {
+            "feature": "AC003665.1",
+            "log2fc": -0.71,
+            "q": 0.941172
+          },
+          {
+            "feature": "PPP1R3F",
+            "log2fc": -0.622,
+            "q": 0.941172
+          },
+          {
+            "feature": "RP11-401F2.3",
+            "log2fc": -0.65,
+            "q": 0.941172
+          }
+        ],
+        "on_target": {
+          "log2fc": -0.439,
+          "q": 0.941172
+        }
+      },
+      "CMTM6": {
+        "n_replicates": 3,
+        "n_cells": 817,
+        "n_de_fdr05": 0,
+        "null_n_de_median": 0.0,
+        "top_features": [
+          {
+            "feature": "IGFBP5",
+            "log2fc": -1.817,
+            "q": 0.792629
+          },
+          {
+            "feature": "CCL4L2",
+            "log2fc": 1.059,
+            "q": 0.792629
+          },
+          {
+            "feature": "CHST3",
+            "log2fc": 0.723,
+            "q": 0.792629
+          },
+          {
+            "feature": "EFNB2",
+            "log2fc": -0.629,
+            "q": 0.792629
+          },
+          {
+            "feature": "HSPG2",
+            "log2fc": -0.681,
+            "q": 0.792629
+          },
+          {
+            "feature": "ATP1B2",
+            "log2fc": 1.436,
+            "q": 0.792629
+          },
+          {
+            "feature": "NIPA1",
+            "log2fc": -0.639,
+            "q": 0.792629
+          },
+          {
+            "feature": "FBN1",
+            "log2fc": -0.744,
+            "q": 0.792629
+          },
+          {
+            "feature": "RABGEF1",
+            "log2fc": -0.577,
+            "q": 0.792629
+          },
+          {
+            "feature": "AC142528.1",
+            "log2fc": -0.76,
+            "q": 0.792629
+          }
+        ],
+        "on_target": {
+          "log2fc": -0.608,
+          "q": 0.792629
+        }
+      },
+      "IFNGR1": {
+        "n_replicates": 3,
+        "n_cells": 1341,
+        "n_de_fdr05": 1707,
+        "null_n_de_median": 0.0,
+        "top_features": [
+          {
+            "feature": "OSM",
+            "log2fc": 1.762,
+            "q": 0.017894
+          },
+          {
+            "feature": "MUC1",
+            "log2fc": -1.636,
+            "q": 0.017894
+          },
+          {
+            "feature": "CEACAM1",
+            "log2fc": -1.706,
+            "q": 0.017894
+          },
+          {
+            "feature": "TMEM200A",
+            "log2fc": 1.572,
+            "q": 0.017894
+          },
+          {
+            "feature": "CIITA",
+            "log2fc": -2.084,
+            "q": 0.017894
+          },
+          {
+            "feature": "IGFBP3",
+            "log2fc": 1.352,
+            "q": 0.017894
+          },
+          {
+            "feature": "RP11-473M20.7",
+            "log2fc": -1.481,
+            "q": 0.017894
+          },
+          {
+            "feature": "TCF7L1",
+            "log2fc": -1.374,
+            "q": 0.017894
+          },
+          {
+            "feature": "GADD45G",
+            "log2fc": -2.033,
+            "q": 0.017894
+          },
+          {
+            "feature": "RP5-1136G13.2",
+            "log2fc": -1.362,
+            "q": 0.017894
+          }
+        ],
+        "on_target": {
+          "log2fc": -0.015,
+          "q": 0.930118
+        }
+      },
+      "UBE2L6": {
+        "n_replicates": 3,
+        "n_cells": 518,
+        "n_de_fdr05": 0,
+        "null_n_de_median": 0.0,
+        "top_features": [
+          {
+            "feature": "TMEM37",
+            "log2fc": -1.285,
+            "q": 0.899987
+          },
+          {
+            "feature": "CALML3",
+            "log2fc": -1.83,
+            "q": 0.899987
+          },
+          {
+            "feature": "C1orf51",
+            "log2fc": -0.959,
+            "q": 0.899987
+          },
+          {
+            "feature": "GAL3ST4",
+            "log2fc": -1.051,
+            "q": 0.899987
+          },
+          {
+            "feature": "AC132872.2",
+            "log2fc": -0.868,
+            "q": 0.899987
+          },
+          {
+            "feature": "RASGRP4",
+            "log2fc": -0.85,
+            "q": 0.899987
+          },
+          {
+            "feature": "SLC27A2",
+            "log2fc": -0.871,
+            "q": 0.899987
+          },
+          {
+            "feature": "RP11-95D17.1",
+            "log2fc": -1.267,
+            "q": 0.899987
+          },
+          {
+            "feature": "MYO3B",
+            "log2fc": -1.03,
+            "q": 0.899987
+          },
+          {
+            "feature": "AC002117.1",
+            "log2fc": -0.757,
+            "q": 0.899987
+          }
+        ],
+        "on_target": {
+          "log2fc": -0.458,
+          "q": 0.899987
+        }
+      },
+      "PDCD1LG2": {
+        "n_replicates": 3,
+        "n_cells": 617,
+        "n_de_fdr05": 0,
+        "null_n_de_median": 0.0,
+        "top_features": [
+          {
+            "feature": "CCL3",
+            "log2fc": 0.89,
+            "q": 0.781623
+          },
+          {
+            "feature": "PRC1",
+            "log2fc": -0.746,
+            "q": 0.781623
+          },
+          {
+            "feature": "RAC3",
+            "log2fc": -0.866,
+            "q": 0.781623
+          },
+          {
+            "feature": "CCNB2",
+            "log2fc": -0.838,
+            "q": 0.781623
+          },
+          {
+            "feature": "ACSF2",
+            "log2fc": -0.658,
+            "q": 0.781623
+          },
+          {
+            "feature": "ZBTB5",
+            "log2fc": -0.94,
+            "q": 0.781623
+          },
+          {
+            "feature": "TST",
+            "log2fc": -0.621,
+            "q": 0.781623
+          },
+          {
+            "feature": "FAM212A",
+            "log2fc": -0.645,
+            "q": 0.781623
+          },
+          {
+            "feature": "GPR125",
+            "log2fc": -0.759,
+            "q": 0.781623
+          },
+          {
+            "feature": "PELI1",
+            "log2fc": 0.615,
+            "q": 0.781623
+          }
+        ],
+        "on_target": {
+          "log2fc": -0.044,
+          "q": 0.989884
+        }
+      },
+      "CUL3": {
+        "n_replicates": 3,
+        "n_cells": 274,
+        "n_de_fdr05": 0,
+        "null_n_de_median": 0.0,
+        "top_features": [
+          {
+            "feature": "CXCL2",
+            "log2fc": 2.321,
+            "q": 0.220285
+          },
+          {
+            "feature": "ADAMDEC1",
+            "log2fc": 3.1,
+            "q": 0.220285
+          },
+          {
+            "feature": "DCSTAMP",
+            "log2fc": 2.122,
+            "q": 0.220285
+          },
+          {
+            "feature": "RP11-527N22.1",
+            "log2fc": 2.012,
+            "q": 0.220285
+          },
+          {
+            "feature": "EBI3",
+            "log2fc": 1.901,
+            "q": 0.220285
+          },
+          {
+            "feature": "IL8",
+            "log2fc": 2.21,
+            "q": 0.237379
+          },
+          {
+            "feature": "CYP27A1",
+            "log2fc": 1.588,
+            "q": 0.237379
+          },
+          {
+            "feature": "FYCO1",
+            "log2fc": -1.897,
+            "q": 0.237379
+          },
+          {
+            "feature": "TTLL4",
+            "log2fc": 1.717,
+            "q": 0.237379
+          },
+          {
+            "feature": "SLC7A11",
+            "log2fc": 2.129,
+            "q": 0.237379
+          }
+        ],
+        "on_target": {
+          "log2fc": -0.667,
+          "q": 0.331619
+        }
+      },
+      "BRD4": {
+        "n_replicates": 3,
+        "n_cells": 341,
+        "n_de_fdr05": 0,
+        "null_n_de_median": 0.0,
+        "top_features": [
+          {
+            "feature": "AP000350.4",
+            "log2fc": -1.418,
+            "q": 0.346593
+          },
+          {
+            "feature": "PPP1R13B",
+            "log2fc": -1.638,
+            "q": 0.346593
+          },
+          {
+            "feature": "MLXIPL",
+            "log2fc": -1.445,
+            "q": 0.346593
+          },
+          {
+            "feature": "GJB2",
+            "log2fc": -1.749,
+            "q": 0.346593
+          },
+          {
+            "feature": "EXOC6B",
+            "log2fc": 1.196,
+            "q": 0.346593
+          },
+          {
+            "feature": "CTC-573N18.1",
+            "log2fc": -1.234,
+            "q": 0.346593
+          },
+          {
+            "feature": "LAMA3",
+            "log2fc": -1.203,
+            "q": 0.346593
+          },
+          {
+            "feature": "PGF",
+            "log2fc": -1.041,
+            "q": 0.346593
+          },
+          {
+            "feature": "BZRAP1",
+            "log2fc": 1.085,
+            "q": 0.346593
+          },
+          {
+            "feature": "AF213884.2",
+            "log2fc": 1.002,
+            "q": 0.346593
+          }
+        ],
+        "on_target": {
+          "log2fc": -0.709,
+          "q": 0.346593
+        }
+      },
+      "MARCH8": {
+        "n_replicates": 3,
+        "n_cells": 1003,
+        "n_de_fdr05": 0,
+        "null_n_de_median": 0.0,
+        "top_features": [
+          {
+            "feature": "RSPO3",
+            "log2fc": -1.031,
+            "q": 0.875716
+          },
+          {
+            "feature": "CCL4L1",
+            "log2fc": -0.913,
+            "q": 0.875716
+          },
+          {
+            "feature": "ADCY8",
+            "log2fc": -1.091,
+            "q": 0.875716
+          },
+          {
+            "feature": "CNTN4",
+            "log2fc": 0.625,
+            "q": 0.875716
+          },
+          {
+            "feature": "TIFAB",
+            "log2fc": 0.636,
+            "q": 0.875716
+          },
+          {
+            "feature": "RP11-225B17.2",
+            "log2fc": -0.619,
+            "q": 0.875716
+          },
+          {
+            "feature": "FPR1",
+            "log2fc": 0.525,
+            "q": 0.875716
+          },
+          {
+            "feature": "CTC-338M12.4",
+            "log2fc": 0.602,
+            "q": 0.875716
+          },
+          {
+            "feature": "RP11-108M9.4",
+            "log2fc": -0.552,
+            "q": 0.875716
+          },
+          {
+            "feature": "RP11-679C8.2",
+            "log2fc": -0.575,
+            "q": 0.875716
+          }
+        ],
+        "on_target": {
+          "log2fc": 0.335,
+          "q": 0.965839
+        }
+      },
+      "IRF1": {
+        "n_replicates": 3,
+        "n_cells": 1073,
+        "n_de_fdr05": 3,
+        "null_n_de_median": 0.0,
+        "top_features": [
+          {
+            "feature": "IGFBP5",
+            "log2fc": 3.302,
+            "q": 0.008512
+          },
+          {
+            "feature": "STEAP4",
+            "log2fc": 2.037,
+            "q": 0.017277
+          },
+          {
+            "feature": "CXCL9",
+            "log2fc": 1.719,
+            "q": 0.030905
+          },
+          {
+            "feature": "AC009133.12",
+            "log2fc": -1.348,
+            "q": 0.050635
+          },
+          {
+            "feature": "USP30-AS1",
+            "log2fc": -1.581,
+            "q": 0.050635
+          },
+          {
+            "feature": "IRG1",
+            "log2fc": 1.379,
+            "q": 0.050635
+          },
+          {
+            "feature": "C1QB",
+            "log2fc": 1.767,
+            "q": 0.050635
+          },
+          {
+            "feature": "RARRES3",
+            "log2fc": -1.248,
+            "q": 0.050635
+          },
+          {
+            "feature": "TAPBPL",
+            "log2fc": -1.268,
+            "q": 0.050635
+          },
+          {
+            "feature": "FAM20A",
+            "log2fc": 1.096,
+            "q": 0.050635
+          }
+        ],
+        "on_target": {
+          "log2fc": -0.226,
+          "q": 0.274814
+        }
+      },
+      "POU2F2": {
+        "n_replicates": 3,
+        "n_cells": 662,
+        "n_de_fdr05": 0,
+        "null_n_de_median": 0.0,
+        "top_features": [
+          {
+            "feature": "ESPN",
+            "log2fc": -0.968,
+            "q": 0.904572
+          },
+          {
+            "feature": "RPP40",
+            "log2fc": -0.916,
+            "q": 0.904572
+          },
+          {
+            "feature": "NPTX2",
+            "log2fc": -0.909,
+            "q": 0.904572
+          },
+          {
+            "feature": "TPBGL",
+            "log2fc": -0.921,
+            "q": 0.904572
+          },
+          {
+            "feature": "PINX1",
+            "log2fc": -0.833,
+            "q": 0.904572
+          },
+          {
+            "feature": "FBP1",
+            "log2fc": -0.824,
+            "q": 0.904572
+          },
+          {
+            "feature": "SYDE2",
+            "log2fc": -0.92,
+            "q": 0.904572
+          },
+          {
+            "feature": "IL1A",
+            "log2fc": -0.7,
+            "q": 0.904572
+          },
+          {
+            "feature": "AJUBA",
+            "log2fc": -0.839,
+            "q": 0.904572
+          },
+          {
+            "feature": "AC010894.3",
+            "log2fc": -0.711,
+            "q": 0.904572
+          }
+        ],
+        "on_target": {
+          "log2fc": -0.221,
+          "q": 0.972925
+        }
+      },
+      "ETV7": {
+        "n_replicates": 3,
+        "n_cells": 841,
+        "n_de_fdr05": 0,
+        "null_n_de_median": 0.0,
+        "top_features": [
+          {
+            "feature": "LCNL1",
+            "log2fc": -0.864,
+            "q": 0.835035
+          },
+          {
+            "feature": "P2RX1",
+            "log2fc": 0.643,
+            "q": 0.835035
+          },
+          {
+            "feature": "CHSY3",
+            "log2fc": -0.631,
+            "q": 0.835035
+          },
+          {
+            "feature": "TIFAB",
+            "log2fc": 0.578,
+            "q": 0.835035
+          },
+          {
+            "feature": "ZNF43",
+            "log2fc": -0.614,
+            "q": 0.835035
+          },
+          {
+            "feature": "MAP6D1",
+            "log2fc": -0.647,
+            "q": 0.835035
+          },
+          {
+            "feature": "RP11-345P4.9",
+            "log2fc": -0.678,
+            "q": 0.835035
+          },
+          {
+            "feature": "PBX4",
+            "log2fc": -0.678,
+            "q": 0.835035
+          },
+          {
+            "feature": "GATS",
+            "log2fc": -0.555,
+            "q": 0.835035
+          },
+          {
+            "feature": "AC007551.3",
+            "log2fc": -0.737,
+            "q": 0.835035
+          }
+        ],
+        "on_target": {
+          "log2fc": -0.243,
+          "q": 0.835035
+        }
+      },
+      "IFNGR2": {
+        "n_replicates": 3,
+        "n_cells": 1213,
+        "n_de_fdr05": 2253,
+        "null_n_de_median": 0.0,
+        "top_features": [
+          {
+            "feature": "SOCS1",
+            "log2fc": -2.081,
+            "q": 0.009883
+          },
+          {
+            "feature": "CD274",
+            "log2fc": -1.98,
+            "q": 0.009883
+          },
+          {
+            "feature": "CEACAM1",
+            "log2fc": -1.905,
+            "q": 0.009883
+          },
+          {
+            "feature": "HLA-DMB",
+            "log2fc": -2.104,
+            "q": 0.009883
+          },
+          {
+            "feature": "RXFP1",
+            "log2fc": -1.646,
+            "q": 0.009883
+          },
+          {
+            "feature": "VAMP5",
+            "log2fc": -2.162,
+            "q": 0.009883
+          },
+          {
+            "feature": "CXCL9",
+            "log2fc": -1.815,
+            "q": 0.009883
+          },
+          {
+            "feature": "SERPING1",
+            "log2fc": -1.861,
+            "q": 0.009883
+          },
+          {
+            "feature": "IDO1",
+            "log2fc": -2.139,
+            "q": 0.009883
+          },
+          {
+            "feature": "IL18BP",
+            "log2fc": -1.985,
+            "q": 0.009883
+          }
+        ],
+        "on_target": {
+          "log2fc": -0.607,
+          "q": 0.024198
+        }
+      },
+      "TNFRSF14": {
+        "n_replicates": 3,
+        "n_cells": 964,
+        "n_de_fdr05": 0,
+        "null_n_de_median": 0.0,
+        "top_features": [
+          {
+            "feature": "GPR153",
+            "log2fc": -0.701,
+            "q": 0.88195
+          },
+          {
+            "feature": "SYDE2",
+            "log2fc": -0.712,
+            "q": 0.88195
+          },
+          {
+            "feature": "TMEM37",
+            "log2fc": -0.603,
+            "q": 0.88195
+          },
+          {
+            "feature": "RP11-214O1.3",
+            "log2fc": 0.554,
+            "q": 0.88195
+          },
+          {
+            "feature": "RADIL",
+            "log2fc": 0.901,
+            "q": 0.88195
+          },
+          {
+            "feature": "ARHGEF39",
+            "log2fc": -0.534,
+            "q": 0.88195
+          },
+          {
+            "feature": "RP11-363E6.3",
+            "log2fc": -0.818,
+            "q": 0.88195
+          },
+          {
+            "feature": "P2RY14",
+            "log2fc": -0.683,
+            "q": 0.88195
+          },
+          {
+            "feature": "ROBO4",
+            "log2fc": -0.607,
+            "q": 0.88195
+          },
+          {
+            "feature": "ZNF792",
+            "log2fc": -0.841,
+            "q": 0.88195
+          }
+        ],
+        "on_target": {
+          "log2fc": -0.446,
+          "q": 0.88195
+        }
+      },
+      "SPI1": {
+        "status": "too few replicates with enough cells",
+        "n_replicates": 1
+      },
+      "MYC": {
+        "n_replicates": 3,
+        "n_cells": 109,
+        "n_de_fdr05": 0,
+        "null_n_de_median": 0.0,
+        "top_features": [
+          {
+            "feature": "PINLYP",
+            "log2fc": -2.516,
+            "q": 0.270983
+          },
+          {
+            "feature": "CPOX",
+            "log2fc": -2.486,
+            "q": 0.270983
+          },
+          {
+            "feature": "RP11-98I9.4",
+            "log2fc": -2.394,
+            "q": 0.270983
+          },
+          {
+            "feature": "PPAPDC3",
+            "log2fc": -2.266,
+            "q": 0.270983
+          },
+          {
+            "feature": "HARBI1",
+            "log2fc": -2.488,
+            "q": 0.270983
+          },
+          {
+            "feature": "HIP1R",
+            "log2fc": -2.248,
+            "q": 0.270983
+          },
+          {
+            "feature": "RP11-379K17.12",
+            "log2fc": -2.138,
+            "q": 0.270983
+          },
+          {
+            "feature": "PADI4",
+            "log2fc": -2.333,
+            "q": 0.270983
+          },
+          {
+            "feature": "MBOAT1",
+            "log2fc": -2.026,
+            "q": 0.270983
+          },
+          {
+            "feature": "PARS2",
+            "log2fc": -1.958,
+            "q": 0.270983
+          }
+        ],
+        "on_target": {
+          "log2fc": 0.257,
+          "q": 0.814235
+        }
+      }
+    },
+    "replicates_used": [
+      "rep1-tx",
+      "rep3-tx",
+      "rep4-tx"
+    ],
+    "n_features_tested": 12796
+  },
+  "runtime_s": 3.2
+}

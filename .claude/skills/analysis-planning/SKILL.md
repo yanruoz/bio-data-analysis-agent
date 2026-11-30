@@ -30,7 +30,7 @@ Work from `challenges.json` and `objective.json`, not from the menu:
 | No labels, or labels to check against the data's own structure | `cluster` with `compare_to` the labels |
 | A picture is needed for the report | `umap` colored by at most 4 groupings; it is visualization only |
 | Cell-cycle variation | `cell_cycle` scores, then use them in `preprocess.regress_out` or as `cpca.background_covariates`, or measure them with `variation.covariates` |
-| Condition vs control, weak signal | `cpca` (foreground = conditions, background = controls), `effect_size` per condition, `de` per condition |
+| Condition vs control, weak signal | `cpca` (foreground = conditions, background = controls), `effect_size` per condition, `de` per condition. They answer different things: `effect_size` and `de` measure each condition's difference from control in the given representation, nuisance variation included; `cpca` measures whether condition structure survives once variation shared with controls is removed, and reports nuisance-grouping R² and held-out condition separation with and without it |
 | Differential tests with replicates | `de` with `replicate` set: pseudobulk (sum counts per condition x replicate, test across replicates). Per-cell tests only when there are no replicates, and they are exploratory |
 
 ## Plan schema

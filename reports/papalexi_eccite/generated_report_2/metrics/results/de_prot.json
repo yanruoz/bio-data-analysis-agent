@@ -1,0 +1,1143 @@
+{
+  "status": "ok",
+  "step_id": "de_prot",
+  "tool": "de",
+  "summary": "pseudobulk paired t-test: 5/24 conditions with more differential features than the null",
+  "metrics": {
+    "n_de__STAT2": {
+      "value": 0.0,
+      "baseline": 0.0,
+      "baseline_kind": "median over within-replicate sign flips",
+      "exploratory": false
+    },
+    "n_de__CAV1": {
+      "value": 0.0,
+      "baseline": 0.0,
+      "baseline_kind": "median over within-replicate sign flips",
+      "exploratory": false
+    },
+    "n_de__STAT1": {
+      "value": 3.0,
+      "baseline": 0.0,
+      "baseline_kind": "median over within-replicate sign flips",
+      "exploratory": false
+    },
+    "n_de__CD86": {
+      "value": 0.0,
+      "baseline": 0.0,
+      "baseline_kind": "median over within-replicate sign flips",
+      "exploratory": false
+    },
+    "on_target_log2fc__CD86": {
+      "value": -0.693,
+      "baseline": 0.0,
+      "baseline_kind": "no change",
+      "q": 0.1153
+    },
+    "n_de__IRF7": {
+      "value": 0.0,
+      "baseline": 0.0,
+      "baseline_kind": "median over within-replicate sign flips",
+      "exploratory": false
+    },
+    "n_de__ATF2": {
+      "value": 0.0,
+      "baseline": 0.0,
+      "baseline_kind": "median over within-replicate sign flips",
+      "exploratory": false
+    },
+    "n_de__STAT3": {
+      "value": 0.0,
+      "baseline": 0.0,
+      "baseline_kind": "median over within-replicate sign flips",
+      "exploratory": false
+    },
+    "n_de__JAK2": {
+      "value": 4.0,
+      "baseline": 0.0,
+      "baseline_kind": "median over within-replicate sign flips",
+      "exploratory": false
+    },
+    "n_de__NFKBIA": {
+      "value": 0.0,
+      "baseline": 0.0,
+      "baseline_kind": "median over within-replicate sign flips",
+      "exploratory": false
+    },
+    "n_de__SMAD4": {
+      "value": 0.0,
+      "baseline": 0.0,
+      "baseline_kind": "median over within-replicate sign flips",
+      "exploratory": false
+    },
+    "n_de__STAT5A": {
+      "value": 0.0,
+      "baseline": 0.0,
+      "baseline_kind": "median over within-replicate sign flips",
+      "exploratory": false
+    },
+    "n_de__CMTM6": {
+      "value": 0.0,
+      "baseline": 0.0,
+      "baseline_kind": "median over within-replicate sign flips",
+      "exploratory": false
+    },
+    "n_de__IFNGR1": {
+      "value": 4.0,
+      "baseline": 0.0,
+      "baseline_kind": "median over within-replicate sign flips",
+      "exploratory": false
+    },
+    "n_de__UBE2L6": {
+      "value": 0.0,
+      "baseline": 0.0,
+      "baseline_kind": "median over within-replicate sign flips",
+      "exploratory": false
+    },
+    "n_de__PDCD1LG2": {
+      "value": 0.0,
+      "baseline": 0.0,
+      "baseline_kind": "median over within-replicate sign flips",
+      "exploratory": false
+    },
+    "n_de__CUL3": {
+      "value": 0.0,
+      "baseline": 0.0,
+      "baseline_kind": "median over within-replicate sign flips",
+      "exploratory": false
+    },
+    "n_de__BRD4": {
+      "value": 3.0,
+      "baseline": 0.0,
+      "baseline_kind": "median over within-replicate sign flips",
+      "exploratory": false
+    },
+    "n_de__MARCH8": {
+      "value": 0.0,
+      "baseline": 0.0,
+      "baseline_kind": "median over within-replicate sign flips",
+      "exploratory": false
+    },
+    "n_de__IRF1": {
+      "value": 0.0,
+      "baseline": 0.0,
+      "baseline_kind": "median over within-replicate sign flips",
+      "exploratory": false
+    },
+    "n_de__POU2F2": {
+      "value": 0.0,
+      "baseline": 0.0,
+      "baseline_kind": "median over within-replicate sign flips",
+      "exploratory": false
+    },
+    "n_de__ETV7": {
+      "value": 0.0,
+      "baseline": 0.0,
+      "baseline_kind": "median over within-replicate sign flips",
+      "exploratory": false
+    },
+    "n_de__IFNGR2": {
+      "value": 4.0,
+      "baseline": 0.0,
+      "baseline_kind": "median over within-replicate sign flips",
+      "exploratory": false
+    },
+    "n_de__TNFRSF14": {
+      "value": 0.0,
+      "baseline": 0.0,
+      "baseline_kind": "median over within-replicate sign flips",
+      "exploratory": false
+    },
+    "n_de__MYC": {
+      "value": 0.0,
+      "baseline": 0.0,
+      "baseline_kind": "median over within-replicate sign flips",
+      "exploratory": false
+    }
+  },
+  "figures": [
+    "figures/de_prot__log2fc_heatmap.png"
+  ],
+  "details": {
+    "mode": "pseudobulk paired t-test",
+    "reference": "control",
+    "fdr": 0.05,
+    "per_condition": {
+      "STAT2": {
+        "n_replicates": 3,
+        "n_cells": 661,
+        "n_de_fdr05": 0,
+        "null_n_de_median": 0.0,
+        "top_features": [
+          {
+            "feature": "PDL2",
+            "log2fc": 0.052,
+            "q": 0.565781
+          },
+          {
+            "feature": "PDL1",
+            "log2fc": -0.031,
+            "q": 0.600326
+          },
+          {
+            "feature": "CD86",
+            "log2fc": 0.015,
+            "q": 0.776584
+          },
+          {
+            "feature": "CD366",
+            "log2fc": 0.023,
+            "q": 0.843591
+          }
+        ],
+        "log2fc_all": {
+          "CD86": 0.015,
+          "PDL1": -0.031,
+          "PDL2": 0.052,
+          "CD366": 0.023
+        },
+        "q_all": {
+          "CD86": 0.776584,
+          "PDL1": 0.600326,
+          "PDL2": 0.565781,
+          "CD366": 0.843591
+        }
+      },
+      "CAV1": {
+        "n_replicates": 3,
+        "n_cells": 882,
+        "n_de_fdr05": 0,
+        "null_n_de_median": 0.0,
+        "top_features": [
+          {
+            "feature": "CD86",
+            "log2fc": 0.01,
+            "q": 0.700209
+          },
+          {
+            "feature": "CD366",
+            "log2fc": 0.063,
+            "q": 0.700209
+          },
+          {
+            "feature": "PDL2",
+            "log2fc": -0.031,
+            "q": 0.753305
+          },
+          {
+            "feature": "PDL1",
+            "log2fc": -0.007,
+            "q": 0.753305
+          }
+        ],
+        "log2fc_all": {
+          "CD86": 0.01,
+          "PDL1": -0.007,
+          "PDL2": -0.031,
+          "CD366": 0.063
+        },
+        "q_all": {
+          "CD86": 0.700209,
+          "PDL1": 0.753305,
+          "PDL2": 0.753305,
+          "CD366": 0.700209
+        }
+      },
+      "STAT1": {
+        "n_replicates": 3,
+        "n_cells": 444,
+        "n_de_fdr05": 3,
+        "null_n_de_median": 0.0,
+        "top_features": [
+          {
+            "feature": "CD366",
+            "log2fc": 0.48,
+            "q": 0.027105
+          },
+          {
+            "feature": "PDL1",
+            "log2fc": -0.474,
+            "q": 0.027105
+          },
+          {
+            "feature": "CD86",
+            "log2fc": 0.457,
+            "q": 0.027105
+          },
+          {
+            "feature": "PDL2",
+            "log2fc": 0.096,
+            "q": 0.051284
+          }
+        ],
+        "log2fc_all": {
+          "CD86": 0.457,
+          "PDL1": -0.474,
+          "PDL2": 0.096,
+          "CD366": 0.48
+        },
+        "q_all": {
+          "CD86": 0.027105,
+          "PDL1": 0.027105,
+          "PDL2": 0.051284,
+          "CD366": 0.027105
+        }
+      },
+      "CD86": {
+        "n_replicates": 3,
+        "n_cells": 1197,
+        "n_de_fdr05": 0,
+        "null_n_de_median": 0.0,
+        "top_features": [
+          {
+            "feature": "PDL1",
+            "log2fc": 0.174,
+            "q": 0.115
+          },
+          {
+            "feature": "CD86",
+            "log2fc": -0.693,
+            "q": 0.115284
+          },
+          {
+            "feature": "PDL2",
+            "log2fc": 0.154,
+            "q": 0.115284
+          },
+          {
+            "feature": "CD366",
+            "log2fc": 0.117,
+            "q": 0.115284
+          }
+        ],
+        "on_target": {
+          "log2fc": -0.693,
+          "q": 0.115284
+        },
+        "log2fc_all": {
+          "CD86": -0.693,
+          "PDL1": 0.174,
+          "PDL2": 0.154,
+          "CD366": 0.117
+        },
+        "q_all": {
+          "CD86": 0.115284,
+          "PDL1": 0.115,
+          "PDL2": 0.115284,
+          "CD366": 0.115284
+        }
+      },
+      "IRF7": {
+        "n_replicates": 3,
+        "n_cells": 614,
+        "n_de_fdr05": 0,
+        "null_n_de_median": 0.0,
+        "top_features": [
+          {
+            "feature": "CD366",
+            "log2fc": -0.037,
+            "q": 0.846489
+          },
+          {
+            "feature": "PDL1",
+            "log2fc": -0.006,
+            "q": 0.846489
+          },
+          {
+            "feature": "CD86",
+            "log2fc": 0.026,
+            "q": 0.846489
+          },
+          {
+            "feature": "PDL2",
+            "log2fc": -0.017,
+            "q": 0.846489
+          }
+        ],
+        "log2fc_all": {
+          "CD86": 0.026,
+          "PDL1": -0.006,
+          "PDL2": -0.017,
+          "CD366": -0.037
+        },
+        "q_all": {
+          "CD86": 0.846489,
+          "PDL1": 0.846489,
+          "PDL2": 0.846489,
+          "CD366": 0.846489
+        }
+      },
+      "ATF2": {
+        "n_replicates": 3,
+        "n_cells": 1102,
+        "n_de_fdr05": 0,
+        "null_n_de_median": 0.0,
+        "top_features": [
+          {
+            "feature": "CD366",
+            "log2fc": -0.028,
+            "q": 0.872737
+          },
+          {
+            "feature": "PDL2",
+            "log2fc": -0.012,
+            "q": 0.872737
+          },
+          {
+            "feature": "PDL1",
+            "log2fc": 0.011,
+            "q": 0.872737
+          },
+          {
+            "feature": "CD86",
+            "log2fc": -0.012,
+            "q": 0.872737
+          }
+        ],
+        "log2fc_all": {
+          "CD86": -0.012,
+          "PDL1": 0.011,
+          "PDL2": -0.012,
+          "CD366": -0.028
+        },
+        "q_all": {
+          "CD86": 0.872737,
+          "PDL1": 0.872737,
+          "PDL2": 0.872737,
+          "CD366": 0.872737
+        }
+      },
+      "STAT3": {
+        "n_replicates": 3,
+        "n_cells": 493,
+        "n_de_fdr05": 0,
+        "null_n_de_median": 0.0,
+        "top_features": [
+          {
+            "feature": "PDL1",
+            "log2fc": 0.04,
+            "q": 0.09427
+          },
+          {
+            "feature": "CD86",
+            "log2fc": -0.082,
+            "q": 0.344946
+          },
+          {
+            "feature": "CD366",
+            "log2fc": -0.022,
+            "q": 0.770006
+          },
+          {
+            "feature": "PDL2",
+            "log2fc": -0.003,
+            "q": 0.898926
+          }
+        ],
+        "log2fc_all": {
+          "CD86": -0.082,
+          "PDL1": 0.04,
+          "PDL2": -0.003,
+          "CD366": -0.022
+        },
+        "q_all": {
+          "CD86": 0.344946,
+          "PDL1": 0.09427,
+          "PDL2": 0.898926,
+          "CD366": 0.770006
+        }
+      },
+      "JAK2": {
+        "n_replicates": 3,
+        "n_cells": 1024,
+        "n_de_fdr05": 4,
+        "null_n_de_median": 0.0,
+        "top_features": [
+          {
+            "feature": "PDL2",
+            "log2fc": 0.182,
+            "q": 0.027125
+          },
+          {
+            "feature": "CD86",
+            "log2fc": 0.485,
+            "q": 0.027125
+          },
+          {
+            "feature": "PDL1",
+            "log2fc": -0.604,
+            "q": 0.027125
+          },
+          {
+            "feature": "CD366",
+            "log2fc": 0.625,
+            "q": 0.027125
+          }
+        ],
+        "log2fc_all": {
+          "CD86": 0.485,
+          "PDL1": -0.604,
+          "PDL2": 0.182,
+          "CD366": 0.625
+        },
+        "q_all": {
+          "CD86": 0.027125,
+          "PDL1": 0.027125,
+          "PDL2": 0.027125,
+          "CD366": 0.027125
+        }
+      },
+      "NFKBIA": {
+        "n_replicates": 3,
+        "n_cells": 787,
+        "n_de_fdr05": 0,
+        "null_n_de_median": 0.0,
+        "top_features": [
+          {
+            "feature": "PDL2",
+            "log2fc": -0.07,
+            "q": 0.107101
+          },
+          {
+            "feature": "CD366",
+            "log2fc": -0.044,
+            "q": 0.526203
+          },
+          {
+            "feature": "CD86",
+            "log2fc": 0.04,
+            "q": 0.526203
+          },
+          {
+            "feature": "PDL1",
+            "log2fc": 0.01,
+            "q": 0.663287
+          }
+        ],
+        "log2fc_all": {
+          "CD86": 0.04,
+          "PDL1": 0.01,
+          "PDL2": -0.07,
+          "CD366": -0.044
+        },
+        "q_all": {
+          "CD86": 0.526203,
+          "PDL1": 0.663287,
+          "PDL2": 0.107101,
+          "CD366": 0.526203
+        }
+      },
+      "SMAD4": {
+        "n_replicates": 3,
+        "n_cells": 659,
+        "n_de_fdr05": 0,
+        "null_n_de_median": 0.0,
+        "top_features": [
+          {
+            "feature": "PDL1",
+            "log2fc": -0.021,
+            "q": 0.360442
+          },
+          {
+            "feature": "PDL2",
+            "log2fc": 0.071,
+            "q": 0.360442
+          },
+          {
+            "feature": "CD366",
+            "log2fc": -0.075,
+            "q": 0.575219
+          },
+          {
+            "feature": "CD86",
+            "log2fc": 0.015,
+            "q": 0.805946
+          }
+        ],
+        "log2fc_all": {
+          "CD86": 0.015,
+          "PDL1": -0.021,
+          "PDL2": 0.071,
+          "CD366": -0.075
+        },
+        "q_all": {
+          "CD86": 0.805946,
+          "PDL1": 0.360442,
+          "PDL2": 0.360442,
+          "CD366": 0.575219
+        }
+      },
+      "STAT5A": {
+        "n_replicates": 3,
+        "n_cells": 659,
+        "n_de_fdr05": 0,
+        "null_n_de_median": 0.0,
+        "top_features": [
+          {
+            "feature": "CD86",
+            "log2fc": 0.028,
+            "q": 0.513515
+          },
+          {
+            "feature": "PDL2",
+            "log2fc": -0.036,
+            "q": 0.741163
+          },
+          {
+            "feature": "PDL1",
+            "log2fc": -0.003,
+            "q": 0.919607
+          },
+          {
+            "feature": "CD366",
+            "log2fc": 0.006,
+            "q": 0.919607
+          }
+        ],
+        "log2fc_all": {
+          "CD86": 0.028,
+          "PDL1": -0.003,
+          "PDL2": -0.036,
+          "CD366": 0.006
+        },
+        "q_all": {
+          "CD86": 0.513515,
+          "PDL1": 0.919607,
+          "PDL2": 0.741163,
+          "CD366": 0.919607
+        }
+      },
+      "CMTM6": {
+        "n_replicates": 3,
+        "n_cells": 817,
+        "n_de_fdr05": 0,
+        "null_n_de_median": 0.0,
+        "top_features": [
+          {
+            "feature": "CD86",
+            "log2fc": 0.25,
+            "q": 0.080538
+          },
+          {
+            "feature": "PDL1",
+            "log2fc": -0.342,
+            "q": 0.080538
+          },
+          {
+            "feature": "PDL2",
+            "log2fc": 0.296,
+            "q": 0.080538
+          },
+          {
+            "feature": "CD366",
+            "log2fc": 0.291,
+            "q": 0.080538
+          }
+        ],
+        "log2fc_all": {
+          "CD86": 0.25,
+          "PDL1": -0.342,
+          "PDL2": 0.296,
+          "CD366": 0.291
+        },
+        "q_all": {
+          "CD86": 0.080538,
+          "PDL1": 0.080538,
+          "PDL2": 0.080538,
+          "CD366": 0.080538
+        }
+      },
+      "IFNGR1": {
+        "n_replicates": 3,
+        "n_cells": 1341,
+        "n_de_fdr05": 4,
+        "null_n_de_median": 0.0,
+        "top_features": [
+          {
+            "feature": "PDL2",
+            "log2fc": 0.166,
+            "q": 0.047558
+          },
+          {
+            "feature": "CD366",
+            "log2fc": 0.569,
+            "q": 0.047558
+          },
+          {
+            "feature": "CD86",
+            "log2fc": 0.474,
+            "q": 0.047558
+          },
+          {
+            "feature": "PDL1",
+            "log2fc": -0.565,
+            "q": 0.047558
+          }
+        ],
+        "log2fc_all": {
+          "CD86": 0.474,
+          "PDL1": -0.565,
+          "PDL2": 0.166,
+          "CD366": 0.569
+        },
+        "q_all": {
+          "CD86": 0.047558,
+          "PDL1": 0.047558,
+          "PDL2": 0.047558,
+          "CD366": 0.047558
+        }
+      },
+      "UBE2L6": {
+        "n_replicates": 3,
+        "n_cells": 518,
+        "n_de_fdr05": 0,
+        "null_n_de_median": 0.0,
+        "top_features": [
+          {
+            "feature": "PDL2",
+            "log2fc": -0.097,
+            "q": 0.936357
+          },
+          {
+            "feature": "CD86",
+            "log2fc": 0.059,
+            "q": 0.936357
+          },
+          {
+            "feature": "CD366",
+            "log2fc": -0.015,
+            "q": 0.93649
+          },
+          {
+            "feature": "PDL1",
+            "log2fc": 0.003,
+            "q": 0.93649
+          }
+        ],
+        "log2fc_all": {
+          "CD86": 0.059,
+          "PDL1": 0.003,
+          "PDL2": -0.097,
+          "CD366": -0.015
+        },
+        "q_all": {
+          "CD86": 0.936357,
+          "PDL1": 0.93649,
+          "PDL2": 0.936357,
+          "CD366": 0.93649
+        }
+      },
+      "PDCD1LG2": {
+        "n_replicates": 3,
+        "n_cells": 617,
+        "n_de_fdr05": 0,
+        "null_n_de_median": 0.0,
+        "top_features": [
+          {
+            "feature": "PDL2",
+            "log2fc": -0.405,
+            "q": 0.192488
+          },
+          {
+            "feature": "PDL1",
+            "log2fc": 0.068,
+            "q": 0.464158
+          },
+          {
+            "feature": "CD366",
+            "log2fc": 0.058,
+            "q": 0.491094
+          },
+          {
+            "feature": "CD86",
+            "log2fc": 0.055,
+            "q": 0.589919
+          }
+        ],
+        "log2fc_all": {
+          "CD86": 0.055,
+          "PDL1": 0.068,
+          "PDL2": -0.405,
+          "CD366": 0.058
+        },
+        "q_all": {
+          "CD86": 0.589919,
+          "PDL1": 0.464158,
+          "PDL2": 0.192488,
+          "CD366": 0.491094
+        }
+      },
+      "CUL3": {
+        "n_replicates": 3,
+        "n_cells": 274,
+        "n_de_fdr05": 0,
+        "null_n_de_median": 0.0,
+        "top_features": [
+          {
+            "feature": "PDL2",
+            "log2fc": -0.274,
+            "q": 0.091097
+          },
+          {
+            "feature": "CD366",
+            "log2fc": -0.272,
+            "q": 0.117874
+          },
+          {
+            "feature": "PDL1",
+            "log2fc": 0.107,
+            "q": 0.125681
+          },
+          {
+            "feature": "CD86",
+            "log2fc": 0.034,
+            "q": 0.588338
+          }
+        ],
+        "log2fc_all": {
+          "CD86": 0.034,
+          "PDL1": 0.107,
+          "PDL2": -0.274,
+          "CD366": -0.272
+        },
+        "q_all": {
+          "CD86": 0.588338,
+          "PDL1": 0.125681,
+          "PDL2": 0.091097,
+          "CD366": 0.117874
+        }
+      },
+      "BRD4": {
+        "n_replicates": 3,
+        "n_cells": 341,
+        "n_de_fdr05": 3,
+        "null_n_de_median": 0.0,
+        "top_features": [
+          {
+            "feature": "PDL1",
+            "log2fc": 0.238,
+            "q": 0.008389
+          },
+          {
+            "feature": "CD366",
+            "log2fc": -0.195,
+            "q": 0.013389
+          },
+          {
+            "feature": "CD86",
+            "log2fc": -0.429,
+            "q": 0.026337
+          },
+          {
+            "feature": "PDL2",
+            "log2fc": -0.157,
+            "q": 0.144345
+          }
+        ],
+        "log2fc_all": {
+          "CD86": -0.429,
+          "PDL1": 0.238,
+          "PDL2": -0.157,
+          "CD366": -0.195
+        },
+        "q_all": {
+          "CD86": 0.026337,
+          "PDL1": 0.008389,
+          "PDL2": 0.144345,
+          "CD366": 0.013389
+        }
+      },
+      "MARCH8": {
+        "n_replicates": 3,
+        "n_cells": 1003,
+        "n_de_fdr05": 0,
+        "null_n_de_median": 0.0,
+        "top_features": [
+          {
+            "feature": "CD366",
+            "log2fc": 0.049,
+            "q": 0.939608
+          },
+          {
+            "feature": "CD86",
+            "log2fc": -0.038,
+            "q": 0.939608
+          },
+          {
+            "feature": "PDL1",
+            "log2fc": 0.006,
+            "q": 0.939608
+          },
+          {
+            "feature": "PDL2",
+            "log2fc": 0.002,
+            "q": 0.939608
+          }
+        ],
+        "log2fc_all": {
+          "CD86": -0.038,
+          "PDL1": 0.006,
+          "PDL2": 0.002,
+          "CD366": 0.049
+        },
+        "q_all": {
+          "CD86": 0.939608,
+          "PDL1": 0.939608,
+          "PDL2": 0.939608,
+          "CD366": 0.939608
+        }
+      },
+      "IRF1": {
+        "n_replicates": 3,
+        "n_cells": 1073,
+        "n_de_fdr05": 0,
+        "null_n_de_median": 0.0,
+        "top_features": [
+          {
+            "feature": "PDL1",
+            "log2fc": -0.207,
+            "q": 0.071087
+          },
+          {
+            "feature": "PDL2",
+            "log2fc": -0.122,
+            "q": 0.071087
+          },
+          {
+            "feature": "CD86",
+            "log2fc": 0.291,
+            "q": 0.071087
+          },
+          {
+            "feature": "CD366",
+            "log2fc": 0.353,
+            "q": 0.071087
+          }
+        ],
+        "log2fc_all": {
+          "CD86": 0.291,
+          "PDL1": -0.207,
+          "PDL2": -0.122,
+          "CD366": 0.353
+        },
+        "q_all": {
+          "CD86": 0.071087,
+          "PDL1": 0.071087,
+          "PDL2": 0.071087,
+          "CD366": 0.071087
+        }
+      },
+      "POU2F2": {
+        "n_replicates": 3,
+        "n_cells": 662,
+        "n_de_fdr05": 0,
+        "null_n_de_median": 0.0,
+        "top_features": [
+          {
+            "feature": "PDL1",
+            "log2fc": 0.055,
+            "q": 0.299
+          },
+          {
+            "feature": "CD86",
+            "log2fc": -0.13,
+            "q": 0.299
+          },
+          {
+            "feature": "PDL2",
+            "log2fc": 0.013,
+            "q": 0.713915
+          },
+          {
+            "feature": "CD366",
+            "log2fc": -0.001,
+            "q": 0.950298
+          }
+        ],
+        "log2fc_all": {
+          "CD86": -0.13,
+          "PDL1": 0.055,
+          "PDL2": 0.013,
+          "CD366": -0.001
+        },
+        "q_all": {
+          "CD86": 0.299,
+          "PDL1": 0.299,
+          "PDL2": 0.713915,
+          "CD366": 0.950298
+        }
+      },
+      "ETV7": {
+        "n_replicates": 3,
+        "n_cells": 841,
+        "n_de_fdr05": 0,
+        "null_n_de_median": 0.0,
+        "top_features": [
+          {
+            "feature": "CD366",
+            "log2fc": 0.044,
+            "q": 0.573866
+          },
+          {
+            "feature": "CD86",
+            "log2fc": -0.043,
+            "q": 0.573866
+          },
+          {
+            "feature": "PDL2",
+            "log2fc": -0.008,
+            "q": 0.573866
+          },
+          {
+            "feature": "PDL1",
+            "log2fc": 0.013,
+            "q": 0.573866
+          }
+        ],
+        "log2fc_all": {
+          "CD86": -0.043,
+          "PDL1": 0.013,
+          "PDL2": -0.008,
+          "CD366": 0.044
+        },
+        "q_all": {
+          "CD86": 0.573866,
+          "PDL1": 0.573866,
+          "PDL2": 0.573866,
+          "CD366": 0.573866
+        }
+      },
+      "IFNGR2": {
+        "n_replicates": 3,
+        "n_cells": 1213,
+        "n_de_fdr05": 4,
+        "null_n_de_median": 0.0,
+        "top_features": [
+          {
+            "feature": "CD86",
+            "log2fc": 0.455,
+            "q": 0.030889
+          },
+          {
+            "feature": "PDL1",
+            "log2fc": -0.545,
+            "q": 0.030889
+          },
+          {
+            "feature": "PDL2",
+            "log2fc": 0.176,
+            "q": 0.030889
+          },
+          {
+            "feature": "CD366",
+            "log2fc": 0.576,
+            "q": 0.030889
+          }
+        ],
+        "log2fc_all": {
+          "CD86": 0.455,
+          "PDL1": -0.545,
+          "PDL2": 0.176,
+          "CD366": 0.576
+        },
+        "q_all": {
+          "CD86": 0.030889,
+          "PDL1": 0.030889,
+          "PDL2": 0.030889,
+          "CD366": 0.030889
+        }
+      },
+      "TNFRSF14": {
+        "n_replicates": 3,
+        "n_cells": 964,
+        "n_de_fdr05": 0,
+        "null_n_de_median": 0.0,
+        "top_features": [
+          {
+            "feature": "CD366",
+            "log2fc": -0.02,
+            "q": 0.803958
+          },
+          {
+            "feature": "CD86",
+            "log2fc": 0.03,
+            "q": 0.803958
+          },
+          {
+            "feature": "PDL1",
+            "log2fc": -0.012,
+            "q": 0.803958
+          },
+          {
+            "feature": "PDL2",
+            "log2fc": -0.008,
+            "q": 0.803958
+          }
+        ],
+        "log2fc_all": {
+          "CD86": 0.03,
+          "PDL1": -0.012,
+          "PDL2": -0.008,
+          "CD366": -0.02
+        },
+        "q_all": {
+          "CD86": 0.803958,
+          "PDL1": 0.803958,
+          "PDL2": 0.803958,
+          "CD366": 0.803958
+        }
+      },
+      "SPI1": {
+        "status": "too few replicates with enough cells",
+        "n_replicates": 1
+      },
+      "MYC": {
+        "n_replicates": 3,
+        "n_cells": 109,
+        "n_de_fdr05": 0,
+        "null_n_de_median": 0.0,
+        "top_features": [
+          {
+            "feature": "PDL1",
+            "log2fc": 0.179,
+            "q": 0.21296
+          },
+          {
+            "feature": "PDL2",
+            "log2fc": -0.226,
+            "q": 0.21296
+          },
+          {
+            "feature": "CD86",
+            "log2fc": -0.314,
+            "q": 0.21296
+          },
+          {
+            "feature": "CD366",
+            "log2fc": -0.015,
+            "q": 0.850329
+          }
+        ],
+        "log2fc_all": {
+          "CD86": -0.314,
+          "PDL1": 0.179,
+          "PDL2": -0.226,
+          "CD366": -0.015
+        },
+        "q_all": {
+          "CD86": 0.21296,
+          "PDL1": 0.21296,
+          "PDL2": 0.21296,
+          "CD366": 0.850329
+        }
+      }
+    },
+    "replicates_used": [
+      "rep1-tx",
+      "rep3-tx",
+      "rep4-tx"
+    ],
+    "n_features_tested": 4
+  },
+  "runtime_s": 2.1
+}

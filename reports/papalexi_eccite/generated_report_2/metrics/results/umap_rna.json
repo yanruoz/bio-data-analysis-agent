@@ -1,0 +1,25 @@
+{
+  "status": "ok",
+  "step_id": "umap_rna",
+  "tool": "umap",
+  "summary": "UMAP of 15000 samples; trustworthiness 0.896 vs 0.788 for the first two PCs",
+  "metrics": {
+    "trustworthiness": {
+      "value": 0.896,
+      "baseline": 0.7877,
+      "baseline_kind": "first two principal components",
+      "n_scored": 5000
+    }
+  },
+  "figures": [
+    "figures/umap_rna__umap.png"
+  ],
+  "details": {
+    "n_points": 15000,
+    "color_by": [
+      "design:condition",
+      "batch:replicate"
+    ]
+  },
+  "runtime_s": 19.6
+}

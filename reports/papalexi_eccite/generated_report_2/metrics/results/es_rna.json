@@ -1,0 +1,370 @@
+{
+  "status": "ok",
+  "step_id": "es_rna",
+  "tool": "effect_size",
+  "summary": "11/25 conditions differ from control (permutation q < 0.05)",
+  "metrics": {
+    "e_distance__STAT2": {
+      "value": 0.8725,
+      "baseline": 0.1769,
+      "baseline_kind": "reference vs itself (random halves)",
+      "q": 0.0113,
+      "n_cells": 661
+    },
+    "e_distance__CAV1": {
+      "value": 0.1263,
+      "baseline": 0.1691,
+      "baseline_kind": "reference vs itself (random halves)",
+      "q": 1.0,
+      "n_cells": 882
+    },
+    "e_distance__STAT1": {
+      "value": 9.0109,
+      "baseline": 0.1522,
+      "baseline_kind": "reference vs itself (random halves)",
+      "q": 0.0113,
+      "n_cells": 444
+    },
+    "e_distance__CD86": {
+      "value": 0.2065,
+      "baseline": 0.1438,
+      "baseline_kind": "reference vs itself (random halves)",
+      "q": 0.7802,
+      "n_cells": 1197
+    },
+    "e_distance__IRF7": {
+      "value": 0.3413,
+      "baseline": 0.2378,
+      "baseline_kind": "reference vs itself (random halves)",
+      "q": 0.1244,
+      "n_cells": 614
+    },
+    "e_distance__ATF2": {
+      "value": 0.1174,
+      "baseline": 0.2538,
+      "baseline_kind": "reference vs itself (random halves)",
+      "q": 1.0,
+      "n_cells": 1102
+    },
+    "e_distance__STAT3": {
+      "value": 0.2213,
+      "baseline": 0.1539,
+      "baseline_kind": "reference vs itself (random halves)",
+      "q": 0.1975,
+      "n_cells": 493
+    },
+    "e_distance__JAK2": {
+      "value": 6.2225,
+      "baseline": 0.1819,
+      "baseline_kind": "reference vs itself (random halves)",
+      "q": 0.0113,
+      "n_cells": 1024
+    },
+    "e_distance__NFKBIA": {
+      "value": 0.2836,
+      "baseline": 0.1893,
+      "baseline_kind": "reference vs itself (random halves)",
+      "q": 0.1244,
+      "n_cells": 787
+    },
+    "e_distance__SMAD4": {
+      "value": 2.9653,
+      "baseline": 0.1483,
+      "baseline_kind": "reference vs itself (random halves)",
+      "q": 0.0113,
+      "n_cells": 659
+    },
+    "e_distance__STAT5A": {
+      "value": 0.2073,
+      "baseline": 0.206,
+      "baseline_kind": "reference vs itself (random halves)",
+      "q": 0.2798,
+      "n_cells": 659
+    },
+    "e_distance__CMTM6": {
+      "value": 0.1557,
+      "baseline": 0.1515,
+      "baseline_kind": "reference vs itself (random halves)",
+      "q": 0.822,
+      "n_cells": 817
+    },
+    "e_distance__IFNGR1": {
+      "value": 5.1649,
+      "baseline": 0.1893,
+      "baseline_kind": "reference vs itself (random halves)",
+      "q": 0.0113,
+      "n_cells": 1341
+    },
+    "e_distance__UBE2L6": {
+      "value": 0.2112,
+      "baseline": 0.2077,
+      "baseline_kind": "reference vs itself (random halves)",
+      "q": 0.2291,
+      "n_cells": 518
+    },
+    "e_distance__PDCD1LG2": {
+      "value": 0.2571,
+      "baseline": 0.1925,
+      "baseline_kind": "reference vs itself (random halves)",
+      "q": 0.77,
+      "n_cells": 617
+    },
+    "e_distance__CUL3": {
+      "value": 1.3844,
+      "baseline": 0.2548,
+      "baseline_kind": "reference vs itself (random halves)",
+      "q": 0.0113,
+      "n_cells": 274
+    },
+    "e_distance__BRD4": {
+      "value": 1.038,
+      "baseline": 0.1598,
+      "baseline_kind": "reference vs itself (random halves)",
+      "q": 0.0113,
+      "n_cells": 341
+    },
+    "e_distance__MARCH8": {
+      "value": 0.2992,
+      "baseline": 0.2516,
+      "baseline_kind": "reference vs itself (random halves)",
+      "q": 0.1244,
+      "n_cells": 1003
+    },
+    "e_distance__IRF1": {
+      "value": 1.1986,
+      "baseline": 0.1879,
+      "baseline_kind": "reference vs itself (random halves)",
+      "q": 0.0113,
+      "n_cells": 1073
+    },
+    "e_distance__POU2F2": {
+      "value": 0.3124,
+      "baseline": 0.1671,
+      "baseline_kind": "reference vs itself (random halves)",
+      "q": 0.141,
+      "n_cells": 662
+    },
+    "e_distance__ETV7": {
+      "value": 0.2571,
+      "baseline": 0.2835,
+      "baseline_kind": "reference vs itself (random halves)",
+      "q": 0.2291,
+      "n_cells": 841
+    },
+    "e_distance__IFNGR2": {
+      "value": 6.1786,
+      "baseline": 0.1855,
+      "baseline_kind": "reference vs itself (random halves)",
+      "q": 0.0113,
+      "n_cells": 1213
+    },
+    "e_distance__TNFRSF14": {
+      "value": 0.2347,
+      "baseline": 0.1819,
+      "baseline_kind": "reference vs itself (random halves)",
+      "q": 0.171,
+      "n_cells": 964
+    },
+    "e_distance__SPI1": {
+      "value": 1.4418,
+      "baseline": 0.7758,
+      "baseline_kind": "reference vs itself (random halves)",
+      "q": 0.0113,
+      "n_cells": 48
+    },
+    "e_distance__MYC": {
+      "value": 1.5803,
+      "baseline": 0.3827,
+      "baseline_kind": "reference vs itself (random halves)",
+      "q": 0.0113,
+      "n_cells": 109
+    }
+  },
+  "figures": [
+    "figures/es_rna__edist.png"
+  ],
+  "details": {
+    "per_condition": {
+      "STAT2": {
+        "n_cells": 661,
+        "e_distance": 0.8725,
+        "p_perm": 0.00498,
+        "reference_self_e_distance": 0.1769,
+        "q": 0.01132
+      },
+      "CAV1": {
+        "n_cells": 882,
+        "e_distance": 0.1263,
+        "p_perm": 0.99005,
+        "reference_self_e_distance": 0.1691,
+        "q": 1.0
+      },
+      "STAT1": {
+        "n_cells": 444,
+        "e_distance": 9.0109,
+        "p_perm": 0.00498,
+        "reference_self_e_distance": 0.1522,
+        "q": 0.01132
+      },
+      "CD86": {
+        "n_cells": 1197,
+        "e_distance": 0.2065,
+        "p_perm": 0.68657,
+        "reference_self_e_distance": 0.1438,
+        "q": 0.78019
+      },
+      "IRF7": {
+        "n_cells": 614,
+        "e_distance": 0.3413,
+        "p_perm": 0.0597,
+        "reference_self_e_distance": 0.2378,
+        "q": 0.12438
+      },
+      "ATF2": {
+        "n_cells": 1102,
+        "e_distance": 0.1174,
+        "p_perm": 1.0,
+        "reference_self_e_distance": 0.2538,
+        "q": 1.0
+      },
+      "STAT3": {
+        "n_cells": 493,
+        "e_distance": 0.2213,
+        "p_perm": 0.13433,
+        "reference_self_e_distance": 0.1539,
+        "q": 0.19754
+      },
+      "JAK2": {
+        "n_cells": 1024,
+        "e_distance": 6.2225,
+        "p_perm": 0.00498,
+        "reference_self_e_distance": 0.1819,
+        "q": 0.01132
+      },
+      "NFKBIA": {
+        "n_cells": 787,
+        "e_distance": 0.2836,
+        "p_perm": 0.06965,
+        "reference_self_e_distance": 0.1893,
+        "q": 0.12438
+      },
+      "SMAD4": {
+        "n_cells": 659,
+        "e_distance": 2.9653,
+        "p_perm": 0.00498,
+        "reference_self_e_distance": 0.1483,
+        "q": 0.01132
+      },
+      "STAT5A": {
+        "n_cells": 659,
+        "e_distance": 0.2073,
+        "p_perm": 0.22388,
+        "reference_self_e_distance": 0.206,
+        "q": 0.27985
+      },
+      "CMTM6": {
+        "n_cells": 817,
+        "e_distance": 0.1557,
+        "p_perm": 0.75622,
+        "reference_self_e_distance": 0.1515,
+        "q": 0.82198
+      },
+      "IFNGR1": {
+        "n_cells": 1341,
+        "e_distance": 5.1649,
+        "p_perm": 0.00498,
+        "reference_self_e_distance": 0.1893,
+        "q": 0.01132
+      },
+      "UBE2L6": {
+        "n_cells": 518,
+        "e_distance": 0.2112,
+        "p_perm": 0.17413,
+        "reference_self_e_distance": 0.2077,
+        "q": 0.22912
+      },
+      "PDCD1LG2": {
+        "n_cells": 617,
+        "e_distance": 0.2571,
+        "p_perm": 0.64677,
+        "reference_self_e_distance": 0.1925,
+        "q": 0.76996
+      },
+      "CUL3": {
+        "n_cells": 274,
+        "e_distance": 1.3844,
+        "p_perm": 0.00498,
+        "reference_self_e_distance": 0.2548,
+        "q": 0.01132
+      },
+      "BRD4": {
+        "n_cells": 341,
+        "e_distance": 1.038,
+        "p_perm": 0.00498,
+        "reference_self_e_distance": 0.1598,
+        "q": 0.01132
+      },
+      "MARCH8": {
+        "n_cells": 1003,
+        "e_distance": 0.2992,
+        "p_perm": 0.06468,
+        "reference_self_e_distance": 0.2516,
+        "q": 0.12438
+      },
+      "IRF1": {
+        "n_cells": 1073,
+        "e_distance": 1.1986,
+        "p_perm": 0.00498,
+        "reference_self_e_distance": 0.1879,
+        "q": 0.01132
+      },
+      "POU2F2": {
+        "n_cells": 662,
+        "e_distance": 0.3124,
+        "p_perm": 0.08458,
+        "reference_self_e_distance": 0.1671,
+        "q": 0.14097
+      },
+      "ETV7": {
+        "n_cells": 841,
+        "e_distance": 0.2571,
+        "p_perm": 0.17413,
+        "reference_self_e_distance": 0.2835,
+        "q": 0.22912
+      },
+      "IFNGR2": {
+        "n_cells": 1213,
+        "e_distance": 6.1786,
+        "p_perm": 0.00498,
+        "reference_self_e_distance": 0.1855,
+        "q": 0.01132
+      },
+      "TNFRSF14": {
+        "n_cells": 964,
+        "e_distance": 0.2347,
+        "p_perm": 0.10945,
+        "reference_self_e_distance": 0.1819,
+        "q": 0.17102
+      },
+      "SPI1": {
+        "n_cells": 48,
+        "e_distance": 1.4418,
+        "p_perm": 0.00498,
+        "reference_self_e_distance": 0.7758,
+        "q": 0.01132
+      },
+      "MYC": {
+        "n_cells": 109,
+        "e_distance": 1.5803,
+        "p_perm": 0.00498,
+        "reference_self_e_distance": 0.3827,
+        "q": 0.01132
+      }
+    },
+    "n_dims": 20,
+    "n_perm": 200,
+    "stratified_by": "batch:replicate",
+    "unit": "cells (effect-size ranking; replicate-level inference comes from pseudobulk tests)"
+  },
+  "runtime_s": 7.2
+}

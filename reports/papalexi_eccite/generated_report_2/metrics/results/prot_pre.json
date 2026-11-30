@@ -1,0 +1,20 @@
+{
+  "status": "ok",
+  "step_id": "prot_pre",
+  "tool": "preprocess",
+  "summary": "protein: log1p -> standardize; 20729 x 4",
+  "metrics": {},
+  "figures": [],
+  "rep": "prot_pre",
+  "details": {
+    "steps": [
+      "log1p",
+      "standardize"
+    ],
+    "shape": [
+      20729,
+      4
+    ]
+  },
+  "runtime_s": 1.5
+}

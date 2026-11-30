@@ -1,0 +1,370 @@
+{
+  "status": "ok",
+  "step_id": "es_prot",
+  "tool": "effect_size",
+  "summary": "10/25 conditions differ from control (permutation q < 0.05)",
+  "metrics": {
+    "e_distance__STAT2": {
+      "value": 0.0251,
+      "baseline": 0.0146,
+      "baseline_kind": "reference vs itself (random halves)",
+      "q": 0.241,
+      "n_cells": 661
+    },
+    "e_distance__CAV1": {
+      "value": 0.0094,
+      "baseline": 0.0083,
+      "baseline_kind": "reference vs itself (random halves)",
+      "q": 0.8756,
+      "n_cells": 882
+    },
+    "e_distance__STAT1": {
+      "value": 0.3662,
+      "baseline": 0.0139,
+      "baseline_kind": "reference vs itself (random halves)",
+      "q": 0.0124,
+      "n_cells": 444
+    },
+    "e_distance__CD86": {
+      "value": 0.1015,
+      "baseline": 0.04,
+      "baseline_kind": "reference vs itself (random halves)",
+      "q": 0.0124,
+      "n_cells": 1197
+    },
+    "e_distance__IRF7": {
+      "value": 0.0254,
+      "baseline": 0.017,
+      "baseline_kind": "reference vs itself (random halves)",
+      "q": 0.5088,
+      "n_cells": 614
+    },
+    "e_distance__ATF2": {
+      "value": 0.0239,
+      "baseline": 0.0142,
+      "baseline_kind": "reference vs itself (random halves)",
+      "q": 0.231,
+      "n_cells": 1102
+    },
+    "e_distance__STAT3": {
+      "value": 0.0107,
+      "baseline": 0.0095,
+      "baseline_kind": "reference vs itself (random halves)",
+      "q": 0.7566,
+      "n_cells": 493
+    },
+    "e_distance__JAK2": {
+      "value": 0.5961,
+      "baseline": 0.0205,
+      "baseline_kind": "reference vs itself (random halves)",
+      "q": 0.0124,
+      "n_cells": 1024
+    },
+    "e_distance__NFKBIA": {
+      "value": 0.0151,
+      "baseline": 0.0213,
+      "baseline_kind": "reference vs itself (random halves)",
+      "q": 0.73,
+      "n_cells": 787
+    },
+    "e_distance__SMAD4": {
+      "value": 0.0428,
+      "baseline": 0.0144,
+      "baseline_kind": "reference vs itself (random halves)",
+      "q": 0.1052,
+      "n_cells": 659
+    },
+    "e_distance__STAT5A": {
+      "value": 0.0161,
+      "baseline": 0.0252,
+      "baseline_kind": "reference vs itself (random halves)",
+      "q": 0.5088,
+      "n_cells": 659
+    },
+    "e_distance__CMTM6": {
+      "value": 0.1068,
+      "baseline": 0.0317,
+      "baseline_kind": "reference vs itself (random halves)",
+      "q": 0.0124,
+      "n_cells": 817
+    },
+    "e_distance__IFNGR1": {
+      "value": 0.3235,
+      "baseline": 0.0295,
+      "baseline_kind": "reference vs itself (random halves)",
+      "q": 0.0124,
+      "n_cells": 1341
+    },
+    "e_distance__UBE2L6": {
+      "value": 0.0217,
+      "baseline": 0.0135,
+      "baseline_kind": "reference vs itself (random halves)",
+      "q": 0.2322,
+      "n_cells": 518
+    },
+    "e_distance__PDCD1LG2": {
+      "value": 0.151,
+      "baseline": 0.0131,
+      "baseline_kind": "reference vs itself (random halves)",
+      "q": 0.0124,
+      "n_cells": 617
+    },
+    "e_distance__CUL3": {
+      "value": 0.0807,
+      "baseline": 0.0135,
+      "baseline_kind": "reference vs itself (random halves)",
+      "q": 0.0124,
+      "n_cells": 274
+    },
+    "e_distance__BRD4": {
+      "value": 0.0696,
+      "baseline": 0.0137,
+      "baseline_kind": "reference vs itself (random halves)",
+      "q": 0.0124,
+      "n_cells": 341
+    },
+    "e_distance__MARCH8": {
+      "value": 0.0205,
+      "baseline": 0.0076,
+      "baseline_kind": "reference vs itself (random halves)",
+      "q": 0.4386,
+      "n_cells": 1003
+    },
+    "e_distance__IRF1": {
+      "value": 0.1126,
+      "baseline": 0.0148,
+      "baseline_kind": "reference vs itself (random halves)",
+      "q": 0.0124,
+      "n_cells": 1073
+    },
+    "e_distance__POU2F2": {
+      "value": 0.0294,
+      "baseline": 0.0229,
+      "baseline_kind": "reference vs itself (random halves)",
+      "q": 0.3386,
+      "n_cells": 662
+    },
+    "e_distance__ETV7": {
+      "value": 0.0457,
+      "baseline": 0.0527,
+      "baseline_kind": "reference vs itself (random halves)",
+      "q": 0.0933,
+      "n_cells": 841
+    },
+    "e_distance__IFNGR2": {
+      "value": 0.5757,
+      "baseline": 0.0178,
+      "baseline_kind": "reference vs itself (random halves)",
+      "q": 0.0124,
+      "n_cells": 1213
+    },
+    "e_distance__TNFRSF14": {
+      "value": 0.0149,
+      "baseline": 0.0188,
+      "baseline_kind": "reference vs itself (random halves)",
+      "q": 0.5088,
+      "n_cells": 964
+    },
+    "e_distance__SPI1": {
+      "value": 0.0885,
+      "baseline": 0.1036,
+      "baseline_kind": "reference vs itself (random halves)",
+      "q": 0.3,
+      "n_cells": 48
+    },
+    "e_distance__MYC": {
+      "value": 0.06,
+      "baseline": 0.0666,
+      "baseline_kind": "reference vs itself (random halves)",
+      "q": 0.0905,
+      "n_cells": 109
+    }
+  },
+  "figures": [
+    "figures/es_prot__edist.png"
+  ],
+  "details": {
+    "per_condition": {
+      "STAT2": {
+        "n_cells": 661,
+        "e_distance": 0.0251,
+        "p_perm": 0.15423,
+        "reference_self_e_distance": 0.0146,
+        "q": 0.24098
+      },
+      "CAV1": {
+        "n_cells": 882,
+        "e_distance": 0.0094,
+        "p_perm": 0.87562,
+        "reference_self_e_distance": 0.0083,
+        "q": 0.87562
+      },
+      "STAT1": {
+        "n_cells": 444,
+        "e_distance": 0.3662,
+        "p_perm": 0.00498,
+        "reference_self_e_distance": 0.0139,
+        "q": 0.01245
+      },
+      "CD86": {
+        "n_cells": 1197,
+        "e_distance": 0.1015,
+        "p_perm": 0.00498,
+        "reference_self_e_distance": 0.04,
+        "q": 0.01245
+      },
+      "IRF7": {
+        "n_cells": 614,
+        "e_distance": 0.0254,
+        "p_perm": 0.42786,
+        "reference_self_e_distance": 0.017,
+        "q": 0.50882
+      },
+      "ATF2": {
+        "n_cells": 1102,
+        "e_distance": 0.0239,
+        "p_perm": 0.12935,
+        "reference_self_e_distance": 0.0142,
+        "q": 0.23098
+      },
+      "STAT3": {
+        "n_cells": 493,
+        "e_distance": 0.0107,
+        "p_perm": 0.72637,
+        "reference_self_e_distance": 0.0095,
+        "q": 0.75664
+      },
+      "JAK2": {
+        "n_cells": 1024,
+        "e_distance": 0.5961,
+        "p_perm": 0.00498,
+        "reference_self_e_distance": 0.0205,
+        "q": 0.01245
+      },
+      "NFKBIA": {
+        "n_cells": 787,
+        "e_distance": 0.0151,
+        "p_perm": 0.67164,
+        "reference_self_e_distance": 0.0213,
+        "q": 0.73004
+      },
+      "SMAD4": {
+        "n_cells": 659,
+        "e_distance": 0.0428,
+        "p_perm": 0.05473,
+        "reference_self_e_distance": 0.0144,
+        "q": 0.10525
+      },
+      "STAT5A": {
+        "n_cells": 659,
+        "e_distance": 0.0161,
+        "p_perm": 0.41791,
+        "reference_self_e_distance": 0.0252,
+        "q": 0.50882
+      },
+      "CMTM6": {
+        "n_cells": 817,
+        "e_distance": 0.1068,
+        "p_perm": 0.00498,
+        "reference_self_e_distance": 0.0317,
+        "q": 0.01245
+      },
+      "IFNGR1": {
+        "n_cells": 1341,
+        "e_distance": 0.3235,
+        "p_perm": 0.00498,
+        "reference_self_e_distance": 0.0295,
+        "q": 0.01245
+      },
+      "UBE2L6": {
+        "n_cells": 518,
+        "e_distance": 0.0217,
+        "p_perm": 0.1393,
+        "reference_self_e_distance": 0.0135,
+        "q": 0.23217
+      },
+      "PDCD1LG2": {
+        "n_cells": 617,
+        "e_distance": 0.151,
+        "p_perm": 0.00498,
+        "reference_self_e_distance": 0.0131,
+        "q": 0.01245
+      },
+      "CUL3": {
+        "n_cells": 274,
+        "e_distance": 0.0807,
+        "p_perm": 0.00498,
+        "reference_self_e_distance": 0.0135,
+        "q": 0.01245
+      },
+      "BRD4": {
+        "n_cells": 341,
+        "e_distance": 0.0696,
+        "p_perm": 0.00498,
+        "reference_self_e_distance": 0.0137,
+        "q": 0.01245
+      },
+      "MARCH8": {
+        "n_cells": 1003,
+        "e_distance": 0.0205,
+        "p_perm": 0.33333,
+        "reference_self_e_distance": 0.0076,
+        "q": 0.43859
+      },
+      "IRF1": {
+        "n_cells": 1073,
+        "e_distance": 0.1126,
+        "p_perm": 0.00498,
+        "reference_self_e_distance": 0.0148,
+        "q": 0.01245
+      },
+      "POU2F2": {
+        "n_cells": 662,
+        "e_distance": 0.0294,
+        "p_perm": 0.24378,
+        "reference_self_e_distance": 0.0229,
+        "q": 0.33858
+      },
+      "ETV7": {
+        "n_cells": 841,
+        "e_distance": 0.0457,
+        "p_perm": 0.04478,
+        "reference_self_e_distance": 0.0527,
+        "q": 0.09329
+      },
+      "IFNGR2": {
+        "n_cells": 1213,
+        "e_distance": 0.5757,
+        "p_perm": 0.00498,
+        "reference_self_e_distance": 0.0178,
+        "q": 0.01245
+      },
+      "TNFRSF14": {
+        "n_cells": 964,
+        "e_distance": 0.0149,
+        "p_perm": 0.44776,
+        "reference_self_e_distance": 0.0188,
+        "q": 0.50882
+      },
+      "SPI1": {
+        "n_cells": 48,
+        "e_distance": 0.0885,
+        "p_perm": 0.20398,
+        "reference_self_e_distance": 0.1036,
+        "q": 0.29997
+      },
+      "MYC": {
+        "n_cells": 109,
+        "e_distance": 0.06,
+        "p_perm": 0.0398,
+        "reference_self_e_distance": 0.0666,
+        "q": 0.09045
+      }
+    },
+    "n_dims": 4,
+    "n_perm": 200,
+    "stratified_by": "batch:replicate",
+    "unit": "cells (effect-size ranking; replicate-level inference comes from pseudobulk tests)"
+  },
+  "runtime_s": 3.7
+}

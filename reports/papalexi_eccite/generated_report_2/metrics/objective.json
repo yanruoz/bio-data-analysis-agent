@@ -1,0 +1,43 @@
+{
+  "objective_text": "Find which CRISPR perturbations change the transcriptome and surface proteins relative to non-targeting controls, separating perturbation effects from replicate and cell-cycle variation.",
+  "interpretation": "The user wants a ranked, evidence-backed list of which of the 25 targeted genes (design:condition, control = non-targeting guides) shift RNA expression and the four measured surface proteins away from control cells, so they can decide which perturbations to follow up. The ranking must not be driven by replicate (batch:replicate, the hashtag) or by cell-cycle phase, so those sources must be measured and accounted for, and the inference unit must be the replicate rather than the cell.",
+  "questions": [
+    {
+      "id": "q1",
+      "text": "How much of the RNA and protein variation is explained by replicate and by cell-cycle phase, compared with perturbation identity, and does removing them change the perturbation signal?",
+      "kind": "variation_sources",
+      "groupings": ["batch:replicate", "design:condition"]
+    },
+    {
+      "id": "q2",
+      "text": "Which targeted genes change the transcriptome relative to non-targeting control cells, with replicate (not cell) as the unit of inference?",
+      "kind": "condition_effect",
+      "groupings": ["design:condition", "batch:replicate"]
+    },
+    {
+      "id": "q3",
+      "text": "Which targeted genes change the four surface proteins relative to non-targeting control cells, with replicate as the unit of inference?",
+      "kind": "condition_effect",
+      "groupings": ["design:condition", "batch:replicate"]
+    },
+    {
+      "id": "q4",
+      "text": "Do the RNA and protein readouts agree on which perturbations have effects?",
+      "kind": "modality_agreement",
+      "groupings": ["design:condition"]
+    }
+  ],
+  "primary_question": "q2",
+  "out_of_scope": [
+    "Whether each guide produced a functional knockout in each cell: knockout status is not recorded, only guide identity, so effects are averages over edited and unedited cells.",
+    "Genome-wide surface protein effects: only four proteins (CD86, PDL1, PDL2, CD366) were measured.",
+    "Effects in unstimulated cells: all analyzable replicates are IFN-gamma treated (rep2-ctrl has 4 cells).",
+    "Per-guide comparisons: the question is asked at the targeted-gene level."
+  ],
+  "success_criteria": [
+    "q1: variance explained by replicate and by cell-cycle scores per modality, against variance explained by perturbation, and the perturbation signal before vs after correction.",
+    "q2: a ranked list of perturbations with pseudobulk (replicate-level) DE gene counts at FDR control, against non-targeting controls, plus per-perturbation shift against a label-permutation null.",
+    "q3: per-perturbation, per-protein effect sizes against controls at replicate level, with a permutation or control-split baseline.",
+    "q4: overlap or rank correlation of perturbations called in RNA and protein, against chance."
+  ]
+}

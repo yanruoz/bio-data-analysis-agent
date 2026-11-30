@@ -1,0 +1,61 @@
+{
+  "status": "ok",
+  "step_id": "rna_pca_ccreg",
+  "tool": "pca",
+  "summary": "PCA 30 components capture 0.229 of variance (permuted-feature baseline 0.046)",
+  "metrics": {
+    "variance_explained": {
+      "value": 0.2292,
+      "baseline": 0.0465,
+      "baseline_kind": "independently permuted features"
+    },
+    "pc1_variance": {
+      "value": 0.0388,
+      "baseline": 0.0016,
+      "baseline_kind": "independently permuted features"
+    },
+    "components_for_90pct": {
+      "value": 120.0,
+      "lower_bound": true
+    }
+  },
+  "figures": [
+    "figures/rna_pca_ccreg__scree.png"
+  ],
+  "rep": "rna_pca_ccreg",
+  "details": {
+    "explained_variance_ratio": [
+      0.0388,
+      0.0285,
+      0.0228,
+      0.018,
+      0.014,
+      0.0121,
+      0.0097,
+      0.0082,
+      0.0077,
+      0.0071,
+      0.0062,
+      0.005,
+      0.0047,
+      0.0042,
+      0.0042,
+      0.0041,
+      0.0035,
+      0.0032,
+      0.0031,
+      0.0029,
+      0.0026,
+      0.0024,
+      0.0024,
+      0.0022,
+      0.0021,
+      0.002,
+      0.0019,
+      0.0019,
+      0.0018,
+      0.0018
+    ]
+  },
+  "runtime_s": 1.7
+}

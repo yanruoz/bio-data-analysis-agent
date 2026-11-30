@@ -1,0 +1,59 @@
+{
+  "status": "ok",
+  "step_id": "xmod",
+  "tool": "crossmodal",
+  "summary": "step:rna_pca vs step:prot_pre: recall@10 0.0121 (chance 0.0024) via CCA (4 components) fitted on train",
+  "metrics": {
+    "recall@1__a_to_b": {
+      "value": 0.0012,
+      "baseline": 0.0002,
+      "baseline_kind": "chance (k / candidates)",
+      "n_candidates": 4146
+    },
+    "recall@10__a_to_b": {
+      "value": 0.0121,
+      "baseline": 0.0024,
+      "baseline_kind": "chance (k / candidates)",
+      "n_candidates": 4146
+    },
+    "median_rank__a_to_b": {
+      "value": 605.5,
+      "baseline": 2073.5,
+      "baseline_kind": "chance (middle rank)"
+    },
+    "recall@1__b_to_a": {
+      "value": 0.0012,
+      "baseline": 0.0002,
+      "baseline_kind": "chance (k / candidates)",
+      "n_candidates": 4146
+    },
+    "recall@10__b_to_a": {
+      "value": 0.0128,
+      "baseline": 0.0024,
+      "baseline_kind": "chance (k / candidates)",
+      "n_candidates": 4146
+    },
+    "median_rank__b_to_a": {
+      "value": 645.0,
+      "baseline": 2073.5,
+      "baseline_kind": "chance (middle rank)"
+    },
+    "label_agreement@10__design:condition": {
+      "value": 0.0752,
+      "baseline": 0.0507,
+      "baseline_kind": "chance (sum of squared label frequencies)",
+      "n": 4146
+    }
+  },
+  "figures": [
+    "figures/xmod__retrieval.png"
+  ],
+  "details": {
+    "a": "step:rna_pca",
+    "b": "step:prot_pre",
+    "comparison": "CCA (4 components) fitted on train",
+    "split": "random 80/20",
+    "n_test": 4146
+  },
+  "runtime_s": 2.8
+}

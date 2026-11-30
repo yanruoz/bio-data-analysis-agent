@@ -1,0 +1,63 @@
+{
+  "status": "ok",
+  "step_id": "cpca_rna",
+  "tool": "cpca",
+  "summary": "cPCA alpha=2: held-out condition kNN macro-F1 0.136 vs 0.106 at alpha=0 (chance 0.042)",
+  "metrics": {
+    "condition_knn_macro_f1_heldout": {
+      "value": 0.1363,
+      "baseline": 0.1057,
+      "baseline_kind": "same score at alpha = 0 (PCA of the foreground)",
+      "chance": 0.0417,
+      "alpha": 2.0,
+      "n_heldout": 9155
+    },
+    "nuisance_r2__batch:replicate": {
+      "value": 0.0094,
+      "baseline": 0.0668,
+      "baseline_kind": "same grouping in PCA of the foreground (alpha = 0)"
+    },
+    "nuisance_r2__step:cc_scores": {
+      "value": 0.0097,
+      "baseline": 0.0692,
+      "baseline_kind": "same grouping in PCA of the foreground (alpha = 0)"
+    }
+  },
+  "figures": [
+    "figures/cpca_rna__cpca.png"
+  ],
+  "rep": "cpca_rna",
+  "details": {
+    "alpha_scores_on_half_A": {
+      "0.0": 0.0938,
+      "0.5": 0.1048,
+      "1.0": 0.1298,
+      "2.0": 0.1399,
+      "5.0": 0.1311,
+      "10.0": 0.1283,
+      "20.0": 0.1281,
+      "50.0": 0.1277
+    },
+    "chosen_alpha": 2.0,
+    "n_foreground_conditions": 24,
+    "excluded_conditions": [
+      "SPI1"
+    ],
+    "nuisance_r2": {
+      "batch:replicate": {
+        "cpca": 0.0094,
+        "pca": 0.0668
+      },
+      "step:cc_scores": {
+        "cpca": 0.0097,
+        "pca": 0.0692
+      }
+    },
+    "top_conditions_in_figure": [
+      "STAT1",
+      "JAK2",
+      "IFNGR2"
+    ]
+  },
+  "runtime_s": 4.3
+}
