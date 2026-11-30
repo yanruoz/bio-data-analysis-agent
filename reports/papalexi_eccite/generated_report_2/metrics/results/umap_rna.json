@@ -17,9 +17,10 @@
   "details": {
     "n_points": 15000,
     "color_by": [
+      "design:condition",
       "batch:replicate",
-      "design:condition"
+      "qc:rna:ncounts"
     ]
   },
-  "runtime_s": 19.8
+  "runtime_s": 22.2
 }

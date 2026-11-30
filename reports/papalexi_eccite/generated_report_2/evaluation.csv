@@ -1,0 +1,131 @@
+step,tool,metric,value,baseline,baseline_kind,exceeds_baseline,alpha,chance,exploratory,lower_bound,n,n_candidates,n_cells,n_groups,n_heldout,n_scored,q
+cc_rna,cell-cycle scoring (rna),phase_fraction__G1,0.809,,,,,,,,,,,,,,
+cc_rna,cell-cycle scoring (rna),phase_fraction__G2M,0.127,,,,,,,,,,,,,,
+cc_rna,cell-cycle scoring (rna),phase_fraction__S,0.064,,,,,,,,,,,,,,
+pca_rna,PCA (rna),variance_explained,0.239,0.0464,independently permuted features,True,,,,,,,,,,,
+pca_rna,PCA (rna),pc1_variance,0.0443,0.0016,independently permuted features,True,,,,,,,,,,,
+pca_rna,PCA (rna),components_for_90pct,120,,,,,,,True,,,,,,,
+var_rna,variance decomposition (rna),r2__design:condition,0.0686,0.0035,95th percentile over 20 label permutations,True,,,,,8000,,,26,,,
+var_rna,variance decomposition (rna),knn_enrichment__design:condition,2.02,1.01,95th percentile over 20 label permutations,True,,,,,,,,,,,
+var_rna,variance decomposition (rna),r2__batch:replicate,0.0513,0.0005,95th percentile over 20 label permutations,True,,,,,8000,,,4,,,
+var_rna,variance decomposition (rna),knn_enrichment__batch:replicate,1.81,1.01,95th percentile over 20 label permutations,True,,,,,,,,,,,
+var_rna,variance decomposition (rna),r2__step:cc_rna,0.0627,0.0004,95th percentile over 20 permutations,True,,,,,8000,,,,,,
+var_rna,variance decomposition (rna),r2__qc:rna:ncounts,0.0458,0.0002,95th percentile over 20 permutations,True,,,,,8000,,,,,,
+var_rna,variance decomposition (rna),r2__qc:rna:percent_mito,0.0361,0.0002,95th percentile over 20 permutations,True,,,,,8000,,,,,,
+pca_rna_ccreg,PCA (rna),variance_explained,0.229,0.0465,independently permuted features,True,,,,,,,,,,,
+pca_rna_ccreg,PCA (rna),pc1_variance,0.0388,0.0016,independently permuted features,True,,,,,,,,,,,
+pca_rna_ccreg,PCA (rna),components_for_90pct,120,,,,,,,True,,,,,,,
+var_rna_ccreg,variance decomposition (rna),r2__design:condition,0.0656,0.0034,95th percentile over 20 label permutations,True,,,,,8000,,,26,,,
+var_rna_ccreg,variance decomposition (rna),knn_enrichment__design:condition,2.03,1.02,95th percentile over 20 label permutations,True,,,,,,,,,,,
+var_rna_ccreg,variance decomposition (rna),r2__batch:replicate,0.054,0.0005,95th percentile over 20 label permutations,True,,,,,8000,,,4,,,
+var_rna_ccreg,variance decomposition (rna),knn_enrichment__batch:replicate,1.81,1.01,95th percentile over 20 label permutations,True,,,,,,,,,,,
+var_rna_ccreg,variance decomposition (rna),r2__step:cc_rna,0.0002,0.0003,95th percentile over 20 permutations,False,,,,,8000,,,,,,
+es_rna,energy-distance effect size (rna),e_distance__STAT2,0.939,0.178,reference vs itself (random halves),True,,,,,,,661,,,,0.0113
+es_rna,energy-distance effect size (rna),e_distance__CAV1,0.123,0.172,reference vs itself (random halves),False,,,,,,,882,,,,1
+es_rna,energy-distance effect size (rna),e_distance__STAT1,7.67,0.147,reference vs itself (random halves),True,,,,,,,444,,,,0.0113
+es_rna,energy-distance effect size (rna),e_distance__CD86,0.213,0.142,reference vs itself (random halves),True,,,,,,,1197,,,,0.762
+es_rna,energy-distance effect size (rna),e_distance__IRF7,0.332,0.236,reference vs itself (random halves),True,,,,,,,614,,,,0.116
+es_rna,energy-distance effect size (rna),e_distance__ATF2,0.12,0.258,reference vs itself (random halves),False,,,,,,,1102,,,,1
+es_rna,energy-distance effect size (rna),e_distance__STAT3,0.198,0.154,reference vs itself (random halves),True,,,,,,,493,,,,0.28
+es_rna,energy-distance effect size (rna),e_distance__JAK2,5.75,0.204,reference vs itself (random halves),True,,,,,,,1024,,,,0.0113
+es_rna,energy-distance effect size (rna),e_distance__NFKBIA,0.294,0.178,reference vs itself (random halves),True,,,,,,,787,,,,0.0861
+es_rna,energy-distance effect size (rna),e_distance__SMAD4,2.72,0.143,reference vs itself (random halves),True,,,,,,,659,,,,0.0113
+es_rna,energy-distance effect size (rna),e_distance__STAT5A,0.208,0.214,reference vs itself (random halves),False,,,,,,,659,,,,0.249
+es_rna,energy-distance effect size (rna),e_distance__CMTM6,0.159,0.147,reference vs itself (random halves),True,,,,,,,817,,,,0.762
+es_rna,energy-distance effect size (rna),e_distance__IFNGR1,5.07,0.175,reference vs itself (random halves),True,,,,,,,1341,,,,0.0113
+es_rna,energy-distance effect size (rna),e_distance__UBE2L6,0.211,0.184,reference vs itself (random halves),True,,,,,,,518,,,,0.22
+es_rna,energy-distance effect size (rna),e_distance__PDCD1LG2,0.248,0.194,reference vs itself (random halves),True,,,,,,,617,,,,0.762
+es_rna,energy-distance effect size (rna),e_distance__CUL3,1.34,0.268,reference vs itself (random halves),True,,,,,,,274,,,,0.0113
+es_rna,energy-distance effect size (rna),e_distance__BRD4,1.09,0.166,reference vs itself (random halves),True,,,,,,,341,,,,0.0113
+es_rna,energy-distance effect size (rna),e_distance__MARCH8,0.313,0.223,reference vs itself (random halves),True,,,,,,,1003,,,,0.0518
+es_rna,energy-distance effect size (rna),e_distance__IRF1,1.29,0.191,reference vs itself (random halves),True,,,,,,,1073,,,,0.0113
+es_rna,energy-distance effect size (rna),e_distance__POU2F2,0.316,0.171,reference vs itself (random halves),True,,,,,,,662,,,,0.116
+es_rna,energy-distance effect size (rna),e_distance__ETV7,0.26,0.272,reference vs itself (random halves),False,,,,,,,841,,,,0.249
+es_rna,energy-distance effect size (rna),e_distance__IFNGR2,5.74,0.174,reference vs itself (random halves),True,,,,,,,1213,,,,0.0113
+es_rna,energy-distance effect size (rna),e_distance__TNFRSF14,0.231,0.181,reference vs itself (random halves),True,,,,,,,964,,,,0.179
+es_rna,energy-distance effect size (rna),e_distance__SPI1,1.59,0.777,reference vs itself (random halves),True,,,,,,,48,,,,0.0113
+es_rna,energy-distance effect size (rna),e_distance__MYC,1.62,0.384,reference vs itself (random halves),True,,,,,,,109,,,,0.0113
+de_rna,pseudobulk differential test (rna),n_de__STAT2,0,0,median over within-replicate sign flips,False,,,False,,,,,,,,
+de_rna,pseudobulk differential test (rna),on_target_log2fc__STAT2,-0.863,0,no change,False,,,,,,,,,,,0.626
+de_rna,pseudobulk differential test (rna),n_de__CAV1,0,0,median over within-replicate sign flips,False,,,False,,,,,,,,
+de_rna,pseudobulk differential test (rna),on_target_log2fc__CAV1,-0.236,0,no change,False,,,,,,,,,,,0.96
+de_rna,pseudobulk differential test (rna),n_de__STAT1,886,0,median over within-replicate sign flips,True,,,False,,,,,,,,
+de_rna,pseudobulk differential test (rna),on_target_log2fc__STAT1,-2.28,0,no change,False,,,,,,,,,,,0.023
+de_rna,pseudobulk differential test (rna),n_de__CD86,0,0,median over within-replicate sign flips,False,,,False,,,,,,,,
+de_rna,pseudobulk differential test (rna),on_target_log2fc__CD86,-0.112,0,no change,False,,,,,,,,,,,0.995
+de_rna,pseudobulk differential test (rna),n_de__IRF7,0,0,median over within-replicate sign flips,False,,,False,,,,,,,,
+de_rna,pseudobulk differential test (rna),on_target_log2fc__IRF7,-0.14,0,no change,False,,,,,,,,,,,0.978
+de_rna,pseudobulk differential test (rna),n_de__ATF2,0,0,median over within-replicate sign flips,False,,,False,,,,,,,,
+de_rna,pseudobulk differential test (rna),on_target_log2fc__ATF2,-0.118,0,no change,False,,,,,,,,,,,0.993
+de_rna,pseudobulk differential test (rna),n_de__STAT3,0,0,median over within-replicate sign flips,False,,,False,,,,,,,,
+de_rna,pseudobulk differential test (rna),on_target_log2fc__STAT3,-0.528,0,no change,False,,,,,,,,,,,0.876
+de_rna,pseudobulk differential test (rna),n_de__JAK2,2.37e+03,0,median over within-replicate sign flips,True,,,False,,,,,,,,
+de_rna,pseudobulk differential test (rna),on_target_log2fc__JAK2,-2.04,0,no change,False,,,,,,,,,,,0.0086
+de_rna,pseudobulk differential test (rna),n_de__NFKBIA,0,0,median over within-replicate sign flips,False,,,False,,,,,,,,
+de_rna,pseudobulk differential test (rna),on_target_log2fc__NFKBIA,-0.651,0,no change,False,,,,,,,,,,,0.897
+de_rna,pseudobulk differential test (rna),n_de__SMAD4,1.02e+03,0,median over within-replicate sign flips,True,,,False,,,,,,,,
+de_rna,pseudobulk differential test (rna),on_target_log2fc__SMAD4,-0.718,0,no change,False,,,,,,,,,,,0.0443
+de_rna,pseudobulk differential test (rna),n_de__STAT5A,0,0,median over within-replicate sign flips,False,,,False,,,,,,,,
+de_rna,pseudobulk differential test (rna),on_target_log2fc__STAT5A,-0.439,0,no change,False,,,,,,,,,,,0.941
+de_rna,pseudobulk differential test (rna),n_de__CMTM6,0,0,median over within-replicate sign flips,False,,,False,,,,,,,,
+de_rna,pseudobulk differential test (rna),on_target_log2fc__CMTM6,-0.608,0,no change,False,,,,,,,,,,,0.793
+de_rna,pseudobulk differential test (rna),n_de__IFNGR1,1.71e+03,0,median over within-replicate sign flips,True,,,False,,,,,,,,
+de_rna,pseudobulk differential test (rna),on_target_log2fc__IFNGR1,-0.015,0,no change,False,,,,,,,,,,,0.93
+de_rna,pseudobulk differential test (rna),n_de__UBE2L6,0,0,median over within-replicate sign flips,False,,,False,,,,,,,,
+de_rna,pseudobulk differential test (rna),on_target_log2fc__UBE2L6,-0.458,0,no change,False,,,,,,,,,,,0.9
+de_rna,pseudobulk differential test (rna),n_de__PDCD1LG2,0,0,median over within-replicate sign flips,False,,,False,,,,,,,,
+de_rna,pseudobulk differential test (rna),on_target_log2fc__PDCD1LG2,-0.044,0,no change,False,,,,,,,,,,,0.99
+de_rna,pseudobulk differential test (rna),n_de__CUL3,0,0,median over within-replicate sign flips,False,,,False,,,,,,,,
+de_rna,pseudobulk differential test (rna),on_target_log2fc__CUL3,-0.667,0,no change,False,,,,,,,,,,,0.332
+de_rna,pseudobulk differential test (rna),n_de__BRD4,0,0,median over within-replicate sign flips,False,,,False,,,,,,,,
+de_rna,pseudobulk differential test (rna),on_target_log2fc__BRD4,-0.709,0,no change,False,,,,,,,,,,,0.347
+de_rna,pseudobulk differential test (rna),n_de__MARCH8,0,0,median over within-replicate sign flips,False,,,False,,,,,,,,
+de_rna,pseudobulk differential test (rna),on_target_log2fc__MARCH8,0.335,0,no change,True,,,,,,,,,,,0.966
+de_rna,pseudobulk differential test (rna),n_de__IRF1,3,0,median over within-replicate sign flips,True,,,False,,,,,,,,
+de_rna,pseudobulk differential test (rna),on_target_log2fc__IRF1,-0.226,0,no change,False,,,,,,,,,,,0.275
+de_rna,pseudobulk differential test (rna),n_de__POU2F2,0,0,median over within-replicate sign flips,False,,,False,,,,,,,,
+de_rna,pseudobulk differential test (rna),on_target_log2fc__POU2F2,-0.221,0,no change,False,,,,,,,,,,,0.973
+de_rna,pseudobulk differential test (rna),n_de__ETV7,0,0,median over within-replicate sign flips,False,,,False,,,,,,,,
+de_rna,pseudobulk differential test (rna),on_target_log2fc__ETV7,-0.243,0,no change,False,,,,,,,,,,,0.835
+de_rna,pseudobulk differential test (rna),n_de__IFNGR2,2.25e+03,0,median over within-replicate sign flips,True,,,False,,,,,,,,
+de_rna,pseudobulk differential test (rna),on_target_log2fc__IFNGR2,-0.607,0,no change,False,,,,,,,,,,,0.0242
+de_rna,pseudobulk differential test (rna),n_de__TNFRSF14,0,0,median over within-replicate sign flips,False,,,False,,,,,,,,
+de_rna,pseudobulk differential test (rna),on_target_log2fc__TNFRSF14,-0.446,0,no change,False,,,,,,,,,,,0.882
+de_rna,pseudobulk differential test (rna),n_de__MYC,0,0,median over within-replicate sign flips,False,,,False,,,,,,,,
+de_rna,pseudobulk differential test (rna),on_target_log2fc__MYC,0.257,0,no change,True,,,,,,,,,,,0.814
+de_protein,pseudobulk differential test (protein),n_de__STAT2,0,0,median over within-replicate sign flips,False,,,False,,,,,,,,
+de_protein,pseudobulk differential test (protein),n_de__CAV1,0,0,median over within-replicate sign flips,False,,,False,,,,,,,,
+de_protein,pseudobulk differential test (protein),n_de__STAT1,3,0,median over within-replicate sign flips,True,,,False,,,,,,,,
+de_protein,pseudobulk differential test (protein),n_de__CD86,0,0,median over within-replicate sign flips,False,,,False,,,,,,,,
+de_protein,pseudobulk differential test (protein),on_target_log2fc__CD86,-0.836,0,no change,False,,,,,,,,,,,0.128
+de_protein,pseudobulk differential test (protein),n_de__IRF7,0,0,median over within-replicate sign flips,False,,,False,,,,,,,,
+de_protein,pseudobulk differential test (protein),n_de__ATF2,0,0,median over within-replicate sign flips,False,,,False,,,,,,,,
+de_protein,pseudobulk differential test (protein),n_de__STAT3,0,0,median over within-replicate sign flips,False,,,False,,,,,,,,
+de_protein,pseudobulk differential test (protein),n_de__JAK2,3,0,median over within-replicate sign flips,True,,,False,,,,,,,,
+de_protein,pseudobulk differential test (protein),n_de__NFKBIA,0,0,median over within-replicate sign flips,False,,,False,,,,,,,,
+de_protein,pseudobulk differential test (protein),n_de__SMAD4,1,0,median over within-replicate sign flips,True,,,False,,,,,,,,
+de_protein,pseudobulk differential test (protein),n_de__STAT5A,0,0,median over within-replicate sign flips,False,,,False,,,,,,,,
+de_protein,pseudobulk differential test (protein),n_de__CMTM6,0,0,median over within-replicate sign flips,False,,,False,,,,,,,,
+de_protein,pseudobulk differential test (protein),n_de__IFNGR1,0,0,median over within-replicate sign flips,False,,,False,,,,,,,,
+de_protein,pseudobulk differential test (protein),n_de__UBE2L6,0,0,median over within-replicate sign flips,False,,,False,,,,,,,,
+de_protein,pseudobulk differential test (protein),n_de__PDCD1LG2,1,0,median over within-replicate sign flips,True,,,False,,,,,,,,
+de_protein,pseudobulk differential test (protein),n_de__CUL3,0,0,median over within-replicate sign flips,False,,,False,,,,,,,,
+de_protein,pseudobulk differential test (protein),n_de__BRD4,0,0,median over within-replicate sign flips,False,,,False,,,,,,,,
+de_protein,pseudobulk differential test (protein),n_de__MARCH8,1,0,median over within-replicate sign flips,True,,,False,,,,,,,,
+de_protein,pseudobulk differential test (protein),n_de__IRF1,2,0,median over within-replicate sign flips,True,,,False,,,,,,,,
+de_protein,pseudobulk differential test (protein),n_de__POU2F2,0,0,median over within-replicate sign flips,False,,,False,,,,,,,,
+de_protein,pseudobulk differential test (protein),n_de__ETV7,1,0,median over within-replicate sign flips,True,,,False,,,,,,,,
+de_protein,pseudobulk differential test (protein),n_de__IFNGR2,3,0,median over within-replicate sign flips,True,,,False,,,,,,,,
+de_protein,pseudobulk differential test (protein),n_de__TNFRSF14,0,0,median over within-replicate sign flips,False,,,False,,,,,,,,
+de_protein,pseudobulk differential test (protein),n_de__MYC,0,0,median over within-replicate sign flips,False,,,False,,,,,,,,
+cpca_rna,contrastive PCA (rna),condition_knn_macro_f1_heldout,0.136,0.106,same score at alpha = 0 (PCA of the foreground),True,2,0.0417,,,,,,,9155,,
+cpca_rna,contrastive PCA (rna),nuisance_r2__batch:replicate,0.0094,0.0668,same grouping in PCA of the foreground (alpha = 0),False,,,,,,,,,,,
+cpca_rna,contrastive PCA (rna),nuisance_r2__step:cc_rna,0.0097,0.0692,same grouping in PCA of the foreground (alpha = 0),False,,,,,,,,,,,
+xmod,cross-modal agreement (rna + protein),recall@1__a_to_b,0.0019,0.0002,chance (k / candidates),True,,,,,,4146,,,,,
+xmod,cross-modal agreement (rna + protein),recall@10__a_to_b,0.013,0.0024,chance (k / candidates),True,,,,,,4146,,,,,
+xmod,cross-modal agreement (rna + protein),median_rank__a_to_b,644,2.07e+03,chance (middle rank),False,,,,,,,,,,,
+xmod,cross-modal agreement (rna + protein),recall@1__b_to_a,0.0024,0.0002,chance (k / candidates),True,,,,,,4146,,,,,
+xmod,cross-modal agreement (rna + protein),recall@10__b_to_a,0.0116,0.0024,chance (k / candidates),True,,,,,,4146,,,,,
+xmod,cross-modal agreement (rna + protein),median_rank__b_to_a,674,2.07e+03,chance (middle rank),False,,,,,,,,,,,
+xmod,cross-modal agreement (rna + protein),label_agreement@10__design:condition,0.0694,0.0507,chance (sum of squared label frequencies),True,,,,,4146,,,,,,
+umap_rna,UMAP picture (rna),trustworthiness,0.896,0.788,first two principal components,True,,,,,,,,,,5000,

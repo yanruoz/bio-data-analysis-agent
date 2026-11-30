@@ -1,0 +1,50 @@
+[
+  {
+    "finding_title": "The caption-vs-image probe gap does not measure text leakage",
+    "severity": "high",
+    "change": "Accepted. No keyword or bag-of-words caption tool is on the menu, so nothing could be re-run. The frozen caption probe result is now presented as showing the text encoder does not expose the label word, not that captions are safe.",
+    "effect_on_final": "Leakage is reported as unmeasured by a model, with the label-mention fraction as the only direct evidence. Stated in Limitations and Recommendations."
+  },
+  {
+    "finding_title": "Headline learnability comes from an encoder likely pretrained on these figures",
+    "severity": "medium",
+    "change": "The summary now quotes the caption-free DINOv2 logistic scores as the image-only headline, and the results report the BiomedCLIP-versus-DINOv2 gaps per classifier.",
+    "effect_on_final": "Headline macro-F1 lowered to the DINOv2 values. Pretraining overlap stated in Limitations."
+  },
+  {
+    "finding_title": "Breast and PET F1 rest on a few test images",
+    "severity": "medium",
+    "change": "No re-run, because the probe tool does not report per-class test counts. Breast and PET per-class scores are described as not estimable.",
+    "effect_on_final": "Stated in Limitations. Breast excluded from any claim about learnable regions."
+  },
+  {
+    "finding_title": "Colour-mode and size shortcut never measured",
+    "severity": "medium",
+    "change": "No tool on the menu cross-tabulates image metadata against a label, so this was not run. The challenge text claiming it cannot be tested is superseded by the report.",
+    "effect_on_final": "Stated in Limitations and Recommendations as an untested shortcut."
+  },
+  {
+    "finding_title": "Clustering test of body region is unfair; k=4 below the class count",
+    "severity": "medium",
+    "change": "The bounded fix: clustering re-run with k fixed at 6 and compared with modality only.",
+    "effect_on_final": "Modality ARI is now 0.518 (NMI 0.6) against permutation values near 0.001. Clustering is no longer used as evidence about body region."
+  },
+  {
+    "finding_title": "Variation reasons contradicted; R² ranking mixes subsets",
+    "severity": "low",
+    "change": "The plan reason was corrected to say the tool caps rows at 8000. The results state that modality and body-region R² come from different subsets and are not a ranking.",
+    "effect_on_final": "The variation answer now reads: modality dominates over the collection, body region dominates within X-rays."
+  },
+  {
+    "finding_title": "Cross-modal label agreement is not independent of code extraction",
+    "severity": "low",
+    "change": "No re-run. Label reliability now rests mainly on the caption-free cluster agreement.",
+    "effect_on_final": "Stated in Limitations."
+  },
+  {
+    "finding_title": "Split shift is small but above baseline",
+    "severity": "low",
+    "change": "The split is now described as detectable but negligible, with its R² beside the labels'.",
+    "effect_on_final": "No change to the conclusion. Missing article identifiers stated in Limitations."
+  }
+]

@@ -37,6 +37,9 @@ def readable_ref(ctx, ref):
     """Plot label for a grouping or step reference: 'design:condition' -> 'condition',
     'step:<id>' -> the step's tool label and modality from plan.json (ids stay out of figures)."""
     ref = str(ref)
+    if ref.startswith("qc:") and ref.count(":") >= 2:
+        _, mod, col = ref.split(":", 2)
+        return f"{col.replace('_', ' ')} ({mod})"
     if not ref.startswith("step:"):
         return ref.split(":", 1)[-1].replace("_", " ")
     try:

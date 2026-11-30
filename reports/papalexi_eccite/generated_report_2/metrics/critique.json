@@ -1,72 +1,86 @@
 {
-  "summary": "The replicate-level pseudobulk DE (de_rna, de_prot) is sound and gives a consistent core of strong perturbations (JAK2, IFNGR2, IFNGR1, SMAD4, STAT1). The rest of the run is not ready to support conclusions. q4 has no perturbation-level agreement metric. The 'which perturbations differ' counts from effect_size (11/25 for RNA and for protein) are cell-level permutation q-values, and they disagree with the replicate-level tests (6/24 RNA, 8/24 protein). The protein energy distances use the panel-total normalization that the plan itself says creates compositional artifacts.",
+  "summary": "The primary q1 deliverable is sound. RNA DE uses pseudobulk tests across 3 replicates (rep1-tx, rep3-tx, rep4-tx), with clear hits for JAK2, IFNGR2, IFNGR1, SMAD4 and STAT1, and replicate is not confounded with condition (Cramer's V 0.073). The most important problem is that the energy-distance step treats cells as independent and reports '11/25 conditions differ from control (permutation q < 0.05)'. Five of those 11 (STAT2, CUL3, BRD4, MYC, SPI1) have no replicate-level support. Separately, the modality-agreement answer (q4) has no metric of its own and would misread underpowered protein nulls, such as IFNGR1 PDL1 log2fc -1.228 at q 0.172283, as 'RNA only'.",
   "readiness": "not_ready",
   "checked": [
-    "1 Questions answered: matched q1-q4 in objective.json against metrics in metrics/summary.json and their baselines (de_rna n_de, es_rna e_distance, de_prot n_de/log2fc_all, var_rna/var_prot r2, es_rna vs es_rna_cc, xmodal recall/label_agreement).",
-    "2 Challenge coverage: traced each of the 9 challenges in challenges.json to plan.json steps and their results (batch_effect, cell_cycle_variation, weak_condition_signal, multimodal_paired, targeted_panel, sparse_counts, high_dimensional, class_imbalance, low_modality_agreement, other:tiny_replicate_groups).",
-    "3 Pseudoreplication: batch:replicate has 5 groups (3 usable). de_rna and de_prot are pseudobulk paired over rep1-tx/rep3-tx/rep4-tx. es_rna, es_rna_cc and es_prot report per-condition permutation q-values with unit 'cells'. Checked per-condition n_replicates (SPI1 = 1).",
-    "4 Baselines and spread: compared e_distance values with the reference-vs-itself baselines, n_de with the sign-flip median null, on_target exceeds_baseline flags, the cpca macro-F1 gap, and xmodal label agreement against chance. No sd_over_splits or bootstrap spread is reported anywhere.",
-    "5 Confounding: design.batch_confounding_cramers_v (0.073 replicate, 0.049 hto), variation R2 for replicate (0.0513) vs condition (0.0686), and how replicates are distributed for small groups (SPI1 in 1 replicate).",
-    "6 Leakage: labels come from the guide identity (perturbation column with guide suffix stripped). No encoder, no captions, constant metadata columns are excluded. PCA and HVG selection are unsupervised, and the cpca/xmodal scores are on held-out cells. No leakage found.",
-    "7 Small groups: SPI1 (48 cells) and MYC (109) in es_rna/es_prot, SPI1 dropped from de_rna/de_prot/cpca_rna, imbalance_ratio 49.71.",
-    "8 Reasons: read every reason in plan.json and every why_it_matters in challenges.json against the results (prot_prep normalization, es_prot 'same scale', es_rna 'keeps SPI1', de_rna min_cells)."
+    "1 Questions: mapped q1 to de_rna n_de__* and es_rna e_distance__*, q2 to de_protein n_de__* and log2fc_all/q_all in results, q3 to var_rna/var_rna_ccreg r2__* with permutation q95 baselines and cpca_rna, and q4 to xmod plus a cross-reading of de_rna and de_protein. No summary.json metric answers q4 at the perturbation level.",
+    "2 Challenges: traced all 9 challenges in challenges.json to plan steps. Checked whether cell_cycle_variation reaches the de_rna counts test (it does not) and whether batch_effect handling (pseudobulk, replicate-stratified permutation) is what the significance claims rest on.",
+    "3 Pseudoreplication: batch:replicate has 5 groups. de_rna and de_protein are pseudobulk paired tests over 3 replicates (n_replicates 3, SPI1 n_replicates 1 and skipped). es_rna q-values are cell-level ('unit': 'cells'). var_rna R2 values are cell-level but descriptive.",
+    "4 Baselines and spread: compared n_de against 'median over within-replicate sign flips' (0.0 everywhere), the on_target exceeds_baseline flags against their q values, protein nulls against effect sizes of significant proteins, condition vs cell-cycle vs replicate R2 excess over permutation q95, cPCA macro-F1 0.1363 vs 0.1057, and xmod label_agreement 0.0694 vs 0.0507.",
+    "5 Confounding: design.batch_confounding_cramers_v 0.073 (replicate) and 0.049 (hto_barcode). Every tested condition has n_replicates 3. Depth (r2 0.0458) and percent_mito (r2 0.0361) are comparable to replicate, but nothing tests their association with condition.",
+    "6 Leakage: labels come from the guide column (DATA_DESCRIPTION extract regex). No encoders or text. Measured proteins (CD86, PDL1, PDL2) overlap with targets (CD86, PDCD1LG2), which makes them on-target readouts, not leakage. No issue found.",
+    "7 Small groups: SPI1 (48 cells) is excluded from de_rna, de_protein and cpca_rna but called significant in es_rna. MYC (109 cells) is significant in es_rna but has n_de 0. Checked whether n_de tracks group size.",
+    "8 Reasons: read every reason in plan.json (14 steps, 3 not_used) and every why_it_matters in challenges.json, and checked each against results (e.g. the cpca SPI1 exclusion is confirmed, the 'rep1, rep3 and rep4 each contain both' claim is confirmed by n_replicates 3, and the var_rna_ccreg reason is checked against what the regression guarantees by construction)."
   ],
   "findings": [
     {
-      "check": "1 Do the results answer the questions",
-      "severity": "high",
-      "title": "q4 (RNA vs protein agreement on which perturbations act) has no perturbation-level metric.",
-      "finding": "The q4 success criterion asks for 'agreement (rank correlation or overlap) between the RNA and protein lists of affected perturbations, compared with chance'. metrics/summary.json has no such metric. The only q4 metrics are cell-level CCA retrieval from xmodal: recall@10__a_to_b 0.013 vs chance 0.0024, and label_agreement@10__design:condition 0.0779 vs chance 0.0507. challenges.json (low_modality_agreement) states that cell-level agreement 'does not imply the modalities disagree on perturbation effects' and that agreement 'must be measured at the perturbation level'. The per-perturbation lists do exist (de_rna 6/24, de_prot 8/24, es_rna 11/25, es_prot 11/25) and visibly disagree. For example, IFNGR1 has 1707 RNA DE genes but n_de 0 in protein (PDL1 log2fc -1.228, q 0.172283). PDCD1LG2, MARCH8 and ETV7 have protein n_de 1 but RNA n_de 0. These lists were never compared against a chance baseline.",
-      "suggested_fix": "Add a perturbation-level comparison step: Spearman correlation of es_rna and es_prot e_distance across the 24 shared conditions, plus overlap (Jaccard) of the de_rna and de_prot significant sets. Compare both with a permutation null over condition labels."
-    },
-    {
       "check": "3 Pseudoreplication",
       "severity": "high",
-      "title": "The effect_size 'differs from control' counts are cell-level q-values on replicated data, and they disagree with the pseudobulk tests.",
-      "finding": "es_rna, es_rna_cc and es_prot each report '11/25 conditions differ from control (permutation q < 0.05)' (run_log.json). The results state details.unit = 'cells (effect-size ranking; replicate-level inference comes from pseudobulk tests)'. Permuting labels within replicates still treats cells as exchangeable and ignores replicate-to-replicate variation in the perturbation effect. All 11 significant conditions sit at the permutation floor (p_perm 0.00498 = 1/201, q 0.0113). In RNA, es_rna calls STAT2 (q 0.0113), CUL3 (q 0.0113), BRD4 (q 0.0113), SPI1 and MYC significant, while de_rna gives them n_de 0 (STAT2 top q 0.134359, CUL3 0.220285, BRD4 0.346593, MYC 0.270983). In protein, es_prot calls CD86, CMTM6, CUL3, BRD4 and MYC significant (q 0.0113), while de_prot gives each n_de 0. The objective requires 'the replicate (not the cell) as the unit of inference', so any statement that 11 perturbations change the transcriptome or protein relies on cell-level inference.",
-      "suggested_fix": "Report es_* q-values only as an exploratory ranking. Base all 'which perturbations change X' claims on de_rna/de_prot, or compute e-distance per replicate and test the replicate-level values. Explicitly list the conditions significant in effect_size but not in pseudobulk."
+      "title": "es_rna reports cell-level permutation significance on replicated data, and 5 of its 11 'hits' have no pseudobulk support.",
+      "finding": "results/es_rna.json summary: '11/25 conditions differ from control (permutation q < 0.05)', with details.unit 'cells (effect-size ranking; replicate-level inference comes from pseudobulk tests)'. summary.json carries these q values (e.g. es_rna.e_distance__STAT2 q 0.0113, CUL3 q 0.0113, BRD4 q 0.0113, MYC q 0.0113, SPI1 q 0.0113). Permuting within replicate controls for replicate composition but still treats cells as exchangeable, so it ignores replicate-to-replicate variation in the effect. In the replicate-level test those same perturbations give de_rna n_de 0 (STAT2, CUL3, BRD4, MYC). SPI1 could not be tested at all ('too few replicates with enough cells', n_replicates 1), so its q 0.0113 rests on cells from essentially one replicate. Every significant condition also sits at the permutation floor (p_perm 0.00498 = 1/201), so q cannot rank the top 11. The objective explicitly asks for 'replicates as the unit of inference'.",
+      "suggested_fix": "Treat es_rna as a descriptive effect-size ranking only: drop its q and exceeds_baseline from the significance claims, or replace it with a replicate-level test (e.g. e-distance computed per replicate and tested across the 3 replicates). Report STAT2, CUL3, BRD4, MYC and SPI1 as 'cell-level shift, not replicate-supported'."
     },
     {
-      "check": "2 Challenge coverage",
+      "check": "4 Baselines and spread",
       "severity": "high",
-      "title": "Protein effect sizes and variation use panel-total normalization, the compositional artifact the plan says to avoid.",
-      "finding": "challenges.json targeted_panel says 'a small-panel normalization must avoid compositional artifacts across 4 features'. The de_prot reason says 'dividing by the panel total would turn a PD-L1 drop into apparent rises of the other three'. However, prot_prep (results/prot_prep.json) applied 'normalize_total_1e4+log1p' -> 'standardize'. es_prot, var_prot and xmodal all consume step:prot_prep. So the protein e-distances that feed q2 and q4 (for example CMTM6 0.221, q 0.0113, whose only pseudobulk signal is PDL1 log2fc -0.655, q 0.097475) and var_prot r2__design:condition 0.1099 are computed in the artifact-prone space. Only de_prot used per_cell_mean.",
-      "suggested_fix": "Rebuild prot_prep without per-cell total normalization (log1p of raw ADT, or the same per_cell_mean/CLR choice used in de_prot), then rerun es_prot, var_prot and xmodal on it."
+      "title": "Protein nulls are underpowered and would make RNA-vs-protein agreement verdicts wrong (IFNGR1, CMTM6).",
+      "finding": "results/de_protein.json: IFNGR1 has PDL1 log2fc -1.228 and PDL2 -0.498 (q 0.172283 for both) and n_de 0. That effect is as large as JAK2 (PDL1 -1.306, q 0.028229) and IFNGR2 (PDL1 -1.195, q 0.025276), both called significant. Meanwhile de_rna gives IFNGR1 1707 DE genes. CMTM6 PDL1 log2fc -0.655 has q 0.097475. With 3 paired replicates (df 2), these nulls fall within the test's spread. Q4 asks which perturbations are 'detected in both modalities, only one, or neither', and reading n_de directly would put IFNGR1 in 'RNA only'.",
+      "suggested_fix": "Classify q4 by effect size and confidence interval, not by q < 0.05 alone. Add an 'inconclusive' category for large effects with q > 0.05 (e.g. |log2fc| > 0.5), and report the per-replicate PDL1 log2fc for IFNGR1, CMTM6, JAK2 and IFNGR2."
     },
     {
-      "check": "5 Confounding",
+      "check": "1 Questions answered",
       "severity": "medium",
-      "title": "SPI1's significant RNA effect comes from cells concentrated in one replicate and is not supported by any replicate-level test.",
-      "finding": "de_rna and de_prot report SPI1 as 'too few replicates with enough cells', n_replicates 1, and cpca_rna excludes SPI1. es_rna nevertheless reports SPI1 e_distance 1.4418 (q 0.0113, n_cells 48), and es_rna_cc reports 1.5865 (q 0.0113). Its reference-vs-itself baseline is 0.7758, so the excess is less than 2x. The observed statistic compares cells mostly from one replicate against controls pooled over three. Replicate explains r2 0.0513 of RNA variation (var_rna) and up to max_pc_r2 0.3332 on one PC (profile), so replicate offset alone could produce this distance. The es_rna reason ('min_cells 30 keeps SPI1 (48 cells) in') counts cells, not replicates. Overall Cramer's V 0.073 does not rule out confounding for this single group.",
-      "suggested_fix": "Exclude SPI1 from effect_size, or compare SPI1 cells only with controls from the same replicate. State it as not testable at replicate level."
+      "title": "Q4 (modality agreement at the perturbation level) has no metric, only a cell-level retrieval proxy.",
+      "finding": "summary.json gives q4 xmod.recall@10__a_to_b 0.013 (chance 0.0024) and xmod.label_agreement@10__design:condition 0.0694 (chance 0.0507). Both measure agreement between cell neighborhoods. The challenge low_modality_agreement itself says 'agreement should be judged at the perturbation level ... not by cell neighborhoods'. No metric reports the overlap of perturbations detected in de_rna and de_protein, or how per-perturbation effects in the two modalities correlate, and no baseline is given for that overlap. The label_agreement margin (0.0694 vs 0.0507) has no spread.",
+      "suggested_fix": "Add a perturbation-level agreement metric: a 2x2 table of detected/not detected, plus the rank correlation between es_rna e-distance (or RNA n_de) and protein max |log2fc| across 24 conditions, with a permutation baseline."
     },
     {
       "check": "2 Challenge coverage",
       "severity": "medium",
-      "title": "Cell-cycle correction was never applied to the replicate-level test that answers q1.",
-      "finding": "The cell_cycle_variation challenge says 'the ranking must be checked after regressing out cycle scores'. That check was done only for the cell-level effect_size (es_rna vs es_rna_cc: both 11/25 significant, SMAD4 2.9653 -> 2.721, STAT1 9.0109 -> 7.6656). de_rna, the primary q1 metric, has no cycle-adjusted counterpart. SMAD4's top DE genes include TYMS (log2fc 1.849, q 0.022287), an S-phase gene, which suggests some of its 1016 DE genes reflect phase composition. No summary metric measures rank agreement before and after correction. The q3 conclusion that 'correction does not change which perturbations stand out' comes from reading 25 pairs of values by eye.",
-      "suggested_fix": "Add a cycle-adjusted pseudobulk DE (per-pseudobulk mean S/G2M score as a covariate, or phase-stratified pseudobulk), and report Spearman rho between es_rna and es_rna_cc e_distances as a metric."
+      "title": "Cell-cycle variation (high severity) is not handled in the RNA pseudobulk DE that answers q1.",
+      "finding": "plan.json pre_rna_ccreg reason: 'the pseudobulk tests use counts'. de_rna has no cell-cycle covariate (results/de_rna.json details.normalization 'library_size'), and no step tests whether phase composition differs by perturbation, although the challenge names MYC and BRD4. SMAD4's top DE features include TYMS (log2fc 1.849, an S-phase gene), so part of SMAD4's 1016 DE genes may come from a shift in cycle composition. Removing cycle in var_rna_ccreg and es_rna only affects the embedding-based results, not the n_de counts.",
+      "suggested_fix": "Test phase fractions per perturbation against control at the replicate level. Report n_de with and without known S/G2M genes, or add mean cycle scores per pseudobulk as a covariate, for perturbations whose phase composition is shifted."
     },
     {
       "check": "4 Baselines and spread",
       "severity": "medium",
-      "title": "The on_target exceeds_baseline flags are direction-inverted, and the n_de null is weak.",
-      "finding": "In metrics/summary.json, on_target_log2fc for STAT1 (-2.276, q 0.023), JAK2 (-2.036, q 0.0086), SMAD4 (-0.718, q 0.0443) and IFNGR2 (-0.607, q 0.0242) are marked exceeds_baseline false. MARCH8 (0.335, q 0.9658) and MYC (0.257, q 0.8142) are marked true. The flag tests value > 0 and ignores both direction and q, so a knockdown reads as 'no effect'. Separately, the n_de baseline is the 'median over within-replicate sign flips'. With 3 replicates only 8 sign patterns exist, and the median is 0.0 for every condition. Any single feature therefore 'exceeds baseline': de_prot ETV7 n_de 1 (CD86 log2fc -0.06, q 0.035743), MARCH8 n_de 1 (CD86 -0.129, q 0.042569), de_rna IRF1 n_de 3. No headline metric reports a spread (no sd_over_splits or bootstrap). cpca's 0.1363 vs 0.1057 is a single split.",
-      "suggested_fix": "Score on_target as exceeding the baseline when q < 0.05 and log2fc < 0. Use the maximum (or 95th percentile) over sign flips as the n_de null. State as a limitation that n_de 1-3 calls rest on 2-df tests."
+      "title": "The DE null baseline (median over sign flips = 0) is too weak, and protein FDR is controlled only within each condition.",
+      "finding": "Every n_de__* baseline in summary.json is 0.0 ('median over within-replicate sign flips'), so any non-zero count is marked exceeds_baseline true. Examples are de_rna.n_de__IRF1 3.0 and de_protein n_de 1.0 for SMAD4, MARCH8, ETV7 and PDCD1LG2. With 3 replicates only 8 sign-flip patterns exist, and the median is not an upper reference. Protein BH is applied over 4 features within each condition (e.g. STAT2 q_all are all 0.58-0.86), while 24 conditions x 4 proteins = 96 tests are interpreted together. Borderline protein hits then rest on tiny effects: ETV7 CD86 log2fc -0.06 (q 0.035743), MARCH8 CD86 -0.129 (q 0.042569), SMAD4 PDL1 -0.218 (q 0.037317).",
+      "suggested_fix": "Use the maximum (or 95th percentile) n_de over all sign-flip patterns as the baseline. Apply BH across all 96 condition x protein tests. Call protein hits only with a minimum |log2fc|."
     },
     {
-      "check": "8 Unjustified choices",
-      "severity": "low",
-      "title": "es_prot's 'same scale as the RNA one' justification is contradicted by the values.",
-      "finding": "The es_prot reason says 'A joint 4-protein energy distance per perturbation gives one protein-level effect score on the same scale as the RNA one, so the two rankings can be compared for q4'. RNA e-distances are computed in 20 PCs (STAT1 9.0109), protein ones in 4 standardized dims (STAT1 0.6591), so the magnitudes are not comparable. In any case, no ranking comparison was performed (see check 1). The prot_prep reason ('keep all of them ... used directly') does not mention or justify the normalize: true setting that conflicts with the de_prot reason.",
-      "suggested_fix": "Compare ranks, not magnitudes. Justify or change the prot_prep normalization."
+      "check": "4 Baselines and spread",
+      "severity": "medium",
+      "title": "on_target_log2fc exceeds_baseline flags point the wrong way for knockouts.",
+      "finding": "summary.json marks de_rna.on_target_log2fc__STAT1 (-2.276, q 0.023), JAK2 (-2.036, q 0.0086), SMAD4 (-0.718, q 0.0443) and IFNGR2 (-0.607, q 0.0242) as exceeds_baseline false. It marks MARCH8 (0.335, q 0.9658) and MYC (0.257, q 0.8142) as exceeds_baseline true. The flag seems to test value > 0, so it is the reverse of the knockdown it is meant to confirm. It also ignores q.",
+      "suggested_fix": "Define on-target success as log2fc < 0 with q < 0.05 (one-sided). Recompute the flags and state that a missing on-target mRNA drop (e.g. IFNGR1 -0.015) does not mean the knockout failed."
+    },
+    {
+      "check": "4 Baselines and spread",
+      "severity": "medium",
+      "title": "The 'condition is the largest source of variation' ranking falls within the degrees-of-freedom difference.",
+      "finding": "run_log var_rna: 'largest source of variation: condition (R2 0.069 ...)'. results/var_rna.json gives condition r2 0.0686 (26 groups, null q95 0.0035), cell cycle 0.0627 (null 0.0004) and replicate 0.0513 (4 groups, null 0.0005). Above their nulls, condition and cycle are nearly tied (0.0651 vs 0.0623), and condition uses 25 df against 2 for the cycle scores. All values are marginal R2 in a 30-PC space holding 0.2391 of variance, so they are not shares of expression variance and not partial effects 'after accounting for' the other sources, as q3 asks. Most of the condition R2 is probably carried by a few perturbations (e.g. STAT1 e-distance 7.6656, JAK2 5.7464, IFNGR2 5.7369).",
+      "suggested_fix": "Report adjusted or partial R2 from a joint model (condition + replicate + cycle + depth). Report condition R2 again with the top 4-5 perturbations removed, and state that the three sources are of similar size rather than ranking them."
     },
     {
       "check": "7 Small groups and imbalance",
       "severity": "low",
-      "title": "SPI1 is dropped from the replicate-level answers to q1 and q2 without being reported as excluded.",
-      "finding": "SPI1 is missing from de_rna and de_prot metrics (n_replicates 1), so the 'n/24' summaries silently exclude one of the 25 targets. cpca_rna also lists excluded_conditions ['SPI1']. MYC (109 cells over 3 replicates) passes min_cells 20 but has q floors of 0.270983 (RNA) and 0.783 (protein), so its n_de 0 reflects low power more than absence of an effect, while es_rna calls it significant (e_distance 1.5803, q 0.0113).",
-      "suggested_fix": "State as a limitation: SPI1 is untestable at replicate level and MYC is underpowered. Report them separately from the ranked list."
+      "title": "SPI1 and MYC conclusions rest on very few cells, and SPI1 is excluded from every replicate-level step.",
+      "finding": "SPI1 (48 cells) is skipped in de_rna and de_protein (n_replicates 1) and excluded from cpca_rna (excluded_conditions ['SPI1']). Its only evidence is es_rna e_distance 1.5865, whose size-matched baseline 0.7766 is the highest of any condition. MYC (109 cells over 3 replicates, about 36 per pseudobulk) has e_distance 1.6204 but n_de 0, with all top-gene q 0.270983. Calling these absent or present would both be unsupported.",
+      "suggested_fix": "State as a limitation: report SPI1 and MYC as 'insufficient replicate-level power', not as hits or non-hits."
+    },
+    {
+      "check": "5 Confounding",
+      "severity": "low",
+      "title": "Depth and mitochondrial fraction explain as much as replicate, but their association with perturbation is not checked.",
+      "finding": "results/var_rna.json gives qc:rna:ncounts r2 0.0458 and qc:rna:percent_mito r2 0.0361, close to replicate (0.0513). No step tests whether these differ by condition. Perturbations affecting growth (MYC, BRD4) could shift depth, and depth is not regressed from the pca_rna_ccreg space used by es_rna. Replicate confounding itself is low (Cramer's V 0.073) and does not threaten the conclusions.",
+      "suggested_fix": "Report the per-condition median ncounts and percent_mito relative to control. If any differ, add depth as a regressed covariate in the es_rna representation."
+    },
+    {
+      "check": "8 Unjustified choices",
+      "severity": "low",
+      "title": "The var_rna_ccreg reason overstates what the check shows.",
+      "finding": "plan.json var_rna_ccreg reason: it 'Checks that regression removed the 0.0604 cycle share ... which is the direct answer to whether perturbation effects remain after accounting for cycle'. Cycle R2 dropping to 0.0002 (null 0.0003) is guaranteed by linearly regressing the same scores out. The informative result is condition R2 changing from 0.0686 to 0.0656, which is a marginal R2 and not a test of perturbation effects conditional on cycle and replicate. The cpca_rna improvement (macro-F1 0.1363 vs 0.1057 at alpha 0) is likewise reported without spread.",
+      "suggested_fix": "State as a limitation, or replace it with the joint-model partial R2 described above."
     }
   ]
 }

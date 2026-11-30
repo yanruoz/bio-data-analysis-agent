@@ -1,43 +1,42 @@
 {
   "objective_text": "Find which CRISPR perturbations change the transcriptome and surface proteins relative to non-targeting controls, separating perturbation effects from replicate and cell-cycle variation.",
-  "interpretation": "The user needs a ranked, replicate-supported list of the 25 targeted genes whose knockout shifts RNA expression and/or the four measured surface proteins away from non-targeting control cells, so they can decide which perturbations to follow up. Because replicate (hto) and cell-cycle phase also structure expression, the analysis must show how large those sources are and that perturbation effects remain after accounting for them, with the replicate (not the cell) as the unit of inference.",
+  "interpretation": "The user wants a ranked, replicate-supported list of targeted genes whose knockout shifts RNA expression and/or the four measured surface proteins away from non-targeting control cells, so they can decide which perturbations to follow up. Because replicate and cell-cycle variation are comparable in size to many perturbation effects, the analysis must show how much variation each source explains and must test perturbations with the replicate (not the cell) as the unit of inference.",
   "questions": [
     {
       "id": "q1",
-      "text": "Which targeted genes change the transcriptome relative to non-targeting controls, and how strongly, when the replicate is the unit of inference?",
+      "text": "Which targeted genes, when perturbed, change the transcriptome relative to non-targeting control cells, with replicates as the unit of inference?",
       "kind": "condition_effect",
       "groupings": ["design:condition", "batch:replicate"]
     },
     {
       "id": "q2",
-      "text": "Which targeted genes change the four surface proteins (CD86, PDL1, PDL2, CD366) relative to non-targeting controls, and in which direction?",
+      "text": "Which targeted genes, when perturbed, change the levels of the four measured surface proteins relative to non-targeting control cells?",
       "kind": "condition_effect",
       "groupings": ["design:condition", "batch:replicate"]
     },
     {
       "id": "q3",
-      "text": "How much of the expression variation is due to replicate and cell-cycle phase compared with perturbation identity, and does correcting for them change which perturbations stand out?",
+      "text": "How much of the expression variation is explained by perturbation compared with replicate and cell-cycle phase, and do perturbation effects remain after accounting for them?",
       "kind": "variation_sources",
-      "groupings": ["batch:replicate", "design:condition"]
+      "groupings": ["design:condition", "batch:replicate"]
     },
     {
       "id": "q4",
-      "text": "Do the RNA and protein readouts agree on which perturbations have an effect?",
+      "text": "Do the RNA and surface-protein readouts agree on which perturbations have an effect?",
       "kind": "modality_agreement",
       "groupings": ["design:condition"]
     }
   ],
   "primary_question": "q1",
   "out_of_scope": [
-    "Effects of individual guides as separate units beyond the gene level: the declared condition collapses guides g1-g4 to the targeted gene.",
-    "Whether a cell carries a functional knockout: knockout efficiency is not measured, so effects are averages over edited and unedited guide-carrying cells.",
+    "Whether each individual cell carries a functional knockout: knockout efficiency was not measured, so cells with a targeting guide but no effect cannot be identified directly.",
     "Genome-wide protein effects: only four surface proteins were measured.",
-    "Replicate rep2 as its own unit: it has 73 and 4 cells and cannot support per-replicate estimates."
+    "Effects in other cell types or without IFN-gamma stimulation: all cells are stimulated THP-1 cells."
   ],
   "success_criteria": [
-    "q1: a per-gene RNA effect metric (replicate-level pseudobulk DE counts and/or effect sizes) ranked against a permuted or control-vs-control baseline.",
-    "q2: per-protein, per-gene effect directions and sizes with replicate-level significance against non-targeting controls.",
-    "q3: variance explained by replicate, cell-cycle and perturbation, and whether the perturbation ranking holds after correction.",
-    "q4: agreement (rank correlation or overlap) between the RNA and protein lists of affected perturbations, compared with chance."
+    "A per-perturbation list of RNA differential-expression results from replicate-level pseudobulk tests against controls, with the number of significant genes per perturbation.",
+    "A per-perturbation, per-protein effect estimate against controls with replicate-level significance.",
+    "Variance explained by perturbation, replicate and cell-cycle phase reported side by side, with perturbation effects compared to a permutation or control baseline.",
+    "A statement of which perturbations are detected in both modalities, only one, or neither."
   ]
 }

@@ -385,9 +385,11 @@ def step_modality(plan, step, depth=0):
     return " + ".join(mods)
 
 
-def readable_step(plan, step):
+def readable_step(plan, step, compact=False):
     label = MENU.get(step["tool"], {}).get("label", step["tool"])
     mod = step_modality(plan, step)
+    if compact and mod:
+        mod = " + ".join(dict.fromkeys(m.split(",")[0].strip() for m in mod.split(" + ")))
     return f"{label} ({mod})" if mod else label
 
 
@@ -395,7 +397,7 @@ def challenge_rows(challenges, plan):
     by = {}
     for st in plan.get("steps", []):
         for a in st.get("addresses", []):
-            lab = readable_step(plan, st)
+            lab = readable_step(plan, st, compact=True)
             if lab not in by.setdefault(a, []):
                 by[a].append(lab)
     deferred = {d["challenge"]: d["reason"] for d in plan.get("deferred", [])}

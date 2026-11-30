@@ -1802,5 +1802,5 @@
     "n_features_tested": 12796,
     "normalization": "library_size"
   },
-  "runtime_s": 3.0
+  "runtime_s": 3.6
 }

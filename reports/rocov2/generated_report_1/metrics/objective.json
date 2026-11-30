@@ -1,44 +1,43 @@
 {
   "objective_text": "Before we train a classifier on this radiology image–caption collection, audit it: what are the main sources of variation, which labels are reliable and learnable from the images, and where would a naive model be misled?",
-  "interpretation": "The user is deciding whether to train an image classifier on this image-caption collection and, if so, on which of the two derived labels (imaging modality, X-ray body region) and with what precautions. The audit must say what structures the image embeddings (labels vs. official split), whether each label is trustworthy given how it was built (first UMLS code, partly extracted from captions; body region only defined for X-ray), whether each label can be predicted from the image alone against a chance/majority baseline, and which shortcuts (caption leakage, class imbalance, missing-by-design labels, pretraining overlap) would inflate a naive model's apparent performance.",
+  "interpretation": "The user is deciding whether to train an image classifier on this collection, and on which of the two declared labels (imaging modality, X-ray body region). They need to know what structures the image and caption embeddings (labels vs. the official train/test split), whether each label is trustworthy given its construction and missingness, how well each label can be predicted from the images alone against a majority/chance baseline, and which shortcuts (caption text that names the label, class imbalance, label missingness tied to modality, pretraining overlap of the encoder) would make a naive model look better than it is.",
   "questions": [
     {
       "id": "q1",
-      "text": "What are the main sources of variation in the image (and caption) embeddings: do the modality and body-region labels or the official train/test split structure them?",
+      "text": "What are the main sources of variation in the image and caption embeddings: the modality label, the body-region label, or the official train/test split?",
       "kind": "variation_sources",
       "groupings": ["label:modality", "label:body_region", "split"]
     },
     {
       "id": "q2",
-      "text": "Are the modality and body-region labels reliable: how much is missing and is the missingness structured, how well do labels agree with the image embedding neighborhoods, and are small classes usable?",
+      "text": "Are the modality and body-region labels reliable: how much is missing, is the missingness structured, and do the labels agree with the structure of the images?",
       "kind": "label_reliability",
       "groupings": ["label:modality", "label:body_region"]
     },
     {
       "id": "q3",
-      "text": "Are modality and body region learnable from the image alone, measured with a class-balanced metric on the official test split against a majority/chance baseline?",
+      "text": "How well can each label be predicted from the images alone, per class, compared with a majority-class baseline and across more than one image encoder?",
       "kind": "label_learnability",
-      "groupings": ["label:modality", "label:body_region", "split"]
+      "groupings": ["label:modality", "label:body_region"]
     },
     {
       "id": "q4",
-      "text": "Where would a naive model be misled: how much higher is caption-based than image-based prediction (text leakage), how much does accuracy overstate balanced performance under class imbalance, and do train and test differ?",
+      "text": "Where would a naive model be misled: how much better do captions predict the labels than images (text leakage), how much does class imbalance inflate accuracy, and does the train/test split shift?",
       "kind": "leakage",
       "groupings": ["label:modality", "label:body_region", "split"]
     }
   ],
   "primary_question": "q3",
   "out_of_scope": [
-    "Diagnostic findings or diseases: the description states this copy holds only modality, body-region and directionality concepts, with no finding or disease concepts.",
-    "Body region for non-X-ray images: body_region is only defined for plain X-ray images, so region learnability is only assessed within X-ray.",
-    "View/directionality: those concepts exist in the cui list but are not declared as labels by the loader.",
-    "Clinical validity of labels against radiologist review: no independent reference annotation is available.",
-    "Whether specific images were in the pretraining data of the encoder: this cannot be checked from the data."
+    "Diagnosis or finding labels: the description states this copy has no finding or disease concepts.",
+    "Body region for non-X-ray images: body_region exists only for plain X-ray images, so it cannot be learned or evaluated for CT, MRI, ultrasound, angiography or PET.",
+    "View/directionality: those concepts are present in the codes but not declared as labels.",
+    "Whether specific images were in an encoder's pretraining data: this cannot be checked from the data, only flagged."
   ],
   "success_criteria": [
-    "q1: variance explained and kNN enrichment of each grouping in the image embedding, with the split as a negative reference.",
-    "q2: per-label missing fraction and missingness pattern, kNN label agreement against expected-by-chance, and a verdict per label on reliability.",
-    "q3: balanced accuracy / macro-F1 on the official test split per label from frozen image embeddings, against majority-class and chance baselines, with a per-class breakdown.",
-    "q4: caption-only vs image-only score gap per label, accuracy vs balanced accuracy gap, and a train/test shift metric, each with a baseline."
+    "q1: variance explained and kNN enrichment per grouping in each modality, with the split as a reference near 1.",
+    "q2: missingness rate per label and by modality, and agreement between labels and image clusters (ARI/NMI) against a permutation baseline.",
+    "q3: per-label macro-F1 / balanced accuracy of an image-only probe vs a majority-class baseline, on the official test split, for two encoders, with per-class scores.",
+    "q4: caption-only vs image-only probe scores per label, macro vs accuracy gap, and a train/test shift metric."
   ]
 }

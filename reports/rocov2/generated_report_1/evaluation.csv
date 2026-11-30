@@ -1,0 +1,61 @@
+step,tool,metric,value,baseline,baseline_kind,exceeds_baseline,k,majority_class_baseline,n,n_candidates,n_groups,n_scored,n_splits,sd_bootstrap_test
+var_image,"variance decomposition (image, biomedclip_frozen)",r2__label:modality,0.163,0.0008,95th percentile over 20 label permutations,True,,,7934,,6,,,
+var_image,"variance decomposition (image, biomedclip_frozen)",knn_enrichment__label:modality,3.67,1.01,95th percentile over 20 label permutations,True,,,,,,,,
+var_image,"variance decomposition (image, biomedclip_frozen)",r2__label:body_region,0.217,0.0039,95th percentile over 20 label permutations,True,,,2172,,8,,,
+var_image,"variance decomposition (image, biomedclip_frozen)",knn_enrichment__label:body_region,4.01,1.02,95th percentile over 20 label permutations,True,,,,,,,,
+var_image,"variance decomposition (image, biomedclip_frozen)",r2__split,0.0012,0.0002,95th percentile over 20 label permutations,True,,,8000,,2,,,
+var_image,"variance decomposition (image, biomedclip_frozen)",knn_enrichment__split,1.02,1,95th percentile over 20 label permutations,True,,,,,,,,
+var_caption,"variance decomposition (caption, biomedclip_frozen)",r2__label:modality,0.0994,0.0007,95th percentile over 20 label permutations,True,,,7934,,6,,,
+var_caption,"variance decomposition (caption, biomedclip_frozen)",knn_enrichment__label:modality,3.22,1.01,95th percentile over 20 label permutations,True,,,,,,,,
+var_caption,"variance decomposition (caption, biomedclip_frozen)",r2__label:body_region,0.173,0.0037,95th percentile over 20 label permutations,True,,,2172,,8,,,
+var_caption,"variance decomposition (caption, biomedclip_frozen)",knn_enrichment__label:body_region,3.69,1.02,95th percentile over 20 label permutations,True,,,,,,,,
+var_caption,"variance decomposition (caption, biomedclip_frozen)",r2__split,0.0007,0.0002,95th percentile over 20 label permutations,True,,,8000,,2,,,
+var_caption,"variance decomposition (caption, biomedclip_frozen)",knn_enrichment__split,1.02,1,95th percentile over 20 label permutations,True,,,,,,,,
+probe_modality,"label probe (image, biomedclip_frozen + image, dinov2_vitb14_frozen + caption, biomedclip_frozen)",macro_f1__enc_image_bmc__knn,0.959,0.166,frequency-matched random guessing,True,,0.0917,,,,,1,0.0135
+probe_modality,"label probe (image, biomedclip_frozen + image, dinov2_vitb14_frozen + caption, biomedclip_frozen)",balanced_accuracy__enc_image_bmc__knn,0.98,0.167,chance (1 / number of classes),True,,,,,,,,
+probe_modality,"label probe (image, biomedclip_frozen + image, dinov2_vitb14_frozen + caption, biomedclip_frozen)",accuracy__enc_image_bmc__knn,0.971,,,,,,,,,,,
+probe_modality,"label probe (image, biomedclip_frozen + image, dinov2_vitb14_frozen + caption, biomedclip_frozen)",macro_f1__enc_image_bmc__logistic,0.932,0.166,frequency-matched random guessing,True,,0.0917,,,,,1,0.0218
+probe_modality,"label probe (image, biomedclip_frozen + image, dinov2_vitb14_frozen + caption, biomedclip_frozen)",balanced_accuracy__enc_image_bmc__logistic,0.973,0.167,chance (1 / number of classes),True,,,,,,,,
+probe_modality,"label probe (image, biomedclip_frozen + image, dinov2_vitb14_frozen + caption, biomedclip_frozen)",accuracy__enc_image_bmc__logistic,0.962,,,,,,,,,,,
+probe_modality,"label probe (image, biomedclip_frozen + image, dinov2_vitb14_frozen + caption, biomedclip_frozen)",macro_f1__enc_image_dino__knn,0.913,0.166,frequency-matched random guessing,True,,0.0917,,,,,1,0.0269
+probe_modality,"label probe (image, biomedclip_frozen + image, dinov2_vitb14_frozen + caption, biomedclip_frozen)",balanced_accuracy__enc_image_dino__knn,0.915,0.167,chance (1 / number of classes),True,,,,,,,,
+probe_modality,"label probe (image, biomedclip_frozen + image, dinov2_vitb14_frozen + caption, biomedclip_frozen)",accuracy__enc_image_dino__knn,0.943,,,,,,,,,,,
+probe_modality,"label probe (image, biomedclip_frozen + image, dinov2_vitb14_frozen + caption, biomedclip_frozen)",macro_f1__enc_image_dino__logistic,0.919,0.166,frequency-matched random guessing,True,,0.0917,,,,,1,0.0151
+probe_modality,"label probe (image, biomedclip_frozen + image, dinov2_vitb14_frozen + caption, biomedclip_frozen)",balanced_accuracy__enc_image_dino__logistic,0.947,0.167,chance (1 / number of classes),True,,,,,,,,
+probe_modality,"label probe (image, biomedclip_frozen + image, dinov2_vitb14_frozen + caption, biomedclip_frozen)",accuracy__enc_image_dino__logistic,0.932,,,,,,,,,,,
+probe_modality,"label probe (image, biomedclip_frozen + image, dinov2_vitb14_frozen + caption, biomedclip_frozen)",macro_f1__enc_caption_bmc__knn,0.938,0.166,frequency-matched random guessing,True,,0.0917,,,,,1,0.0143
+probe_modality,"label probe (image, biomedclip_frozen + image, dinov2_vitb14_frozen + caption, biomedclip_frozen)",balanced_accuracy__enc_caption_bmc__knn,0.951,0.167,chance (1 / number of classes),True,,,,,,,,
+probe_modality,"label probe (image, biomedclip_frozen + image, dinov2_vitb14_frozen + caption, biomedclip_frozen)",accuracy__enc_caption_bmc__knn,0.938,,,,,,,,,,,
+probe_modality,"label probe (image, biomedclip_frozen + image, dinov2_vitb14_frozen + caption, biomedclip_frozen)",macro_f1__enc_caption_bmc__logistic,0.911,0.166,frequency-matched random guessing,True,,0.0917,,,,,1,0.0157
+probe_modality,"label probe (image, biomedclip_frozen + image, dinov2_vitb14_frozen + caption, biomedclip_frozen)",balanced_accuracy__enc_caption_bmc__logistic,0.943,0.167,chance (1 / number of classes),True,,,,,,,,
+probe_modality,"label probe (image, biomedclip_frozen + image, dinov2_vitb14_frozen + caption, biomedclip_frozen)",accuracy__enc_caption_bmc__logistic,0.923,,,,,,,,,,,
+probe_body_region,"label probe (image, biomedclip_frozen + image, dinov2_vitb14_frozen + caption, biomedclip_frozen)",macro_f1__enc_image_bmc__knn,0.835,0.123,frequency-matched random guessing,True,,0.0694,,,,,1,0.0268
+probe_body_region,"label probe (image, biomedclip_frozen + image, dinov2_vitb14_frozen + caption, biomedclip_frozen)",balanced_accuracy__enc_image_bmc__knn,0.839,0.125,chance (1 / number of classes),True,,,,,,,,
+probe_body_region,"label probe (image, biomedclip_frozen + image, dinov2_vitb14_frozen + caption, biomedclip_frozen)",accuracy__enc_image_bmc__knn,0.873,,,,,,,,,,,
+probe_body_region,"label probe (image, biomedclip_frozen + image, dinov2_vitb14_frozen + caption, biomedclip_frozen)",macro_f1__enc_image_bmc__logistic,0.8,0.123,frequency-matched random guessing,True,,0.0694,,,,,1,0.0383
+probe_body_region,"label probe (image, biomedclip_frozen + image, dinov2_vitb14_frozen + caption, biomedclip_frozen)",balanced_accuracy__enc_image_bmc__logistic,0.815,0.125,chance (1 / number of classes),True,,,,,,,,
+probe_body_region,"label probe (image, biomedclip_frozen + image, dinov2_vitb14_frozen + caption, biomedclip_frozen)",accuracy__enc_image_bmc__logistic,0.849,,,,,,,,,,,
+probe_body_region,"label probe (image, biomedclip_frozen + image, dinov2_vitb14_frozen + caption, biomedclip_frozen)",macro_f1__enc_image_dino__knn,0.709,0.123,frequency-matched random guessing,True,,0.0694,,,,,1,0.0477
+probe_body_region,"label probe (image, biomedclip_frozen + image, dinov2_vitb14_frozen + caption, biomedclip_frozen)",balanced_accuracy__enc_image_dino__knn,0.68,0.125,chance (1 / number of classes),True,,,,,,,,
+probe_body_region,"label probe (image, biomedclip_frozen + image, dinov2_vitb14_frozen + caption, biomedclip_frozen)",accuracy__enc_image_dino__knn,0.814,,,,,,,,,,,
+probe_body_region,"label probe (image, biomedclip_frozen + image, dinov2_vitb14_frozen + caption, biomedclip_frozen)",macro_f1__enc_image_dino__logistic,0.785,0.123,frequency-matched random guessing,True,,0.0694,,,,,1,0.0269
+probe_body_region,"label probe (image, biomedclip_frozen + image, dinov2_vitb14_frozen + caption, biomedclip_frozen)",balanced_accuracy__enc_image_dino__logistic,0.795,0.125,chance (1 / number of classes),True,,,,,,,,
+probe_body_region,"label probe (image, biomedclip_frozen + image, dinov2_vitb14_frozen + caption, biomedclip_frozen)",accuracy__enc_image_dino__logistic,0.826,,,,,,,,,,,
+probe_body_region,"label probe (image, biomedclip_frozen + image, dinov2_vitb14_frozen + caption, biomedclip_frozen)",macro_f1__enc_caption_bmc__knn,0.818,0.123,frequency-matched random guessing,True,,0.0694,,,,,1,0.0367
+probe_body_region,"label probe (image, biomedclip_frozen + image, dinov2_vitb14_frozen + caption, biomedclip_frozen)",balanced_accuracy__enc_caption_bmc__knn,0.803,0.125,chance (1 / number of classes),True,,,,,,,,
+probe_body_region,"label probe (image, biomedclip_frozen + image, dinov2_vitb14_frozen + caption, biomedclip_frozen)",accuracy__enc_caption_bmc__knn,0.859,,,,,,,,,,,
+probe_body_region,"label probe (image, biomedclip_frozen + image, dinov2_vitb14_frozen + caption, biomedclip_frozen)",macro_f1__enc_caption_bmc__logistic,0.759,0.123,frequency-matched random guessing,True,,0.0694,,,,,1,0.0287
+probe_body_region,"label probe (image, biomedclip_frozen + image, dinov2_vitb14_frozen + caption, biomedclip_frozen)",balanced_accuracy__enc_caption_bmc__logistic,0.792,0.125,chance (1 / number of classes),True,,,,,,,,
+probe_body_region,"label probe (image, biomedclip_frozen + image, dinov2_vitb14_frozen + caption, biomedclip_frozen)",accuracy__enc_caption_bmc__logistic,0.787,,,,,,,,,,,
+xmodal,"cross-modal agreement (image, biomedclip_frozen + caption, biomedclip_frozen)",recall@1__a_to_b,0.52,0.0006,chance (k / candidates),True,,,,1655,,,,
+xmodal,"cross-modal agreement (image, biomedclip_frozen + caption, biomedclip_frozen)",recall@10__a_to_b,0.886,0.006,chance (k / candidates),True,,,,1655,,,,
+xmodal,"cross-modal agreement (image, biomedclip_frozen + caption, biomedclip_frozen)",median_rank__a_to_b,1,828,chance (middle rank),False,,,,,,,,
+xmodal,"cross-modal agreement (image, biomedclip_frozen + caption, biomedclip_frozen)",recall@1__b_to_a,0.529,0.0006,chance (k / candidates),True,,,,1655,,,,
+xmodal,"cross-modal agreement (image, biomedclip_frozen + caption, biomedclip_frozen)",recall@10__b_to_a,0.891,0.006,chance (k / candidates),True,,,,1655,,,,
+xmodal,"cross-modal agreement (image, biomedclip_frozen + caption, biomedclip_frozen)",median_rank__b_to_a,1,828,chance (middle rank),False,,,,,,,,
+xmodal,"cross-modal agreement (image, biomedclip_frozen + caption, biomedclip_frozen)",label_agreement@10__label:modality,0.926,0.263,chance (sum of squared label frequencies),True,,,1638,,,,,
+xmodal,"cross-modal agreement (image, biomedclip_frozen + caption, biomedclip_frozen)",label_agreement@10__label:body_region,0.768,0.22,chance (sum of squared label frequencies),True,,,403,,,,,
+clust_image,"clustering (image, dinov2_vitb14_frozen)",silhouette,0.163,,,,6,,,,,,,
+clust_image,"clustering (image, dinov2_vitb14_frozen)",ari__label:modality,0.518,0.0008,95th percentile over 20 label permutations,True,,,10451,,,,,
+clust_image,"clustering (image, dinov2_vitb14_frozen)",nmi__label:modality,0.6,0.0011,95th percentile over 20 label permutations,True,,,,,,,,
+umap_image,"UMAP picture (image, biomedclip_frozen)",trustworthiness,0.976,0.793,first two principal components,True,,,,,,5000,,

@@ -292,5 +292,5 @@
       "Some of these images may have been in their training data, which can inflate zero-shot results."
     ]
   },
-  "runtime_s": 4.1
+  "runtime_s": 3.3
 }

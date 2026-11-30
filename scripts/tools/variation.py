@@ -98,10 +98,10 @@ def run(ctx, inputs, params):
     ax.barh(ypos, [r[1] for r in rows_out], color=common.SERIES[0], height=0.6)
     ax.scatter([r[2] for r in rows_out], ypos, marker="|", s=200, color=common.INK, label="permutation 95th pct.")
     ax.set_yticks(ypos, [r[0] for r in rows_out])
-    ax.set_xlabel("fraction of variance explained (R²)")
-    ax.set_title(f"Sources of variation in {common.readable_ref(ctx, inputs['rep'])}")
-    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.32 if len(rows_out) <= 3 else -0.18), frameon=False, fontsize=8)
-    ax.set_xlim(0, max(max(r[1], r[2]) for r in rows_out) * 1.18)
+    ax.set_xlabel("fraction of variance explained (R²)\nblack tick: permutation 95th percentile", fontsize=8)
+    import textwrap
+    ax.set_title(textwrap.fill("Sources of variation in " + common.readable_ref(ctx, inputs["rep"]), 42), fontsize=10)
+    ax.set_xlim(0, max(max(r[1], r[2]) for r in rows_out) * 1.2)
     for yv, r in zip(ypos, rows_out):
         ax.text(r[1], yv, f" {r[1]:.3f}", va="center", fontsize=7, color=common.INK2)
     fig.tight_layout(); fig.savefig(ctx.fig_path("variation")); plt.close(fig)

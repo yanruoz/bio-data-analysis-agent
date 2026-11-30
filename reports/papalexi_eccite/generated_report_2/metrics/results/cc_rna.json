@@ -1,6 +1,6 @@
 {
   "status": "ok",
-  "step_id": "cc_scores",
+  "step_id": "cc_rna",
   "tool": "cell_cycle",
   "summary": "cell-cycle scores for 20729 samples; phase fractions {np.str_('G1'): 0.8089, np.str_('G2M'): 0.1271, np.str_('S'): 0.064}",
   "metrics": {
@@ -15,8 +15,8 @@
     }
   },
   "figures": [],
-  "rep": "cc_scores",
-  "grouping": "cc_scores_phase",
+  "rep": "cc_rna",
+  "grouping": "cc_rna_phase",
   "details": {
     "genes": {
       "s_found": 40,
@@ -24,7 +24,7 @@
       "g2m_found": 54,
       "g2m_listed": 54
     },
-    "phase_grouping": "step:cc_scores_phase"
+    "phase_grouping": "step:cc_rna_phase"
   },
-  "runtime_s": 3.2
+  "runtime_s": 3.9
 }

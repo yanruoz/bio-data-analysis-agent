@@ -1,8 +1,8 @@
 {
   "status": "ok",
-  "step_id": "crossmodal_image_caption",
+  "step_id": "xmodal",
   "tool": "crossmodal",
-  "summary": "step:enc_image_biomedclip vs step:enc_caption_biomedclip: recall@10 0.8858 (chance 0.006) via shared encoder space (cosine)",
+  "summary": "step:enc_image_bmc vs step:enc_caption_bmc: recall@10 0.8858 (chance 0.006) via shared encoder space (cosine)",
   "metrics": {
     "recall@1__a_to_b": {
       "value": 0.5202,
@@ -52,11 +52,11 @@
     }
   },
   "figures": [
-    "figures/crossmodal_image_caption__retrieval.png"
+    "figures/xmodal__retrieval.png"
   ],
   "details": {
-    "a": "step:enc_image_biomedclip",
-    "b": "step:enc_caption_biomedclip",
+    "a": "step:enc_image_bmc",
+    "b": "step:enc_caption_bmc",
     "comparison": "shared encoder space (cosine)",
     "split": "official",
     "n_test": 1655

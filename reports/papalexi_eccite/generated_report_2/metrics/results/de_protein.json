@@ -1,6 +1,6 @@
 {
   "status": "ok",
-  "step_id": "de_prot",
+  "step_id": "de_protein",
   "tool": "de",
   "summary": "pseudobulk paired t-test: 8/24 conditions with more differential features than the null",
   "metrics": {
@@ -156,7 +156,7 @@
     }
   },
   "figures": [
-    "figures/de_prot__log2fc_heatmap.png"
+    "figures/de_protein__log2fc_heatmap.png"
   ],
   "details": {
     "mode": "pseudobulk paired t-test",

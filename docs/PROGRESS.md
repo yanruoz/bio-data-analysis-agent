@@ -156,3 +156,16 @@
   name so two encoders on one modality are distinguishable.
 - Final runs from empty outputs, all at the same commit: rocov2, papalexi (rerun so its
   figures use the readable labels), pbmc --until-plan.
+
+## Mon Nov 30 early: final runs done
+- rocov2 report 1: 7.2 min, 64 turns, 10 steps, 7 pages, critic not_ready (high finding
+  accepted: leakage reported as unmeasured by a model). papalexi report 2: ~7.6 min, 14 steps
+  (cpca, per_cell_mean protein DE), 7 pages, 10 critic findings all answered. (Its
+  agent_result.json shows 1 turn: the critic's completion notice started a short extra
+  turn after the main work; agent_stream records the last result only.)
+- pbmc --until-plan: plan validates; cpca not used ("needs a background (control)
+  condition; no condition grouping exists"); de/effect_size/variation/cell_cycle not used.
+- After the runs: variance-figure display fixes (wrapped title, QC covariate labels, tick
+  explained in the axis label) and a compact challenge table. Re-rendered only the
+  variation steps with run_plan.py --only; all 60 rocov2 and 130 papalexi metrics are
+  identical to the agent's run; reports rebuilt with report.py (agent text unchanged).

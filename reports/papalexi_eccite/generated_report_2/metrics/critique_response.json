@@ -1,50 +1,32 @@
 [
-  {
-    "finding_title": "q4 has no perturbation-level agreement metric",
-    "severity": "high",
-    "change": "Nothing re-run: no menu tool compares per-perturbation results across modalities against a null. The two rankings and DE lists are now compared side by side in Results.",
-    "effect_on_final": "Agreement is reported descriptively (top four shared, divergence below); stated in Limitations."
-  },
-  {
-    "finding_title": "Effect-size counts are cell-level and disagree with pseudobulk",
-    "severity": "high",
-    "change": "Report rewritten: which-perturbation claims come only from the replicate-level pseudobulk tests; energy distances are an exploratory ranking, and the discordant conditions are named.",
-    "effect_on_final": "Headline answer is 6 of 24 (RNA) from pseudobulk, not 11 of 25; STAT2, CUL3, BRD4, MYC called exploratory only."
-  },
-  {
-    "finding_title": "Protein effect sizes used panel-total normalization",
-    "severity": "high",
-    "change": "Fixed: protein representation rebuilt without per-cell total normalization (log1p and standardize), then variance decomposition, protein energy distance and cross-modal agreement re-run.",
-    "effect_on_final": "Protein perturbation R² is now 0.0529 (replicate 0.05); 10 of 25 protein energy distances pass; the top four are unchanged."
-  },
-  {
-    "finding_title": "SPI1 RNA effect not supported at replicate level",
-    "severity": "medium",
-    "change": "Not re-run; SPI1 is no longer reported as an effect.",
-    "effect_on_final": "Stated in Limitations."
-  },
-  {
-    "finding_title": "Cell-cycle correction not applied to the pseudobulk test",
-    "severity": "medium",
-    "change": "Not re-run: the differential test has no covariate option. Cycle effects were checked with cycle-corrected effect sizes and with CPCA using cycle scores as background.",
-    "effect_on_final": "Stated in Limitations; recommendation to add a cycle covariate before reading individual SMAD4 genes."
-  },
-  {
-    "finding_title": "On-target flags inverted and weak count null",
-    "severity": "medium",
-    "change": "On-target changes are reported from fold change and q directly, not the flag; protein calls of 1 to 3 features are described as weak.",
-    "effect_on_final": "Stated in Limitations."
-  },
-  {
-    "finding_title": "Protein and RNA energy distances are not on the same scale",
-    "severity": "low",
-    "change": "Plan reason rewritten to compare ranks only; the report compares rankings, never magnitudes.",
-    "effect_on_final": "No change to conclusions."
-  },
-  {
-    "finding_title": "SPI1 silently excluded; MYC underpowered",
-    "severity": "low",
-    "change": "SPI1 exclusion and MYC power are now stated explicitly.",
-    "effect_on_final": "Stated in Limitations."
-  }
+  {"finding_title": "Energy distance uses cells as the unit; 5 of 11 hits lack pseudobulk support", "severity": "high",
+   "change": "Nothing re-run (the tool has no replicate-level test). The text now uses the energy distance only as a descriptive ranking, and calls STAT2, CUL3, BRD4, MYC and SPI1 cell-level shifts, not hits.",
+   "effect_on_final": "Replicate-level RNA hits stay at the five pseudobulk perturbations plus IRF1; the cell-level-only five moved to candidates."},
+  {"finding_title": "Underpowered protein nulls would mislabel IFNGR1 and CMTM6", "severity": "high",
+   "change": "Modality comparison rewritten to judge by effect size as well as FDR, with an inconclusive category for large non-significant changes (IFNGR1, CMTM6, CD86).",
+   "effect_on_final": "IFNGR1 is reported as an RNA hit with an inconclusive protein loss, not as RNA only."},
+  {"finding_title": "No perturbation-level agreement metric for modality agreement", "severity": "medium",
+   "change": "No tool on the menu computes it; the text says the comparison is a side-by-side reading of the two pseudobulk tests, and the cell-level retrieval is presented only as cell-level agreement.",
+   "effect_on_final": "Modality agreement answered descriptively; stated in Results."},
+  {"finding_title": "Cell cycle not handled in the RNA pseudobulk DE", "severity": "medium",
+   "change": "Not re-run: the pseudobulk tool has no covariate option.",
+   "effect_on_final": "Stated in Limitations, with SMAD4 flagged as possibly partly cycle-related."},
+  {"finding_title": "DE null baseline is weak; protein FDR is per perturbation", "severity": "medium",
+   "change": "Not re-run (neither option exists in the tool). Tiny protein hits (MARCH8, ETV7) are called weak evidence.",
+   "effect_on_final": "Stated in Limitations; MARCH8 and ETV7 not recommended for follow-up."},
+  {"finding_title": "On-target exceeds-baseline flags point the wrong way", "severity": "medium",
+   "change": "The flags were never used; on-target mRNA results are reported by their log2 fold change and q only.",
+   "effect_on_final": "No change to conclusions."},
+  {"finding_title": "'Condition is the largest source of variation' not supported", "severity": "medium",
+   "change": "Summary and Results now describe perturbation, cell cycle and replicate as single-factor shares of similar size, without ranking them.",
+   "effect_on_final": "Variation answer softened; the absence of a joint adjusted model is stated in Limitations."},
+  {"finding_title": "SPI1 and MYC rest on very few cells", "severity": "low",
+   "change": "Already treated as untestable or underpowered.",
+   "effect_on_final": "Stated in Limitations; neither is called a hit or a non-hit."},
+  {"finding_title": "Depth and mitochondrial fraction not checked against perturbation", "severity": "low",
+   "change": "Not re-run.",
+   "effect_on_final": "Stated in Limitations."},
+  {"finding_title": "Cell-cycle-regressed variance check overstated", "severity": "low",
+   "change": "Results now say the cycle share drop is guaranteed by the regression; only the stable perturbation share is used.",
+   "effect_on_final": "No change to conclusions."}
 ]

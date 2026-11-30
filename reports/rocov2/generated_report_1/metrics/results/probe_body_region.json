@@ -2,103 +2,103 @@
   "status": "ok",
   "step_id": "probe_body_region",
   "tool": "probe",
-  "summary": "label:body_region: best macro-F1 0.8135 (enc_caption_biomedclip__knn) vs random 0.141",
+  "summary": "label:body_region: best macro-F1 0.8349 (enc_image_bmc__knn) vs random 0.1232",
   "metrics": {
-    "macro_f1__enc_image_biomedclip__logistic": {
-      "value": 0.7984,
-      "baseline": 0.141,
+    "macro_f1__enc_image_bmc__knn": {
+      "value": 0.8349,
+      "baseline": 0.1232,
       "baseline_kind": "frequency-matched random guessing",
-      "majority_class_baseline": 0.0799,
+      "majority_class_baseline": 0.0694,
       "n_splits": 1,
-      "sd_bootstrap_test": 0.0229
+      "sd_bootstrap_test": 0.0268
     },
-    "balanced_accuracy__enc_image_biomedclip__logistic": {
-      "value": 0.8282,
-      "baseline": 0.1429,
+    "balanced_accuracy__enc_image_bmc__knn": {
+      "value": 0.8386,
+      "baseline": 0.125,
       "baseline_kind": "chance (1 / number of classes)"
     },
-    "accuracy__enc_image_biomedclip__logistic": {
-      "value": 0.8546
+    "accuracy__enc_image_bmc__knn": {
+      "value": 0.8734
     },
-    "macro_f1__enc_image_biomedclip__knn": {
-      "value": 0.8113,
-      "baseline": 0.141,
+    "macro_f1__enc_image_bmc__logistic": {
+      "value": 0.8002,
+      "baseline": 0.1232,
       "baseline_kind": "frequency-matched random guessing",
-      "majority_class_baseline": 0.0799,
+      "majority_class_baseline": 0.0694,
       "n_splits": 1,
-      "sd_bootstrap_test": 0.024
+      "sd_bootstrap_test": 0.0383
     },
-    "balanced_accuracy__enc_image_biomedclip__knn": {
-      "value": 0.8155,
-      "baseline": 0.1429,
+    "balanced_accuracy__enc_image_bmc__logistic": {
+      "value": 0.8147,
+      "baseline": 0.125,
       "baseline_kind": "chance (1 / number of classes)"
     },
-    "accuracy__enc_image_biomedclip__knn": {
-      "value": 0.8722
+    "accuracy__enc_image_bmc__logistic": {
+      "value": 0.8486
     },
-    "macro_f1__enc_image_dinov2__logistic": {
-      "value": 0.7638,
-      "baseline": 0.141,
+    "macro_f1__enc_image_dino__knn": {
+      "value": 0.7087,
+      "baseline": 0.1232,
       "baseline_kind": "frequency-matched random guessing",
-      "majority_class_baseline": 0.0799,
+      "majority_class_baseline": 0.0694,
       "n_splits": 1,
-      "sd_bootstrap_test": 0.0256
+      "sd_bootstrap_test": 0.0477
     },
-    "balanced_accuracy__enc_image_dinov2__logistic": {
-      "value": 0.7791,
-      "baseline": 0.1429,
+    "balanced_accuracy__enc_image_dino__knn": {
+      "value": 0.6799,
+      "baseline": 0.125,
       "baseline_kind": "chance (1 / number of classes)"
     },
-    "accuracy__enc_image_dinov2__logistic": {
-      "value": 0.8296
+    "accuracy__enc_image_dino__knn": {
+      "value": 0.8139
     },
-    "macro_f1__enc_image_dinov2__knn": {
-      "value": 0.7172,
-      "baseline": 0.141,
+    "macro_f1__enc_image_dino__logistic": {
+      "value": 0.7848,
+      "baseline": 0.1232,
       "baseline_kind": "frequency-matched random guessing",
-      "majority_class_baseline": 0.0799,
+      "majority_class_baseline": 0.0694,
       "n_splits": 1,
-      "sd_bootstrap_test": 0.0288
+      "sd_bootstrap_test": 0.0269
     },
-    "balanced_accuracy__enc_image_dinov2__knn": {
-      "value": 0.7057,
-      "baseline": 0.1429,
+    "balanced_accuracy__enc_image_dino__logistic": {
+      "value": 0.7953,
+      "baseline": 0.125,
       "baseline_kind": "chance (1 / number of classes)"
     },
-    "accuracy__enc_image_dinov2__knn": {
-      "value": 0.817
+    "accuracy__enc_image_dino__logistic": {
+      "value": 0.8263
     },
-    "macro_f1__enc_caption_biomedclip__logistic": {
-      "value": 0.7215,
-      "baseline": 0.141,
+    "macro_f1__enc_caption_bmc__knn": {
+      "value": 0.8182,
+      "baseline": 0.1232,
       "baseline_kind": "frequency-matched random guessing",
-      "majority_class_baseline": 0.0799,
+      "majority_class_baseline": 0.0694,
       "n_splits": 1,
-      "sd_bootstrap_test": 0.0262
+      "sd_bootstrap_test": 0.0367
     },
-    "balanced_accuracy__enc_caption_biomedclip__logistic": {
-      "value": 0.7593,
-      "baseline": 0.1429,
+    "balanced_accuracy__enc_caption_bmc__knn": {
+      "value": 0.8028,
+      "baseline": 0.125,
       "baseline_kind": "chance (1 / number of classes)"
     },
-    "accuracy__enc_caption_biomedclip__logistic": {
-      "value": 0.782
+    "accuracy__enc_caption_bmc__knn": {
+      "value": 0.8586
     },
-    "macro_f1__enc_caption_biomedclip__knn": {
-      "value": 0.8135,
-      "baseline": 0.141,
+    "macro_f1__enc_caption_bmc__logistic": {
+      "value": 0.7591,
+      "baseline": 0.1232,
       "baseline_kind": "frequency-matched random guessing",
-      "majority_class_baseline": 0.0799,
+      "majority_class_baseline": 0.0694,
       "n_splits": 1,
-      "sd_bootstrap_test": 0.0243
+      "sd_bootstrap_test": 0.0287
     },
-    "balanced_accuracy__enc_caption_biomedclip__knn": {
-      "value": 0.8104,
-      "baseline": 0.1429,
+    "balanced_accuracy__enc_caption_bmc__logistic": {
+      "value": 0.7923,
+      "baseline": 0.125,
       "baseline_kind": "chance (1 / number of classes)"
     },
-    "accuracy__enc_caption_biomedclip__knn": {
-      "value": 0.8596
+    "accuracy__enc_caption_bmc__logistic": {
+      "value": 0.7866
     }
   },
   "figures": [
@@ -108,21 +108,11 @@
     "label": "label:body_region",
     "split": "official",
     "n_labeled": 2868,
-    "excluded_classes": [
-      "breast"
-    ],
+    "excluded_classes": [],
     "per_class_f1": {
-      "enc_image_biomedclip__logistic": {
-        "abdomen": 0.7765,
-        "chest": 0.9373,
-        "lower limb": 0.8438,
-        "pelvis": 0.7164,
-        "skull and jaw": 0.9434,
-        "spine": 0.5714,
-        "upper limb": 0.8
-      },
-      "enc_image_biomedclip__knn": {
+      "enc_image_bmc__knn": {
         "abdomen": 0.8571,
+        "breast": 1.0,
         "chest": 0.9548,
         "lower limb": 0.8321,
         "pelvis": 0.7463,
@@ -130,17 +120,19 @@
         "spine": 0.6667,
         "upper limb": 0.68
       },
-      "enc_image_dinov2__logistic": {
-        "abdomen": 0.8095,
-        "chest": 0.9256,
-        "lower limb": 0.75,
-        "pelvis": 0.6111,
-        "skull and jaw": 1.0,
-        "spine": 0.619,
-        "upper limb": 0.6316
+      "enc_image_bmc__logistic": {
+        "abdomen": 0.7529,
+        "breast": 0.8571,
+        "chest": 0.9338,
+        "lower limb": 0.8438,
+        "pelvis": 0.7164,
+        "skull and jaw": 0.9259,
+        "spine": 0.5714,
+        "upper limb": 0.8
       },
-      "enc_image_dinov2__knn": {
-        "abdomen": 0.7765,
+      "enc_image_dino__knn": {
+        "abdomen": 0.7586,
+        "breast": 0.6667,
         "chest": 0.9321,
         "lower limb": 0.7518,
         "pelvis": 0.6471,
@@ -148,23 +140,35 @@
         "spine": 0.4865,
         "upper limb": 0.4762
       },
-      "enc_caption_biomedclip__logistic": {
-        "abdomen": 0.675,
-        "chest": 0.8912,
-        "lower limb": 0.7368,
-        "pelvis": 0.6197,
-        "skull and jaw": 0.9143,
-        "spine": 0.5357,
-        "upper limb": 0.678
+      "enc_image_dino__logistic": {
+        "abdomen": 0.7907,
+        "breast": 1.0,
+        "chest": 0.9256,
+        "lower limb": 0.7442,
+        "pelvis": 0.6111,
+        "skull and jaw": 1.0,
+        "spine": 0.6,
+        "upper limb": 0.6071
       },
-      "enc_caption_biomedclip__knn": {
+      "enc_caption_bmc__knn": {
         "abdomen": 0.8085,
+        "breast": 0.8571,
         "chest": 0.9351,
-        "lower limb": 0.8286,
+        "lower limb": 0.8227,
         "pelvis": 0.6462,
         "skull and jaw": 0.9346,
         "spine": 0.8333,
         "upper limb": 0.7083
+      },
+      "enc_caption_bmc__logistic": {
+        "abdomen": 0.6914,
+        "breast": 1.0,
+        "chest": 0.8912,
+        "lower limb": 0.7424,
+        "pelvis": 0.6197,
+        "skull and jaw": 0.9143,
+        "spine": 0.5357,
+        "upper limb": 0.678
       }
     }
   },
