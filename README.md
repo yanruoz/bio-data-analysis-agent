@@ -14,8 +14,21 @@ python3 scripts/fetch_data.py --dataset papalexi_eccite   # downloads and md5-ch
 ./run.sh papalexi_eccite "Find which CRISPR perturbations change the transcriptome and surface proteins relative to non-targeting controls, separating perturbation effects from replicate and cell-cycle variation." --report-number 2
 ```
 
+Robustness check (profile, challenges and plan only, no tools run):
+
+```bash
+./run.sh pbmc_multiome "Identify cell populations and check whether RNA and ATAC agree on them." --until-plan
+```
+
 Outputs: `outputs/<dataset>/` (profile, challenges, plan, results, metrics,
-figures) and `reports/<dataset>/generated_report_<N>/`.
+figures) and `reports/<dataset>/generated_report_<N>/`, whose `INDEX.md` maps the
+five required outputs (analysis plan, quantitative evaluation, visualizations,
+methods summary, report).
+
+Design report: `docs/report.pdf` (source `docs/report.tex`); talk outline:
+`docs/slides_outline.md`. `bin/package_submission.sh` rebuilds both report
+folders, compiles the design report, checks the page limits and writes
+`dist/bio-data-analysis-agent.zip` from the committed tree.
 
 Requirements: Claude Code (`claude`) logged in, Python 3.11+. `run.sh` creates
 `venv/` from `requirements.txt`.

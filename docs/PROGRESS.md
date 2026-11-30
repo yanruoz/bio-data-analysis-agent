@@ -169,3 +169,13 @@
   explained in the axis label) and a compact challenge table. Re-rendered only the
   variation steps with run_plan.py --only; all 60 rocov2 and 130 papalexi metrics are
   identical to the agent's run; reports rebuilt with report.py (agent text unchanged).
+
+## Mon Nov 30 early: deliverables packaged
+- docs/report.pdf (4 pages): architecture, challenge identification, strategy choice
+  (three-dataset decision table), honesty mechanisms, results, strengths/limitations
+  (incl. the two critic weaknesses stated plainly). Numbers only from the final runs.
+- docs/slides_outline.md: title + 8 slides with speaker notes, user's outline.
+- bin/package_submission.sh: rebuilds report folders (byte-identical: no PDF timestamps),
+  compiles docs/report.pdf with a fixed SOURCE_DATE_EPOCH, checks pages, zips HEAD to
+  dist/bio-data-analysis-agent.zip (202 files; no data/outputs/venv/cache).
+- Not done: fresh-clone check of run.sh (PLAN §9); the slide deck itself (outline only).
